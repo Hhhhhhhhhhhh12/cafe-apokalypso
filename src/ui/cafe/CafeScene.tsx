@@ -20,6 +20,7 @@ import {
 import firstCupAsset from "../../../assets/sprites/props/placeholder-cafe-cup-v01-target-reference.png";
 import stageBaseAsset from "../../../assets/backgrounds/placeholder-cafe-stage-base-v06-pixellab.png";
 import coffeeMachineAsset from "../../../assets/sprites/props/placeholder-cafe-coffee-machine.png";
+import grinderAsset from "../../../assets/sprites/props/placeholder-cafe-coffee-grinder-v01-target-reference.png";
 import kassandraRegisterAsset from "../../../assets/sprites/props/placeholder-kassandra-register.png";
 import bohnGuestAsset from "../../../assets/sprites/guests/placeholder-guest-bohn.png";
 import strangeGuestAsset from "../../../assets/sprites/guests/placeholder-guest-strange.png";
@@ -314,6 +315,8 @@ export function CafeScene({ gameState, onCleanTables }: CafeSceneProps) {
           dayClass,
           kassandraClass,
           weirdnessClass,
+          gameState.equipment.machine < 1 ? "cafe-diorama--no-machine" : "",
+          gameState.equipment.clock < 1 ? "cafe-diorama--no-clock" : "",
         ].join(" ")}
         role="img"
         aria-label={`3/4 café room on Day ${gameState.day}: counter, coffee machine, register, queue, ${gameState.equipment.seating >= 1 ? "two tables, " : "standing room only, "}door, window, storage shelf, and menu board.`}
@@ -375,6 +378,10 @@ export function CafeScene({ gameState, onCleanTables }: CafeSceneProps) {
                 <span className="cafe-coffee-machine__steam cafe-coffee-machine__steam--soft" />
               )}
             </div>
+
+            {gameState.equipment.grinder > 0 && (
+              <img className="cafe-counter-grinder" src={grinderAsset} alt="" />
+            )}
 
             <div
               className={`cafe-register placeholder-kassandra-ui${kassandraAwake ? " cafe-register--awake" : ""}`}

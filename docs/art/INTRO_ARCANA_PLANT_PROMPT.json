@@ -1,0 +1,9 @@
+{
+  "mode": "built-in image_gen",
+  "asset": "assets/sprites/intro/placeholder-intro-plant-v02-arcana.png",
+  "inputs": [
+    "assets/sprites/intro/placeholder-intro-plant-v01.png",
+    "assets/sprites/intro/placeholder-intro-arcana-room-v02.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Asset type: replacement transparent sprite for a wordless dark-fantasy café intro. Input image 1: existing carnivorous plant and framing, edit target. Input image 2: painterly abandoned café, palette and material reference only. Redesign the single plant to be stranger and more distinctly Arcana. Replace the familiar green Venus-flytrap look with a crooked midnight-olive stem and an asymmetric, half-open hood made of three curled plum and rust petals, a pale bone-colored seam, and a few fine dangling amber filaments inside the small mouth. A narrow hooked upper petal and a cupped lower lip leave a clean silhouette, recognizable even at 70 px wide. Two pointed, folded basal leaves show the small plant is rooted, with a few veins like old copper. Subdued burgundy, dark moss and warm ochre, textured like the scene reference; small warm highlights, no bright neon or luminous halo. The open mouth faces upper left and its opening center stays about 36% across and 31% down the square canvas; the root base stays bottom center at 92%. Keep the single-plant scale and framing, angled in 3/4 to fit the café. Genuine transparent alpha, clean padded edges. No soil, pot, background, ground shadow, text, eyes, or other objects."
+}

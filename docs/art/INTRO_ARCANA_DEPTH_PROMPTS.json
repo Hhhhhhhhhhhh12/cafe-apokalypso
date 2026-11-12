@@ -1,0 +1,14 @@
+{
+  "mode": "built-in image_gen",
+  "reference": "assets/sprites/intro/placeholder-intro-arcana-room-v02.png",
+  "assets": [
+    {
+      "path": "assets/sprites/intro/placeholder-intro-roof-clean-plate-v01.png",
+      "prompt": "Use case: precise-object-edit. Asset type: matched clean plate for a small local overlay in a 16:9 animated game intro. Input image 1 is the exact edit target. Remove ONLY the fine bright vertical white streak at x=89.3% of the image, both its short segment entering from the upper border and the segment directly above the puddle. Fill the narrow line with the existing neighboring plaster, wood, foliage, and air texture where appropriate. Preserve the puddle and its subtle silver reflections at bottom right, all right-hand window boards, the beautiful golden doorway on the left, existing lighting, plants, props and viewpoint. Do not add a new beam: a moving light beam will be composited later. Keep exact canvas, camera, proportions, furniture, textures, plant placement and registration to the input, in particular the top right quadrant. No text, no new objects, no reframing. Output the full same 16:9 opaque image."
+    },
+    {
+      "path": "assets/sprites/intro/placeholder-intro-ivy-tendril-v01.png",
+      "prompt": "Use case: stylized-concept. Asset type: isolated transparent animated game sprite. Input image 1 is a style reference, not a background. Create exactly one narrow hanging ivy tendril as a high-fidelity cutout which looks like it came from that painterly, dark overgrown café. Vertically descending slender organically twisting brown-green stem with modest curves, uneven small serrated heart-shaped dusty dark olive ivy leaves with subtle veins, occlusion shading and warm brown rim light. Leaves form small irregular clusters along the tendril with ample transparent gaps. A clear short attachment stem at top, gentle tapered tail at bottom. Portrait canvas, full vine visible with clean padding, suitable for pivoting and duplicating at small sizes. Match the image reference's hand-painted detail, earthy muted greens and warm side light. No bloom, no glow, no background, no floor, no other plants, no text, no objects. True transparent alpha background."
+    }
+  ]
+}

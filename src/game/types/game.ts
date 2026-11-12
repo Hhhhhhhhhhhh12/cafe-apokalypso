@@ -21,7 +21,7 @@ export type DayPhase = "setup" | "day_start" | "open" | "day_end";
 export type HelperAutonomyLevel = "micromanagement" | "learning" | "autonomous";
 export type ClosureReason = "money" | "reputation";
 export type DecorSlotId = "plant" | "plant2" | "shelf" | "clock" | "lamp" | "cups";
-export type EquipmentSlotId = "machine" | "seating" | "register";
+export type EquipmentSlotId = "machine" | "grinder" | "clock" | "seating" | "register";
 export type HelperTaskId = "cleaning" | "service" | "barista" | "counter" | "marketing";
 export type EmployeeLevel = 1 | 2 | 3;
 

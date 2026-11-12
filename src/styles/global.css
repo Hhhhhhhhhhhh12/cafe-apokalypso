@@ -352,91 +352,422 @@ h3 {
   outline-offset: 3px;
 }
 
-/* --- Diegetic cinematic intro (IntroSequence) -------------------------- */
+/* --- Morning cinematic intro (IntroSequence) -------------------------- */
 
-/* Fixed overlay above the diorama. The veil fades out via JS-driven opacity;
-   subtitles float at the bottom-center with CSS transitions. */
+html:has(.intro-cinema) {
+  scrollbar-gutter: auto;
+  background: #17110f;
+}
+
 .intro-cinema {
   position: fixed;
   inset: 0;
   z-index: 200;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding-bottom: 14%;
+  gap: clamp(12px, 3vh, 28px);
+  padding: 70px 20px 24px;
+  overflow-y: auto;
+  background: #17110f;
+  color: #f4e3c8;
+}
+
+.intro-cinema__scene {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(100%, 960px, 96vh);
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.28);
   pointer-events: none;
 }
 
+.intro-cinema__scene .cafe-panel {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.intro-cinema__scene .cafe-panel > .panel-heading {
+  display: none;
+}
+
+.intro-cinema__scene .cafe-diorama {
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.intro-cinema__morning-light,
 .intro-cinema__veil {
   position: absolute;
   inset: 0;
-  background: #0a0605;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .intro-cinema__veil {
-    transition: opacity 2s ease-out;
-  }
-}
-
-.intro-cinema__subtitle {
-  position: relative;
   z-index: 1;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: #e8d5b7;
-  font-style: italic;
-  text-align: center;
-  letter-spacing: 0.03em;
-  padding: 0 2rem;
-  opacity: 0;
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .intro-cinema__subtitle {
-    transition: opacity 0.9s ease;
-  }
+.intro-cinema__morning-light {
+  background: linear-gradient(135deg, rgba(255, 226, 170, 0.16), transparent 65%);
 }
 
-.intro-cinema__subtitle--visible {
-  opacity: 1;
+.intro-cinema__veil {
+  background: #17110f;
 }
 
-.intro-cinema__subtitle--glitch {
-  font-style: normal;
-  font-family: "Courier New", Courier, monospace;
-  color: #4a9e6b;
+.intro-cinema__story {
+  flex: 0 0 auto;
+  width: min(100%, 640px);
+  min-height: 180px;
+  text-align: center;
+}
+
+.intro-cinema__title {
+  margin: 0 0 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d8b894;
+}
+
+.intro-cinema__caption {
+  min-height: 5.4em;
+}
+
+.intro-cinema__subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  line-height: 1.65;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+
+.intro-cinema__begin,
+.intro-cinema__skip {
+  min-height: 44px;
+  padding: 10px 18px;
+  font-family: inherit;
   font-size: 0.9rem;
-  letter-spacing: 0.04em;
+  border: 1px solid #a18160;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.intro-cinema__begin {
+  color: #2b1d17;
+  background: #e9c79b;
 }
 
 .intro-cinema__skip {
   position: absolute;
-  top: 1rem;
-  right: 1.2rem;
-  z-index: 2;
-  pointer-events: auto;
-  padding: 6px 14px;
-  font-size: 0.8rem;
-  font-family: inherit;
-  color: rgba(240, 220, 196, 0.5);
-  background: transparent;
-  border: 1px solid rgba(240, 220, 196, 0.18);
-  border-radius: 4px;
-  cursor: pointer;
-  transition: color 0.2s, border-color 0.2s;
+  top: 16px;
+  right: 20px;
+  color: #e9c79b;
+  background: #211815;
+}
+
+.intro-cinema__begin:hover {
+  background: #f4dbb7;
 }
 
 .intro-cinema__skip:hover {
-  color: #e8d5b7;
-  border-color: rgba(240, 220, 196, 0.45);
+  border-color: #e9c79b;
 }
 
+.intro-cinema__begin:focus-visible,
 .intro-cinema__skip:focus-visible {
-  outline: 2px solid #d39a63;
-  outline-offset: 2px;
+  outline: 3px solid #f4dbb7;
+  outline-offset: 4px;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-cinema__veil {
+    transition: opacity 3s ease-out;
+  }
+
+  .intro-cinema__subtitle {
+    animation: intro-caption-appear 1s ease-out both;
+  }
+}
+
+@keyframes intro-caption-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-height: 600px) {
+  .intro-cinema {
+    justify-content: flex-start;
+  }
+}
+
+/* Arcana intro: an independent 16:9 scene; the approved gameplay geometry is untouched. */
+.intro-cinema--arcana { background: #080908; padding-top: 64px; }
+.intro-cinema--arcana .intro-cinema__scene { width: min(100%, 1180px, max(240px, calc(177.778dvh - 285px))); border-radius: 8px; }
+.intro-cinema--arcana .intro-cinema__story { min-height: 44px; }
+.intro-cinema--arcana .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.intro-cinema--arcana .intro-cinema__icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 8px; }
+.arcana-frond, .arcana-vine { position: absolute; object-fit: fill; transform-origin: 52% 1%; pointer-events: none; }
+.arcana-frond { opacity: .83; filter: brightness(.68) saturate(.78); }
+.arcana-frond--one { left: 43.1%; top: .3%; width: 7.7%; height: 25%; rotate: 9deg; }
+.arcana-frond--two { left: 91%; top: 8.5%; width: 7.2%; height: 21%; rotate: -9deg; scale: -1 1; }
+.arcana-motes { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.is-open .arcana-motes { opacity: .65; }
+.arcana-motes span { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #e7d7ac; }
+.arcana-scene { container-type: inline-size; aspect-ratio: 16 / 9; background: #000; isolation: isolate; }
+.arcana-world, .arcana-clean-room { position: absolute; inset: 0; }
+@property --arcana-door-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+.arcana-world {
+  --arcana-door-angle: 0deg;
+  /* Closed leaf along the wall, then a quarter turn along the floor into the room. */
+  --arcana-door-x: calc(-1 * cos(var(--arcana-door-angle)) + .78 * sin(var(--arcana-door-angle)));
+  --arcana-door-y: calc(.324 * cos(var(--arcana-door-angle)) + .52 * sin(var(--arcana-door-angle)));
+  --arcana-door-normal-x: calc(sin(var(--arcana-door-angle)) + .78 * cos(var(--arcana-door-angle)));
+  --arcana-door-normal-y: calc(-.324 * sin(var(--arcana-door-angle)) + .52 * cos(var(--arcana-door-angle)));
+  --arcana-door-gap: clamp(0, calc(1 + var(--arcana-door-x)), 1);
+  --arcana-door-seam: clamp(0, calc(var(--arcana-door-gap) * 4.5), 1);
+  --arcana-door-beam: clamp(0, calc((var(--arcana-door-gap) - .015) * 1.22), 1);
+  --arcana-water-x: 89.7%;
+  --arcana-water-y: 67.6%;
+  --arcana-water-cycle: 2.65s;
+  --arcana-water-delay: .48s;
+  z-index: 1;
+}
+.arcana-world.is-open { --arcana-door-angle: 94deg; }
+/* Direct light and its reflection spread from the opening as the gap widens. */
+.arcana-door-lit-room {
+  position: absolute;
+  inset: 0;
+  mask-image:
+    radial-gradient(ellipse calc(3% + 5% * var(--arcana-door-gap)) 33% at calc(9.7% + 4.1% * var(--arcana-door-gap)) 42.7%, rgb(0 0 0 / var(--arcana-door-seam)) 32%, transparent 100%),
+    radial-gradient(ellipse calc(9% + 51% * var(--arcana-door-gap)) calc(4% + 27% * var(--arcana-door-gap)) at calc(12% + 26% * var(--arcana-door-gap)) calc(57% + 17% * var(--arcana-door-gap)), rgb(0 0 0 / var(--arcana-door-beam)) 7%, rgb(0 0 0 / calc(.8 * var(--arcana-door-beam))) 42%, transparent 100%),
+    radial-gradient(ellipse 114% 108% at 20% 65%, rgb(0 0 0 / calc(.92 * var(--arcana-door-beam))) 5%, rgb(0 0 0 / calc(.74 * var(--arcana-door-beam))) 46%, rgb(0 0 0 / calc(.44 * var(--arcana-door-beam))) 79%, transparent 100%);
+}
+.arcana-room { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.arcana-roof-clean-plate { mask-image: linear-gradient(to right, transparent 87.7%, #000 88.9%, #000 90.2%, transparent 91.6%); }
+/* Reuse only the two touched regions; the approved counter and machinery are from the original. */
+.arcana-clock-detail {
+  mask-image: radial-gradient(ellipse 6.9% 10.7% at 83.8% 20.5%, #000 75%, transparent 100%);
+  clip-path: polygon(79.2% 8%, 91% 8%, 91% 27.7%, 85.7% 27.7%, 85.7% 29.4%, 82.8% 29.4%, 82.8% 26.3%, 79.2% 26.3%);
+}
+.arcana-puddle-detail { mask-image: radial-gradient(ellipse 6.9% 6.4% at var(--arcana-water-x) var(--arcana-water-y), #000 70%, transparent 100%); }
+.arcana-clean-room { opacity: 0; }
+.arcana-doorway {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  --arcana-door-plane: matrix(var(--arcana-door-x), var(--arcana-door-y), 0, 1, 0, 0);
+  --arcana-door-depth-x: calc(7px * var(--arcana-door-normal-x));
+  --arcana-door-depth-y: calc(7px * var(--arcana-door-normal-y));
+}
+.arcana-doorway-shade { transform: scaleX(calc(1 - var(--arcana-door-gap))); }
+.arcana-door-shadow {
+  transform: matrix(var(--arcana-door-x), var(--arcana-door-y), .78, .43, 0, 0);
+  opacity: calc(.65 * var(--arcana-door-gap));
+}
+.arcana-door-face {
+  transform: var(--arcana-door-plane);
+  filter: brightness(calc(.56 + .32 * var(--arcana-door-gap)));
+}
+.arcana-door-rear {
+  transform: translate(var(--arcana-door-depth-x), var(--arcana-door-depth-y)) var(--arcana-door-plane);
+}
+.arcana-door-edge {
+  transform: translate(calc(108px * var(--arcana-door-x)), calc(108px * var(--arcana-door-y)))
+    matrix(var(--arcana-door-normal-x), var(--arcana-door-normal-y), 0, 1, 0, 0);
+}
+.arcana-vine-anchor { position: absolute; width: 13%; height: 41%; transform-origin: 50% 0; }
+.arcana-vine-anchor--one { left: 4.3%; top: 21%; rotate: -19deg; }
+.arcana-vine-anchor--two { left: 11.1%; top: 22%; rotate: 26deg; scale: -1 1; }
+.arcana-vine { inset: 0; width: 100%; height: 100%; filter: brightness(.78) saturate(.83); }
+.is-cut .arcana-vine { opacity: 0; transform: translateY(15%); }
+/* The cat starts inside the room. The diagonal board masks the end of the jump. */
+.arcana-animal-window {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(84% 27%, 91.8% 27%, 91.8% 29.7%, 97.1% 34.7%, 95.9% 42.1%, 88.6% 46%, 84% 46%);
+}
+.arcana-animal {
+  position: absolute;
+  left: 84.65%;
+  top: 31.5%;
+  width: 10.2%;
+  transform-origin: 62% 48%;
+  filter: brightness(1.32) contrast(1.06) saturate(.78);
+}
+.is-fleeing .arcana-animal { opacity: 0; }
+/* The plant stays beside the bright floor streak. Only the bite moves it. */
+.arcana-floor-vine { position: absolute; left: 58.6%; top: 82.1%; width: 6.6%; height: 17.1%; object-fit: fill; rotate: 75deg; transform-origin: 52% 1%; filter: brightness(.73) saturate(.79); opacity: .88; pointer-events: none; }
+.arcana-plant-bed { position: absolute; left: 55.8%; top: 62.2%; width: 7.9%; height: 14.2%; overflow: hidden; }
+.arcana-plant { position: absolute; left: 0; top: 0; width: 100%; height: auto; filter: brightness(.94) saturate(.77) drop-shadow(-.5px -.5px .6px #dfac703d); }
+.arcana-plant-still { opacity: calc(1 - var(--arcana-bite-layer, 0)); }
+.arcana-plant-bite { opacity: var(--arcana-bite-layer, 0); }
+.arcana-plant-hood { transform-box: view-box; transform-origin: 49.5% 30.5%; }
+@property --arcana-flight-turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --arcana-approach-progress {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.arcana-butterfly { position: absolute; width: 1.1%; height: 1.5%; display: flex; gap: 1px; opacity: 0; filter: drop-shadow(0 0 1.5px #d4b65480); perspective: 28px; }
+.arcana-butterfly i { width: 48%; height: 100%; background: #ffed7a; border-radius: 75% 25% 70% 30%; transform-origin: 100% 50%; }
+.arcana-butterfly i + i { border-radius: 25% 75% 30% 70%; transform-origin: 0 50%; }
+.arcana-butterfly--one { left: 45.6%; top: 67.2%; }
+.arcana-butterfly--two { left: 61.2%; top: 61.8%; }
+.arcana-butterfly--caught { left: 54%; top: 65.5%; }
+.is-open .arcana-butterfly { opacity: 1; }
+.is-snapping .arcana-butterfly--caught { opacity: 0; }
+.arcana-firefly { position: absolute; width: .35%; aspect-ratio: 1; border-radius: 50%; opacity: 0; background: currentColor; box-shadow: 0 0 4px 2px currentColor; }
+.arcana-firefly--cyan { color: #69e5f4; left: 51.5%; top: 24%; --fly-x: -32px; --fly-y: -40px; }
+.arcana-firefly--violet { color: #f672fa; left: 77.5%; top: 61%; --fly-x: 38px; --fly-y: -25px; }
+.arcana-firefly--red { color: #fb7755; left: 8.5%; top: 76%; --fly-x: -42px; --fly-y: 17px; }
+.is-open:not(.is-revealed) .arcana-firefly { opacity: .75; }
+.arcana-water-drop {
+  position: absolute;
+  left: var(--arcana-water-x);
+  top: calc(var(--arcana-water-y) - 16.5%);
+  width: clamp(2px, .36cqw, 3.7px);
+  height: 1.25%;
+  border-radius: 60% 60% 55% 55%;
+  background: linear-gradient(#928a7040, #c4b99d 63%, #f3e4c7 86%, #a59b82);
+  opacity: 0;
+}
+.arcana-puddle-ripple { position: absolute; left: var(--arcana-water-x); top: var(--arcana-water-y); width: 4%; height: 1.4%; border: 1px solid rgba(198, 192, 162, .35); border-radius: 50%; opacity: 0; }
+.intro-cinema__controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; min-height: 44px; }
+.intro-cinema__secondary { min-height: 44px; padding: 10px 18px; border: 1px solid #79755d; border-radius: 6px; background: #151b13; color: #d4d2b7; font-size: .9rem; }
+.intro-cinema__secondary:hover { background: #273222; }
+.intro-cinema__secondary:focus-visible { outline: 3px solid #f4dbb7; outline-offset: 4px; }
+.intro-cinema[data-phase="clearing"] .arcana-world { opacity: 0; }
+.intro-cinema[data-phase="clearing"] .arcana-clean-room { opacity: 1; }
+/* Unowned replacement equipment is hidden without moving any prop anchors. */
+.cafe-diorama--no-machine .cafe-coffee-machine,
+.cafe-diorama--no-clock .cafe-decor-clock { visibility: hidden; }
+.cafe-counter-grinder {
+  position: absolute;
+  left: 37%;
+  top: -66%;
+  width: 18%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arcana-frond--one { animation: arcana-frond-sway 7.1s ease-in-out infinite alternate; }
+  .arcana-frond--two { animation: arcana-frond-sway 8.6s -3.2s ease-in-out infinite alternate-reverse; }
+  .arcana-vine { animation: arcana-vine-stir 3.7s ease-in-out infinite alternate; }
+  .is-open .arcana-floor-vine { animation: arcana-floor-vine-stir 22s ease-in-out infinite alternate; }
+  /* Independent continuous curves avoid braking at each waypoint. */
+  .is-open .arcana-butterfly--one {
+    animation: arcana-flight-loop 4.6s -1.25s linear infinite;
+    transform: translate(calc(207% * cos(var(--arcana-flight-turn))), calc(83% * sin(var(--arcana-flight-turn)) + 32% * sin(calc(var(--arcana-flight-turn) * 2)))) rotate(calc(18deg * sin(var(--arcana-flight-turn))));
+  }
+  .is-open .arcana-butterfly--two {
+    animation: arcana-flight-loop 5.4s -2.35s linear infinite;
+    transform: translate(calc(30% + 182% * cos(var(--arcana-flight-turn))), calc(124% * sin(var(--arcana-flight-turn)) - 37% * sin(calc(var(--arcana-flight-turn) * 2)))) rotate(calc(-16deg * cos(var(--arcana-flight-turn))));
+  }
+  .is-open .arcana-butterfly--caught {
+    --arcana-approach-turn: calc(113deg + 375deg * var(--arcana-approach-progress));
+    --arcana-approach-envelope: calc(1 - var(--arcana-approach-progress));
+    animation: arcana-flutter-to-bite var(--arcana-flutter-before-bite) linear both;
+    transform: translate(calc((176% * cos(var(--arcana-approach-turn)) - 204%) * var(--arcana-approach-envelope)), calc((104% * sin(var(--arcana-approach-turn)) - 34%) * var(--arcana-approach-envelope))) rotate(calc(19deg * sin(var(--arcana-approach-turn)) * var(--arcana-approach-envelope)));
+  }
+  .arcana-motes { transition: opacity 2s ease-out; }
+  .arcana-motes span { animation: arcana-mote-drift 5s ease-in-out infinite; }
+  .arcana-world.is-open { animation: arcana-door-push var(--arcana-opening-time) cubic-bezier(.52, .08, .63, .82) both; }
+  .is-cut .arcana-vine-anchor--one .arcana-vine { animation: arcana-vine-fall 1.2s .52s both; }
+  .is-cut .arcana-vine-anchor--two .arcana-vine { animation: arcana-vine-fall 1.2s .81s both; }
+  .is-fleeing .arcana-animal { animation: arcana-animal-flee .92s .03s both; }
+  .arcana-butterfly i { animation: arcana-wing .31s ease-in-out infinite; }
+  .arcana-butterfly i + i { animation-direction: reverse; animation-delay: -.045s; }
+  .arcana-butterfly--two i { animation-duration: .36s; }
+  .is-snapping .arcana-butterfly--caught { animation: arcana-caught var(--arcana-catch-time) linear both; }
+  [data-phase="snap"] .arcana-plant { animation: arcana-bite-layer var(--arcana-catch-time) step-end both; }
+  [data-phase="snap"] .arcana-plant-hood { animation: arcana-snap var(--arcana-catch-time) both; }
+  .is-open .arcana-firefly--cyan { animation: arcana-firefly-vanish 3.15s .1s both; }
+  .is-open .arcana-firefly--violet { animation: arcana-firefly-vanish 3.15s .25s both; }
+  .is-open .arcana-firefly--red { animation: arcana-firefly-vanish 3.05s .07s both; }
+  .is-open .arcana-water-drop { animation: arcana-water-drip var(--arcana-water-cycle) var(--arcana-water-delay) linear infinite; }
+  .is-open .arcana-puddle-ripple { animation: arcana-ripple var(--arcana-water-cycle) var(--arcana-water-delay) linear infinite; }
+  .arcana-world, .arcana-clean-room { transition: opacity 2s ease-in-out; }
+}
+@keyframes arcana-door-push {
+  0%, 8% { --arcana-door-angle: 0deg; }
+  28% { --arcana-door-angle: 10deg; animation-timing-function: cubic-bezier(.35, .18, .39, 1); }
+  100% { --arcana-door-angle: 94deg; }
+}
+@keyframes arcana-vine-fall {
+  0% { opacity: 1; transform: none; }
+  17% { transform: rotate(-2deg) translateY(-1%); animation-timing-function: cubic-bezier(.4, .08, .75, .52); }
+  70% { opacity: .88; transform: rotate(8deg) translate(2%, 14%); }
+  100% { opacity: 0; transform: rotate(11deg) translate(4%, 30%); }
+}
+@keyframes arcana-animal-flee {
+  0% { opacity: 1; transform: none; }
+  22% { transform: translate(-3%, 3%) rotate(3deg); animation-timing-function: cubic-bezier(.35, .18, .4, .88); }
+  58% { transform: translate(29%, -27%) rotate(-9deg); }
+  86% { opacity: 1; transform: translate(60%, -59%) rotate(-7deg); }
+  100% { opacity: 0; transform: translate(72%, -78%) rotate(-7deg); }
+}
+@keyframes arcana-wing {
+  0%, 100% { transform: rotateY(55deg); }
+  43% { transform: rotateY(2deg); }
+  72% { transform: rotateY(32deg); }
+}
+@keyframes arcana-flight-loop { from { --arcana-flight-turn: 0deg; } to { --arcana-flight-turn: 360deg; } }
+@keyframes arcana-flutter-to-bite { from { --arcana-approach-progress: 0; } to { --arcana-approach-progress: 1; } }
+/* The third butterfly reaches the mouth at the same time as the hood closes. */
+@keyframes arcana-caught {
+  0% { opacity: 1; transform: none; }
+  17% { opacity: 1; transform: translate(118%, -31%) rotate(-10deg); }
+  35% { opacity: 1; transform: translate(261%, -12%) rotate(9deg); }
+  43% { opacity: 1; transform: translate(339%, 19%) rotate(13deg) scale(.9); }
+  52%, 100% { opacity: 0; transform: translate(365%, 35%) rotate(19deg) scale(.25); }
+}
+@keyframes arcana-bite-layer {
+  0%, 69%, 100% { --arcana-bite-layer: 0; }
+  43% { --arcana-bite-layer: 1; }
+}
+@keyframes arcana-snap {
+  0%, 43% { transform: none; animation-timing-function: cubic-bezier(.53, .04, .65, .58); }
+  52%, 57% { transform: rotate(-22deg); animation-timing-function: cubic-bezier(.24, .6, .34, 1); }
+  69%, 100% { transform: none; }
+}
+@keyframes arcana-frond-sway { from { transform: rotate(-.8deg); } to { transform: rotate(1.45deg); } }
+@keyframes arcana-vine-stir { from { transform: rotate(-.65deg); } to { transform: rotate(.9deg); } }
+@keyframes arcana-floor-vine-stir { from { transform: rotate(-1.3deg); } to { transform: translateY(-1.4%) rotate(1.5deg); } }
+@keyframes arcana-mote-drift { 0% { transform: translate(0, 0); opacity: 0; } 25%, 70% { opacity: .6; } 100% { transform: translate(35px, -28px); opacity: 0; } }
+@keyframes arcana-firefly-vanish {
+  0% { transform: translate(-7px, 8px); opacity: 0; }
+  19% { transform: translate(0, 0); opacity: .72; }
+  42% { transform: translate(8px, -9px); opacity: .76; }
+  64% { transform: translate(5px, -14px); opacity: .65; }
+  83% { opacity: .44; }
+  100% { transform: translate(var(--fly-x), var(--fly-y)); opacity: 0; }
+}
+@keyframes arcana-water-drip {
+  0%, 8% { transform: translate(-50%, 0) scaleY(.54); opacity: 0; }
+  17% { transform: translate(-50%, 8%) scaleY(.77); opacity: .94; animation-timing-function: cubic-bezier(.52, .04, .8, .51); }
+  37% { transform: translate(-50%, 1270%) scaleY(1.12); opacity: .86; }
+  38%, 100% { transform: translate(-50%, 1270%) scaleY(.55); opacity: 0; }
+}
+@keyframes arcana-ripple {
+  0%, 37% { transform: translate(-50%, -50%) scale(.17); opacity: 0; }
+  42% { opacity: .46; animation-timing-function: ease-out; }
+  76%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+@media (max-width: 600px) { .intro-cinema--arcana { padding: 64px 10px 20px; gap: 16px; } .intro-cinema--arcana .intro-cinema__story { min-height: 44px; } }
 
 .panel {
   padding: 18px;

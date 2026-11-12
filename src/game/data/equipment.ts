@@ -22,12 +22,14 @@ export interface EquipmentSlotDefinition {
 
 /**
  * Core café equipment bought before opening (see the "setup" day phase): the
- * coffee machine and the seating furniture. Unlike décor, these start at tier 0
- * (= nothing owned). The starting till (€42) covers exactly the cheapest used
- * machine + used furniture (€18 + €14 = €32), so the player opens bare and
+ * machine, grinder, clock and seating furniture. These start at tier 0
+ * (= nothing owned); the inherited KASSANDRA register stays at tier 1. The starting till (€42) covers the required used machine + grinder (€18 + €8)
+ * and optional used furniture (€14), leaving €2. The replacement clock (€10)
+ * is optional and can be bought later. Separate purchases replace the discarded
+ * arcane intro devices, so the player opens bare and
  * upgrades later from the day-end shop. See GAME_DESIGN.md and #setup.
  *
- * The machine is required to open (no machine, no café). Seating is optional —
+ * Both machine and grinder are required to open. Seating is optional —
  * with seating tier 0 guests order at the counter and stand / take away; tables
  * and seated guests only appear once furniture is owned.
  *
@@ -48,6 +50,24 @@ export const equipmentSlots = [
       { tier: 1, name: "Used Single-Group Machine", cost: 18, reputationBonus: 0, dailyRepBonus: 0 },
       { tier: 2, name: "Refurbished Two-Group", cost: 34, reputationBonus: 2, dailyRepBonus: 0 },
       { tier: 3, name: "Gleaming Espresso Tower", cost: 60, reputationBonus: 4, dailyRepBonus: 1 }
+    ]
+  },
+  {
+    id: "grinder",
+    label: "Coffee Grinder",
+    emptyHint: "The old contraption is gone — buy a grinder before opening.",
+    tiers: [
+      { tier: 0, name: "No Grinder", cost: 0, reputationBonus: 0, dailyRepBonus: 0 },
+      { tier: 1, name: "Used Coffee Grinder", cost: 8, reputationBonus: 0, dailyRepBonus: 0 }
+    ]
+  },
+  {
+    id: "clock",
+    label: "Wall Clock",
+    emptyHint: "The strange old clock was discarded. A replacement can wait.",
+    tiers: [
+      { tier: 0, name: "No Clock", cost: 0, reputationBonus: 0, dailyRepBonus: 0 },
+      { tier: 1, name: "Simple Wall Clock", cost: 10, reputationBonus: 0, dailyRepBonus: 0 }
     ]
   },
   {

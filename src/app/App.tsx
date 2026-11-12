@@ -40,7 +40,13 @@ function readBootAck(storage: StorageLike | null): boolean {
 }
 
 export function App() {
-  const storage = useMemo(() => getBrowserStorage(), []);
+  const storage = useMemo(() => {
+    if (typeof window !== "undefined" && window.location
+      && new URLSearchParams(window.location.search).get("intro") === "arcana") {
+      return null;
+    }
+    return getBrowserStorage();
+  }, []);
   const [initialSave] = useState(() => storage ? readGameSave(storage) : null);
   const [storageStatus, setStorageStatus] = useState<StorageStatusKind | null>(() => {
     if (!initialSave) return "unavailable";
@@ -92,6 +98,7 @@ export function App() {
   // ack flag is cleared on reset so a replay re-shows it (roguelite tone).
   const isFreshDayOne =
     gameState.day === 1 &&
+    gameState.dayPhase === "setup" &&
     !gameState.demoComplete &&
     !gameState.cafeClosed &&
     gameState.dayManagement.customersServed === 0;
@@ -143,13 +150,18 @@ export function App() {
 
   const dayDataAttr = gameState.day >= 6 ? String(gameState.day) : undefined;
 
+  if (showBoot && (storageStatus === null || storageStatus === "unavailable")) {
+    return (
+      <main className="app-shell">
+        <IntroSequence onComplete={dismissBoot}>
+          <CafeScene gameState={gameState} />
+        </IntroSequence>
+      </main>
+    );
+  }
+
   return (
     <main className="app-shell" data-day={dayDataAttr}>
-      {showBoot ? (
-        <IntroSequence
-          onComplete={dismissBoot}
-        />
-      ) : null}
       <AchievementToast
         queue={achievementQueue}
         onDequeue={() => setAchievementQueue(q => q.slice(1))}

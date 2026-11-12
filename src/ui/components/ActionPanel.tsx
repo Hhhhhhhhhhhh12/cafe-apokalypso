@@ -453,14 +453,16 @@ function SetupPanel({
   onFinishSetup: () => void;
 }) {
   const hasMachine = gameState.equipment.machine >= 1;
+  const hasGrinder = gameState.equipment.grinder >= 1;
   const hasSeating = gameState.equipment.seating >= 1;
 
   return (
     <div className="setup-panel" aria-label="Set up the café before opening">
       <p className="setup-panel__intro">
-        Before you open, kit out the café. The till is small — expect the cheapest
-        used machine and second-hand furniture. A coffee machine is required; you
-        can open without seating, but guests will order at the counter and stand.
+        We cannot make sense of the old machine, grinder or clock, so they have
+        been set aside. KASSANDRA stays. Buy a coffee machine and a grinder
+        separately before opening. Seating and a replacement clock are optional;
+        without seating, guests order at the counter and stand.
       </p>
 
       <EquipmentShop
@@ -471,12 +473,12 @@ function SetupPanel({
 
       <p className="action-hint">Till: €{gameState.resources.money}</p>
 
-      <button type="button" onClick={onFinishSetup} disabled={!hasMachine}>
-        {hasMachine
+      <button type="button" onClick={onFinishSetup} disabled={!hasMachine || !hasGrinder}>
+        {hasMachine && hasGrinder
           ? hasSeating
             ? "Open the café"
             : "Open with standing room only"
-          : "Buy a coffee machine to open"}
+          : !hasMachine ? "Buy a coffee machine to open" : "Buy a coffee grinder to open"}
       </button>
     </div>
   );

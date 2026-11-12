@@ -447,7 +447,7 @@ export interface DecorUpgradeOption {
 
 /** Décor shop rows for the day-end review: current look + the next upgrade. */
 export function getDecorUpgradeOptions(state: GameState): DecorUpgradeOption[] {
-  return decorSlots.map((slot) => {
+  return decorSlots.filter((slot) => slot.id !== "clock" || state.equipment.clock >= 1).map((slot) => {
     const currentTier = state.decor[slot.id];
     const currentTierName =
       getDecorTier(slot.id, currentTier)?.name ?? slot.tiers[0].name;
@@ -475,7 +475,7 @@ export interface EquipmentShopOption {
   label: string;
   /** Owned-tier name, or the "empty" hint while the slot is still unowned (tier 0). */
   currentTierName: string;
-  /** True while nothing is owned yet (tier 0) — used to nudge the required machine purchase. */
+  /** True while nothing is owned yet (tier 0) — used to identify the first purchase. */
   unowned: boolean;
   /** The next purchasable tier, or null when the slot is maxed. */
   next: {

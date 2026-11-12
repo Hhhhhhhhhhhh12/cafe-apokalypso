@@ -79,7 +79,7 @@ export function createInitialGameState(): GameState {
     closureReason: null,
     reputationZeroStreak: 0,
     decor: { plant: 1, plant2: 1, shelf: 1, clock: 1, lamp: 1, cups: 1 },
-    equipment: { machine: 1, seating: 1, register: 1 },
+    equipment: { machine: 1, grinder: 1, clock: 1, seating: 1, register: 1 },
     run: { ...initialRun, modifierIds: [...initialRun.modifierIds], memoryFragments: [] },
     guestMemory: {},
     completedActions: [],
@@ -97,8 +97,8 @@ export function createInitialGameState(): GameState {
 
 /**
  * The real start of a fresh café week: Day 1 begins in the "setup" phase with
- * no equipment owned. The player buys a coffee machine and (optionally) used
- * furniture from the setup shop, then opens. Used by the app initializer and
+ * only the inherited KASSANDRA register owned. The player buys a machine and
+ * grinder, plus optional seating and a replacement clock, then opens. Used by the app initializer and
  * reset_game; createInitialGameState() stays the already-open baseline that the
  * existing test suite builds on. See the "setup" phase and #setup.
  */
@@ -107,9 +107,9 @@ export function createFreshRunState(): GameState {
     ...createInitialGameState(),
     dayPhase: "setup",
     phaseLabel: "Before opening",
-    equipment: { machine: 0, seating: 0, register: 1 },
+    equipment: { machine: 0, grinder: 0, clock: 0, seating: 0, register: 1 },
     statusMessage:
-      "An empty room and a small till. Buy a coffee machine and some furniture, then open the doors."
+      "The arcane machine, grinder and clock were discarded. KASSANDRA stays. Buy a replacement machine and grinder; seating and a clock are optional."
   };
 }
 
@@ -328,7 +328,7 @@ function isValidDayPhase(value: unknown): value is DayPhase {
 }
 
 /** All equipment slot keys that must exist in a valid save (tier >= 0). */
-const EQUIPMENT_SLOT_KEYS = ["machine", "seating", "register"] as const;
+const EQUIPMENT_SLOT_KEYS = ["machine", "grinder", "clock", "seating", "register"] as const;
 
 function isValidEquipment(
   value: unknown
@@ -673,7 +673,9 @@ export function migrateRawSave(raw: unknown): unknown {
     const equipment = { ...(obj.equipment as Record<string, unknown>) };
     for (const slot of EQUIPMENT_SLOT_KEYS) {
       if (typeof equipment[slot] !== "number") {
-        equipment[slot] = 1;
+        // Existing cafés already had a grinder and clock. Only an older,
+        // still-empty setup needs to buy its first grinder; preserve all owned tiers.
+        equipment[slot] = slot === "grinder" && equipment.machine === 0 ? 0 : 1;
         patched = true;
       }
     }

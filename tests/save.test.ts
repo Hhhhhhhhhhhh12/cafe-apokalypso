@@ -338,7 +338,7 @@ describe("save migration", () => {
       equipment: Record<string, number>;
     };
     expect(migrated.version).toBe(CURRENT_GAME_STATE_VERSION);
-    expect(migrated.equipment).toEqual({ machine: 1, seating: 1, register: 1 });
+    expect(migrated.equipment).toEqual({ machine: 1, grinder: 1, clock: 1, seating: 1, register: 1 });
   });
 
   it("migrateRawSave: preserves existing tiers but backfills the new register slot", () => {
@@ -350,7 +350,27 @@ describe("save migration", () => {
     const migrated = migrateRawSave(raw) as { equipment: Record<string, number> };
     // machine/seating are kept as-is; the register slot (added after these saves
     // were written) is backfilled to the owned baseline tier 1.
-    expect(migrated.equipment).toEqual({ machine: 2, seating: 0, register: 1 });
+    expect(migrated.equipment).toEqual({ machine: 2, grinder: 1, clock: 1, seating: 0, register: 1 });
+  });
+});
+
+describe("arcana replacement equipment migration", () => {
+  it("preserves an existing café's previously implicit grinder and clock", () => {
+    const raw = createInitialGameState() as unknown as Record<string, unknown>;
+    raw.equipment = { machine: 2, seating: 1, register: 1 };
+    const migrated = migrateRawSave(raw) as ReturnType<typeof createInitialGameState>;
+    expect(migrated.equipment.grinder).toBe(1);
+    expect(migrated.equipment.clock).toBe(1);
+    expect(migrated.equipment.machine).toBe(2);
+  });
+
+  it("preserves explicitly unbought replacements on reload", () => {
+    const state = createInitialGameState();
+    state.equipment.grinder = 0;
+    state.equipment.clock = 0;
+    const migrated = migrateRawSave(state) as typeof state;
+    expect(migrated.equipment.grinder).toBe(0);
+    expect(migrated.equipment.clock).toBe(0);
   });
 });
 

@@ -1380,6 +1380,10 @@ function upgradeDecor(state: GameState, slot: DecorSlotId): GameState {
     };
   }
 
+  if (slot === "clock" && state.equipment.clock < 1) {
+    return { ...state, statusMessage: "Buy a replacement wall clock in Equipment first." };
+  }
+
   const nextTier = state.decor[slot] + 1;
   const tierDefinition = getDecorTier(slot, nextTier);
 
@@ -1526,7 +1530,7 @@ function buyUpgrade(state: GameState, upgradeId: UpgradeId): GameState {
 
 /**
  * Leave the pre-opening "setup" phase and open Day 1. Requires a coffee machine
- * (no machine, no café); seating is optional — opening bare means guests order
+ * and grinder; seating and the replacement clock are optional — opening bare means guests order
  * at the counter and stand. Applies the same morning décor/equipment bonuses as
  * openDay so a furnished room already feels a touch warmer on opening.
  */
@@ -1542,6 +1546,13 @@ function finishSetup(state: GameState): GameState {
     return {
       ...state,
       statusMessage: "You need at least a used coffee machine before you can open."
+    };
+  }
+
+  if (state.equipment.grinder < 1) {
+    return {
+      ...state,
+      statusMessage: "You need a coffee grinder before you can open."
     };
   }
 

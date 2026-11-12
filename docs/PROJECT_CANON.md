@@ -63,7 +63,7 @@ The ideal reaction is:
 
 Paula is the player character and café owner. She has no recoverable memories and no established backstory — she simply wanted to open a café. Her blankness is intentional and canonical: she knows exactly as much as the player does. This absence of history is a distinct phenomenon from Nele's run-persistence; the two must not be conflated or merged.
 
-The canonical introduction is the `IntroSequence` component (5-beat Day 1 overlay in `src/ui/components/IntroSequence.tsx`). Any future story content that touches Paula's inner life must stay consistent with this intro.
+The canonical introduction is the wordless Arcana sequence in `src/ui/components/IntroSequence.tsx`. It precedes the Day 1 setup for a fresh run. KASSANDRA stays, while the coffee machine, grinder and optional clock are replaced through the setup shop. Future story content that touches Paula's inner life must stay consistent with this intro.
 
 ### Nele
 
