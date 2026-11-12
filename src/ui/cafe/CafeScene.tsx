@@ -3,6 +3,7 @@ import type { GameState } from "../../game/types/game";
 import type { GuestId, ProductId } from "../../game/types/content";
 import { getDioramaGuestVisibility, getGuestForCustomer, getNextGuestPreview, getNarrativeEventCards } from "../../game/engine/selectors";
 import { kassandraMessages } from "../../game/data/kassandra";
+import { DayOneVines } from "./DayOneVines";
 import {
   COUNTER_FRAME,
   DECOR_SPOTS,
@@ -109,7 +110,7 @@ export function CafeScene({ gameState, onCleanTables }: CafeSceneProps) {
         : "cafe-diorama--weirdness-deniable";
 
   // --- State-driven guest + prop visibility ---
-  const { customersServed, actionPointsRemaining } = gameState.dayManagement;
+  const { customersServed, actionPointsRemaining, actionPointsSpent } = gameState.dayManagement;
   const isOpen = gameState.dayPhase === "open";
   const isDayEnd = gameState.dayPhase === "day_end";
 
@@ -326,7 +327,14 @@ export function CafeScene({ gameState, onCleanTables }: CafeSceneProps) {
           <div style={spotStyle(DECOR_SPOTS.lamp)} className={`cafe-decor-lamp cafe-decor--tier-${gameState.decor?.lamp ?? 1}`} aria-hidden="true" />
           <div style={spotStyle(DECOR_SPOTS.cups)} className={`cafe-decor-cups cafe-decor--tier-${gameState.decor?.cups ?? 1}`} aria-hidden="true" />
           <div style={spotStyle(DECOR_SPOTS.plant)} className={`cafe-plant cafe-decor-plant cafe-decor--tier-${gameState.decor?.plant ?? 1}`} aria-hidden="true" />
-          <div style={spotStyle(DECOR_SPOTS.plant2)} className={`cafe-decor-plant2 cafe-decor--tier-${gameState.decor?.plant2 ?? 1}`} aria-hidden="true" />
+          <div style={spotStyle(DECOR_SPOTS.plant2)} className={`cafe-decor-plant2 cafe-decor--tier-${gameState.decor?.plant2 ?? 1}`} aria-hidden="true">
+            {gameState.day === 1 && (
+              <DayOneVines
+                actionPointsSpent={actionPointsSpent}
+                actionPointsRemaining={actionPointsRemaining}
+              />
+            )}
+          </div>
           <div style={spotStyle(DECOR_SPOTS.shelf)} className={`cafe-storage cafe-decor--tier-${gameState.decor?.shelf ?? 1}`} aria-hidden="true">
             <span />
             <span />
