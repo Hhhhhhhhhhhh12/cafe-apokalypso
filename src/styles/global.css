@@ -1945,6 +1945,16 @@ button.cafe-table {
   image-rendering: pixelated;
 }
 
+.cafe-day-one-vines {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 128px;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
 .cafe-decor-plant2.cafe-decor--tier-1 {
   opacity: 0.80;
   filter: grayscale(0.3) saturate(0.7);
