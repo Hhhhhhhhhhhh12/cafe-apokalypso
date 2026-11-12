@@ -40,13 +40,9 @@ function readBootAck(storage: StorageLike | null): boolean {
 }
 
 export function App() {
-  const storage = useMemo(() => {
-    if (typeof window !== "undefined" && window.location
-      && new URLSearchParams(window.location.search).get("intro") === "arcana") {
-      return null;
-    }
-    return getBrowserStorage();
-  }, []);
+  const isArcanaPreview = typeof window !== "undefined" && !!window.location
+    && new URLSearchParams(window.location.search).get("intro") === "arcana";
+  const storage = useMemo(() => isArcanaPreview ? null : getBrowserStorage(), [isArcanaPreview]);
   const [initialSave] = useState(() => storage ? readGameSave(storage) : null);
   const [storageStatus, setStorageStatus] = useState<StorageStatusKind | null>(() => {
     if (!initialSave) return "unavailable";
@@ -153,7 +149,12 @@ export function App() {
   if (showBoot && (storageStatus === null || storageStatus === "unavailable")) {
     return (
       <main className="app-shell">
-        <IntroSequence onComplete={dismissBoot}>
+        <IntroSequence
+          onComplete={dismissBoot}
+          notice={!isArcanaPreview && storageStatus
+            ? <StorageStatusMessage status={storageStatus} />
+            : undefined}
+        >
           <CafeScene gameState={gameState} />
         </IntroSequence>
       </main>

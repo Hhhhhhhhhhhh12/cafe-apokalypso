@@ -9,6 +9,7 @@ import animalAsset from "../../../assets/sprites/intro/placeholder-intro-animal-
 
 interface IntroSequenceProps {
   children?: ReactNode;
+  notice?: ReactNode;
   onComplete: () => void;
 }
 
@@ -119,7 +120,7 @@ function initialReducedMotion() {
 }
 
 /** Isolated animated opening; the actual café only becomes interactive on handoff. */
-export function IntroSequence({ children, onComplete }: IntroSequenceProps) {
+export function IntroSequence({ children, notice, onComplete }: IntroSequenceProps) {
   const [beatIndex, setBeatIndex] = useState(0);
   const [assetsReady, setAssetsReady] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -263,6 +264,7 @@ export function IntroSequence({ children, onComplete }: IntroSequenceProps) {
         <div className="arcana-clean-room">{children}</div>
       </div>
       <div className="intro-cinema__story">
+        {notice}
         {loadFailed && <span className="sr-only" role="alert">Das Intro konnte nicht geladen werden. Du kannst es überspringen.</span>}
         <div className="intro-cinema__controls">
           {isReady && !clearing ? <>
