@@ -515,4 +515,16 @@ bis zum Schluss konstant. Das Maul bewegte sich im Fangfenster bei Kontakt.
 Vor und nach diesem Fenster war das statische Sprite am gleichen Ort.
 Das Standbild `cafe-intro-door-20261112.png` und das Messprotokoll
 `cafe-intro-door-20261112.json` liegen im lokalen Visualisierungsordner.
-Integration und Veröffentlichung sind offen.
+
+## Lokale Integration · 12. November 2026
+
+Die visuell abgenommene Arcana-Fassung ist in den lokalen Hauptbranch
+übernommen. Die aufgeräumte Ansicht verwendet die aktuelle `CafeScene`.
+Die Ersatzkäufe, der Speicherhinweis und die vorhandenen Änderungen an
+der ersten Tasse und an den Ranken sind im Integrationsstand enthalten.
+
+Auf `a8df7bb` bestanden 82 Tests in fünf gezielten Vitest-Dateien zu
+Intro/Outro, Einrichtungskäufen, Spielständen, Speicherwarnungen und
+ausstehenden Ereignissen (0,56 s Gesamtlaufzeit). Die visuelle Abnahme
+bezieht sich auf die Arcana-Vorschau. Die angepasste aufgeräumte
+Ansicht steht zur Sichtprüfung. Veröffentlichung ist offen.
