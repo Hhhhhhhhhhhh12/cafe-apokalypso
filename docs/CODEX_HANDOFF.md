@@ -1,5 +1,210 @@
 # Codex Handoff
 
+## Cloud-to-local reconciliation — 2026-12-07
+
+This snapshot reconciles the readable cloud handovers with GitHub main
+`51b7a215d23cb145e1f0b06b1d97da7cbf9ebe9b`, after
+[PR #244](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/244).
+The existing **CA - Orchestrator** owns integration and play-feedback coordination.
+The historical entries below retain the checks and limits of their original runs.
+
+| Work item | Reconciled outcome |
+| --- | --- |
+| Lockfile and tooling | [#241](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/241), [#239](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/239) and [#227](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/227) are merged. The old lockfile-repair handover is complete. Main uses typescript-eslint 8.73.0, Vitest 5.1.2 and Vite 8.4.1. |
+| Screenshots | [#180](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/180) is merged. Its later report records regeneration of all four images and visual inspection of the full UI on October 17. The earlier failed Chromium download is historical. These images do not certify the current UI. |
+| Nele and guest display | [#193](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/193) and [#194](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/194) are merged. Current Day 2 orders begin Kemal, Nele, Lukas. The old display handover left visual browser acceptance open; its technical results do not settle current human play acceptance. |
+| Controls and coordination | The implementation discussed in [#190](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/190) was already present in `9c60669`; that redundant PR was closed without merging. [#192](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/192) and [#186](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/186) are merged. Codex is the primary workspace; the older mandatory tool-role split is historical. |
+| Above-fold layout | [#223](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/223) was closed because main already contains the compact header, resources above the cafe and feedback in the scene. The old sticky-status proposal is historical design input. |
+| Staff service and helper budget | [#244](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/244) is merged. Its main [CI run](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/actions/runs/47803960931) completed successfully. Human play feedback for Days 2–3 remains with the existing orchestrator. |
+
+### Open packages at this snapshot
+
+- [#242](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/242) remains a
+  draft at `9515248c27ac6e16f1e7d6a5f62c3fd6e43ba8f0`. It adds persistent Research
+  and staff training, rushes from Day 5, recovery tips and revised prices/wages.
+  Its reported 578 tests and browser checks belong to that older branch. Its
+  successful PR checks do not verify combination with #244.
+- [#240](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/240) and
+  [#243](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/243) remain open
+  dependency updates for jsdom and cross-spawn.
+- [#201](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/pull/201) remains an
+  open documentation proposal for the paused audio direction. Audio production
+  and runtime integration remain outside that proposal.
+
+### Preparing #242 against the integrated staff service
+
+The draft branches from `dcc189f` before #244. A source-only three-way comparison
+finds textual conflicts in `CafeManagement.tsx` and `day-five-floor.test.tsx`.
+Other shared service files combine textually, which does not establish behavioral
+compatibility.
+
+The draft changes `getHelperDailyCost` to accept `(helperId, day)`. The newly
+integrated `getTomorrowHelperBudget` still calls `(helperId, regularCost, day)`.
+An integration must update this call together with the cost function and preserve
+Jana's Day-3 trial fee. The unchanged call would fail TypeScript's argument-count
+check and pass Jana's regular fee as the day at runtime. See the immutable
+[budget caller](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/blob/51b7a215d23cb145e1f0b06b1d97da7cbf9ebe9b/src/game/engine/selectors.ts#L850)
+and [draft fee function](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/blob/9515248c27ac6e16f1e7d6a5f62c3fd6e43ba8f0/src/game/engine/management.ts#L452).
+
+Staff service already calls `applySuccessfulServe` once per order. The draft's
+recovery tips and rush bookkeeping extend that same function. Preserve the
+staff-service caller's own action/bonus accounting, preference selection and
+story/shortage pauses when combining them. Manual helper double-service, staffed
+service and double espresso have distinct ordering and timing behavior.
+
+The draft intentionally accepts older open saves without Research, training or
+rush fields. Such shifts remain rush-free; a new opening initializes the new
+rules. Saved mid-rush progress must survive reload. Existing staff XP remains.
+
+The revised regular wages (Jana/Nino/Nele from 14/22/20 to 7/10/9 Asche) and higher
+shop prices belong to #242's product scope. Training spends Research, not hiring
+money. The old 14-Asche wording below describes the #244 baseline. Approval of
+#244's budget display does not establish approval of this separate balancing.
+
+Focused cases for a later integration are recorded here as a plan.
+
+- Day-2 restock predicts Jana's Day-3 fee of 2 Asche; subsequent forecasts equal
+  the next opening's actual hiring charge under the selected wage rules.
+- Staff service crosses into and completes a rush, with each guest's recovery,
+  tips and ledger entry counted once; repeat after a mid-rush reload.
+- Compare manual helper double-service, staffed service and double espresso at
+  rush boundaries, including critical patience and different preferences.
+- Shortage or story pauses after the first staffed order preserve that sale and
+  leave the second order's action, bonus and reward available for later use.
+- Trained Jana's cleaning, Nino's barista action and trained Nele's rush bonus
+  retain their respective role conditions.
+- An old open Day-5 save remains rush-free, a fresh shift initializes the rush,
+  and existing staff XP and saved research/training remain intact.
+
+### Evidence and remaining handover limits
+
+This reconciliation used chat messages, Git history, source/diff comparison and
+existing GitHub check results. No game tests, builds or browser runs were executed
+for this documentation change. Association of #242 with a particular LinuxBook
+chat remains unverified. Uncommitted files in cloud working directories could not
+be inspected through the conversation records.
+
+### Local combined candidate — 2026-12-07
+
+After the source reconciliation, the user explicitly approved combining the full
+#242 draft locally with the integrated staff service and running bounded checks.
+That approval includes Research/training, rushes and the draft's revised prices
+and wages. Main integration, human acceptance and publication remain separate.
+
+The candidate combines main `51b7a21` with draft `9515248`. It preserves the shared
+`HelperBudgetHint`, removes the draft's duplicate budget calculation, updates the
+fee caller to the two-argument API, and reconciles the Day-5 budget expectations
+with the 7-Asche regular wage. Existing per-guest staff accounting remains in use.
+
+The six scoped modules passed all 154 cases (`research-and-rush`, `staff-service`,
+`management-prototype-integration`, `day-five-floor`, `management-tradeoff`,
+`balancing`). TypeScript 7.0.2 and ESLint on all changed TypeScript files passed.
+Added regressions cover staffed-rush rewards and ledger totals, partial-rush save
+and continued stock blockage, plus forecast/opening-fee equality for Days 2–6.
+A read-only review of the combined service/budget/training paths found no further
+blocking issue.
+
+An isolated 1280x1400 Chromium case used the visible door, training, assignment,
+staff service and restock controls. It verified Nele's Research debit, 9-Asche
+hiring charge, once-only 6-Asche rush tip, training/rush persistence after reload,
+and Jana's 2-Asche forecast with 1.2 Asche left after the selected purchase.
+No page errors occurred. The successful run including its own server startup and
+cleanup took 9.0 seconds. Two earlier harness attempts used the wrong URL prefix
+and omitted opening the restock view; those failures remain in the measured
+52.7-second total for all check processes, including the initial cache-write
+startup failure. Browser contexts and owned servers were closed.
+
+The first local checks reused existing packages without installing dependencies. Actual
+versions were Vitest 5.1.0, Vite 8.3.6 and typescript-eslint 8.72.1, while the
+merged manifest requests 5.1.2, 8.4.1 and 8.73.0 respectively. Package caches were
+isolated in this candidate. This is a material verification limit for the local
+result. The subsequent fresh-dependency verification below resolves this version
+limit and records the complete suite and build.
+
+### Fresh-dependency verification and main integration — 2026-12-07
+
+The user explicitly authorized a fresh installation, tests and build, followed by
+main integration after successful results. The code candidate is `b3c304a`.
+`npm ci --no-audit --no-fund` installed 219 packages in the isolated worktree and
+left both package files unchanged. Resolved versions are React/React DOM 19.3.1,
+Vitest 5.1.2, Vite 8.4.1, typescript-eslint 8.73.0 and jsdom 30.1.3. The project
+compiler remains TypeScript 7.0.2 with the existing TypeScript-6 lint alias.
+
+Local verification on Node 24.16.0 / npm 11.18.0 passed all 592 tests in 39 files
+(11.6 seconds), TypeScript (1.5 seconds), complete ESLint (15.4 seconds) and the
+production build of all three entry points (1.9 seconds). jsdom printed notices
+for its absent optional canvas backend; all assertions passed. The same isolated
+training/counter/rush/reload/budget browser case then passed using Vite 8.4.1,
+without page errors (12.9 seconds including server startup and cleanup).
+All local check processes across this package, including installation and earlier
+failed harness attempts, total 106.6 seconds. No owned browser or server remains.
+
+The existing #242 PR is the integration route. Its updated head and subsequent
+main merge must pass the regular Node-22 CI. Human play acceptance stays separate
+from these technical results.
+
+## Management prototype handoff and integration — 2026-12-07
+
+Owner: **CA - Orchestrator**, chat `01a1d1a6-db8c-7212-a39f-4fc97f1ef979`.
+The mechanics chat `01a1aae7-13d4-72b3-bac2-1b0ffbcb6a2c` has completed its
+handoff and may be archived; no implementation work remains assigned there.
+The user continues test feedback and play acceptance in another chat.
+
+The isolated branch `codex/cafe-management-cash`, worktree
+`/Users/Heineken/.codex/worktrees/cafe-management-cash/cafe-apokalypso`, is clean
+at `5035b460f6aa2099927999e70e81096a22c0ce96`. Preserve this worktree and branch.
+
+- `4b9b392f9666d66f6f6f7fdfa26f72f62ad355d0`: remaining budget for tomorrow's
+  cheapest available helper is shown during restocking.
+- `5035b460f6aa2099927999e70e81096a22c0ce96`: player-started staffed counter
+  service handles up to two orders, stopping at shortages or a newly triggered
+  story moment.
+
+Handoff baseline before integration: **not integrated**. On 2026-12-07, freshly fetched
+`origin/main` was `35e43ef`; neither commit has a patch-equivalent there.
+The main sources also lack `getTomorrowHelperBudget`, `run_staff_service` and
+`hasAssignedCounterStaff`. Existing service bonuses are not this prototype.
+
+The source chat reports 59 focused tests, TypeScript, a production build and an
+isolated Day-3 Chromium case passing on `5035b46`. These are transferred historical
+results, not checks rerun by the orchestrator or proof against current main.
+This handoff used only source, diff, Git status and chat review; no tests/builds.
+
+The orchestrator owns the later reconciliation with current helper bonuses,
+double espresso, recovery and story gates. Do not merge the old branch wholesale
+or count its old verification as integration proof. The user explicitly authorized integration of both changes on 2026-12-07 after
+this handoff. The source branch remains preserved; play acceptance and publication
+remain separate.
+
+
+### Integration candidate (2026-12-07)
+
+Both features are ported to current main `35e43ef`, without restoring the obsolete
+DayOneInteractions renderer or merging the divergent prototype branch wholesale.
+The active GuestService exposes one player-started counter action; existing manual
+service and double espresso remain. Each order uses the existing single-guest
+accounting, current known preference, recovery and story gates. Jana's actual free
+second order updates the Day-3 observation and Day-5 impact exactly once. Stock
+shortages preserve the first sale and do not spend the second action/bonus.
+Restock panels share the next-day helper-budget hint, including Jana's 2-Asche
+trial and the later 14-Asche fee. No price, save schema, art or seat changes.
+
+Checks on the candidate: 41 focused tests (staff service, budget/active controls,
+Day-5 staffing, second brew group, per-guest rewards, recovery preview, supplies),
+TypeScript and scoped ESLint passed. Eight affected cases plus type/lint repeated
+after removing a redundant local assignment. Initial prototype expectations were
+adapted to the current Day-3 roster (Christa/Lukas); the restock fixture now uses
+the actual day_end phase. Isolated 1024x768 touch browser passed Day-3 story pauses,
+bonus accounting, keyboard start, reload, closing and the helper-budget display
+in 9.4 s, without page errors. A prior 7.6-s attempt stopped on the test script's
+obsolete assumption that the service panel stays open after a guest change.
+All local checks together used under 30 seconds; runs capped at 150 seconds and
+own browser/server cleaned up. Read-only subagent review found no blocking issue.
+Full tests/build ran in normal PR CI. PR #244 was subsequently merged as
+`51b7a215d23cb145e1f0b06b1d97da7cbf9ebe9b`; the main
+[CI run](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/actions/runs/47803960931)
+completed successfully. Human play acceptance remains open.
+
 Migration decision: 2026-10-12. Last documentation reconciliation: 2026-10-27,
 against `main` at `274133bd4bae61e4936f1cd10236181aafeb0a4b`.
 This is a dated context summary, not a live issue tracker or a new test report.

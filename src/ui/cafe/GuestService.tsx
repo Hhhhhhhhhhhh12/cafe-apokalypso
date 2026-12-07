@@ -11,9 +11,11 @@ import {
   getIngredientLabel,
   getNextGuestPreview,
   hasActionCapacity,
+  hasAssignedCounterStaff,
   hasSecondBrewGroup
 } from "../../game/engine/selectors";
-import { findSubstituteProduct, getMissingIngredients, PATIENCE_TICK } from "../../game/engine/management";
+import { CLEAN_TABLE_RECOVERY_TIP, findSubstituteProduct, getMissingIngredients, PATIENCE_TICK } from "../../game/engine/management";
+import { getRushComplaintPenalty, isRushGuest } from "../../game/engine/rush";
 import type { ProductId } from "../../game/types/content";
 import type { GameState } from "../../game/types/game";
 
@@ -21,11 +23,13 @@ export function GuestService({
   gameState,
   onServeProduct,
   onServeDoubleEspresso,
+  onRunStaffService,
   onGoToDoor
 }: {
   gameState: GameState;
   onServeProduct: (productId: ProductId) => void;
   onServeDoubleEspresso?: () => void;
+  onRunStaffService?: () => void;
   onGoToDoor?: () => void;
 }) {
   const nextGuest = getNextGuestPreview(gameState);
@@ -52,6 +56,17 @@ export function GuestService({
 
   return (
     <>
+      {onRunStaffService && hasAssignedCounterStaff(gameState) && (
+        <div role="group" aria-label="Staffed counter service">
+          <button type="button" className="secondary-button" onClick={onRunStaffService}
+            disabled={!canAct || gameState.dayPhase !== "open" || gameState.equipment.machine < 1}>
+            Start counter service
+          </button>
+          <p className="action-hint">Up to two orders, one action each.
+            {gameState.dayManagement.helperExtraOrdersRemaining > 0 ? " The helper can cover the second order for free." : null}
+          </p>
+        </div>
+      )}
       {nextGuest ? (
         <div className="next-guest" aria-label="Next guest in line">
           {nextGuest.orderLine ? (
@@ -60,7 +75,7 @@ export function GuestService({
           {nextGuest.recovery && (
             <div className="guest-recovery">
               <RecoveryHearts {...nextGuest.recovery} />
-              {nextGuest.recovery.restored === 2 && <small>Clean table bonus</small>}
+              {nextGuest.recovery.restored === 2 && <small>Clean table bonus · {formatAsche(CLEAN_TABLE_RECOVERY_TIP)} tip</small>}
               {(canImproveRecoveryByTidying(gameState) || gameState.dayManagement.dirtyTableIds.some(id => canImproveRecoveryByCleaning(gameState, id))) &&
                 <small>Clean café and clear table · +1 extra</small>}
             </div>
@@ -91,6 +106,8 @@ export function GuestService({
           {patienceState?.critical && canAct ? (
             <span className="next-guest__cue">
               One more action that uses patience and this guest leaves unserved.
+              {isRushGuest(gameState) &&
+                ` The wait already risks ${getRushComplaintPenalty(gameState)} reputation if you serve now.`}
             </span>
           ) : null}
         </div>

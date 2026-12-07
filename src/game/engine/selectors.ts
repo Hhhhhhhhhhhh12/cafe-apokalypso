@@ -13,7 +13,7 @@ import {
   ACTION_BUDGET_BY_DAY,
   canJanaClearTable,
   TABLE_CLEANLINESS_GAIN,
-  JANA_TABLE_CLEANLINESS_GAIN,
+  getJanaTableCleanlinessGain,
   applySupplyPurchase,
   getCleanlinessLabel,
   getEarnedPrice,
@@ -21,6 +21,7 @@ import {
   getMissingIngredients,
   getPatienceLabelFromCounter,
   getHelperLabel,
+  getHelperDailyCost,
   getProductById,
   getServiceTableId,
   getStressLabel,
@@ -250,9 +251,16 @@ export function canImproveRecoveryByCleaning(state: GameState, tableId: TableId)
   const jana = canJanaClearTable(state);
   if (state.dayManagement.actionPointsRemaining < (jana ? 1 : 2) ||
       (!jana && getGuestPatienceState(state)?.critical)) return false;
-  const gain = jana ? JANA_TABLE_CLEANLINESS_GAIN : TABLE_CLEANLINESS_GAIN;
+  const gain = jana ? getJanaTableCleanlinessGain(state) : TABLE_CLEANLINESS_GAIN;
   return state.resources.cleanliness + gain >= 50 &&
     (recovery.tableId === tableId || !state.dayManagement.dirtyTableIds.includes(recovery.tableId));
+}
+
+export function getManualWipeResearch(state: GameState, tableId: TableId): number {
+  if (state.dayPhase !== "open" || state.equipment.seating < 1 ||
+      !state.dayManagement.dirtyTableIds.includes(tableId) ||
+      !hasActionCapacity(state) || canJanaClearTable(state)) return 0;
+  return canImproveRecoveryByCleaning(state, tableId) ? 2 : 1;
 }
 
 /** Room upkeep costs an action even with Jana; leave time to serve the same guest. */
@@ -835,4 +843,31 @@ export function getGuestPatienceState(state: GameState): GuestPatienceState | nu
   const critical = guestsCanWalkOut(state.day) && patience <= PATIENCE_TICK;
   const messyPenalty = state.resources.cleanliness < 50;
   return { patience, max, label, critical, messyPenalty };
+}
+
+export function getTomorrowHelperBudget(state: GameState, balanceAfterRestock: number) {
+  if (state.dayPhase !== "day_end" || state.demoComplete || state.day >= 7) {
+    return null;
+  }
+
+  const nextDay = (state.day + 1) as GameState["day"];
+  let cheapest: { name: string; fee: number } | null = null;
+  for (const helper of weekOneStaffOptions) {
+    if (helper.unlockDay > nextDay || (nextDay === 3 && helper.id !== "jana")) continue;
+    const fee = getHelperDailyCost(helper.id, nextDay);
+    if (!cheapest || fee < cheapest.fee) {
+      cheapest = { name: helper.name, fee };
+    }
+  }
+
+  return cheapest && {
+    ...cheapest,
+    balanceAfterHiring: Math.round((balanceAfterRestock - cheapest.fee) * 100) / 100
+  };
+}
+
+
+export function hasAssignedCounterStaff(state: GameState): boolean {
+  const assignment = state.helperAssignment;
+  return Boolean(assignment?.locked && (assignment.taskId === "service" || assignment.taskId === "counter"));
 }
