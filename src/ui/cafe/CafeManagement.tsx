@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { HelperBudgetHint } from "../interactions/HelperBudgetHint";
 import { formatAsche } from "../../game/engine/currency";
 import { staffTraining } from "../../game/data/staff";
@@ -5,11 +6,12 @@ import {
   getEquipmentShopOptions,
   getIngredientLabel,
   getRestockPreview,
+  getRecipeRestockPlans,
   getVisibleStaffOptions
 } from "../../game/engine/selectors";
 import { getHelperDailyCost, getHelperTaskHint, getHelperTaskLabel, SUPPLY_UNIT_COSTS } from "../../game/engine/management";
 import { getRushStart } from "../../game/engine/rush";
-import type { StaffOptionId } from "../../game/types/content";
+import type { ProductId, StaffOptionId } from "../../game/types/content";
 import type { EquipmentSlotId, GameState, HelperTaskId, IngredientKey } from "../../game/types/game";
 import { StaffPortrait } from "./CafeShiftHelper";
 
@@ -21,11 +23,11 @@ const helperTasks: Record<StaffOptionId, HelperTaskId[]> = {
 
 const restockIngredients: IngredientKey[] = ["coffee", "milk", "pastries"];
 
-const dayFiveTaskHints: Record<HelperTaskId, string> = {
-  cleaning: "First dirty table · 0 actions",
-  service: "1 extra order with your next serve",
-  barista: "+1 reputation per espresso or cappuccino · up to 3",
-  counter: "Less stress at opening · 1 extra order",
+const compactTaskHints: Record<HelperTaskId, string> = {
+  cleaning: "Clears places · no action",
+  service: "Extra orders in operation",
+  barista: "Single drinks · +1 reputation, up to 3",
+  counter: "Less stress · extra orders",
   marketing: "1 flyer without an action · 1 extra order"
 };
 
@@ -130,51 +132,45 @@ export function HelperStartPanel({
   const hasHelper = Boolean(gameState.helperAssignment);
   const research = gameState.research ?? 0;
   const rushStart = getRushStart(gameState.day);
+  const selectedFee = gameState.helperAssignment ? getHelperDailyCost(gameState.helperAssignment.helperId, gameState.day) : 0;
+  const afterWages = gameState.resources.money - selectedFee;
 
   return (
     <div className="helper-picker" aria-label="Day-start helper assignment">
-      {!isDayFive && <p className="helper-picker__intro">
-        {gameState.day === 3
-          ? "Pay for help this shift, or keep the money for supplies."
-          : "Pick one task for a helper, or open alone."}
+      <div className="helper-picker__budget" aria-live="polite">
+        <span>Cash <strong>{formatAsche(gameState.resources.money)}</strong></span>
+        <span>Wage <strong>−{formatAsche(selectedFee)}</strong></span>
+        <span>Left <strong>{formatAsche(afterWages)}</strong></span>
+      </div>
+      {rushStart !== null && <p className="helper-picker__warn"
+        title="Solo shifts have stronger reputation losses from rush complaints and add 10 stress at closing.">
+        Rush after {rushStart} guests · solo +10 stress
       </p>}
-      <p className="opening-till">In the till <strong>{formatAsche(gameState.resources.money)}</strong></p>
-      {onTrainHelper && (
-        <p className="action-hint">
-          <strong>{research} Research</strong> for staff training. Wipe dirty tables yourself to earn it.
-          A wipe that makes room for an extra recovery heart earns 2 Research.
-        </p>
-      )}
-      {gameState.day === 3 ? (
-        <p className="action-hint">
-          In stock: coffee {gameState.supplies.coffee} · milk {gameState.supplies.milk} · pastries {gameState.supplies.pastries}
-        </p>
-      ) : null}
-      {rushStart !== null ? (
-        <p className="helper-picker__warn">
-          Two guests arrive together after the first {rushStart} guests. Solo shifts risk
-          stronger reputation losses from complaints and add <strong>+10 stress</strong> at closing.
-        </p>
-      ) : null}
+      {onTrainHelper && <details className="helper-picker__research">
+        <summary>{research} Research · training</summary>
+        <small>Wipe dirty tables yourself to earn Research. A wipe enabling an extra recovery heart earns 2.</small>
+      </details>}
       {staffOptions.map((staffOption) => {
         const cost = getHelperDailyCost(staffOption.id, gameState.day);
         const canAfford = gameState.resources.money >= cost;
         const trial = gameState.day === 3 && staffOption.id === "jana";
         const training = staffTraining[staffOption.id];
         const trained = gameState.trainedStaff?.includes(staffOption.id);
-        return <fieldset key={staffOption.id}>
+        return <fieldset key={staffOption.id} data-selected={gameState.helperAssignment?.helperId === staffOption.id}>
           <legend>
-            {isDayFive && <StaffPortrait className="helper-picker__portrait" helperId={staffOption.id} alt="" />}
+            <StaffPortrait className="helper-picker__portrait" helperId={staffOption.id} alt="" />
             Hire {staffOption.name} · {formatAsche(cost)}
             {trial ? " trial shift" : ""}
             {!canAfford ? " · Can't afford" : ""}
           </legend>
           <div className="radio-row">
             {helperTasks[staffOption.id].map((taskId) => (
-              <label key={taskId}>
+              <label key={taskId} title={getHelperTaskHint(taskId)}>
                 <input
                   type="radio"
                   name="helper-assignment"
+                  aria-label={`${staffOption.name}: ${getHelperTaskLabel(taskId)}`}
+                  aria-description={getHelperTaskHint(taskId)}
                   disabled={!canAfford}
                   checked={
                     gameState.helperAssignment?.helperId === staffOption.id &&
@@ -184,30 +180,27 @@ export function HelperStartPanel({
                 />
                 <span className="helper-task">
                   <span className="helper-task__label">{getHelperTaskLabel(taskId)}</span>
-                  <small className="helper-task__hint">{trial
-                    ? taskId === "cleaning"
-                      ? "Ask Jana to clear one dirty table. No action spent."
-                      : "Serves one extra guest if supplies allow."
-                    : isDayFive ? dayFiveTaskHints[taskId] : getHelperTaskHint(taskId)}</small>
+                  <small className="helper-task__hint">{compactTaskHints[taskId]}</small>
                 </span>
               </label>
             ))}
           </div>
           {onTrainHelper && (
-            <div className="helper-training">
+            <details className="helper-training">
+              <summary>{trained ? "Trained" : `Train · ${training.cost} Research`}</summary>
               <small>{training.name} · {training.effect}</small>
-              {trained ? <span>Trained</span> : (
+              {!trained && (
                 <button type="button" className="secondary-button"
                   disabled={research < training.cost} onClick={() => onTrainHelper(staffOption.id)}>
                   Train {staffOption.name} · {training.cost} Research
                 </button>
               )}
-            </div>
+            </details>
           )}
         </fieldset>;
       })}
       {hasHelper ? <button type="button" className="secondary-button" onClick={onClearHelper}>Work alone instead</button> : null}
-      <button type="button" onClick={onOpenDay}>
+      <button type="button" disabled={afterWages < 0} onClick={onOpenDay}>
         {isDayFive
           ? hasHelper ? "Open with help" : "Open alone · 1 fewer action · +10 stress at closing"
           : hasHelper
@@ -224,12 +217,14 @@ export function RestockControls({
   gameState,
   onSetSupplyPurchase,
   onConfirmSupplyPurchase,
-  onSkipRestocking
+  onSkipRestocking,
+  onPlanRecipe
 }: {
   gameState: GameState;
   onSetSupplyPurchase: (ingredient: IngredientKey, quantity: number) => void;
   onConfirmSupplyPurchase: () => void;
   onSkipRestocking: () => void;
+  onPlanRecipe?: (productId: ProductId, portions: number) => void;
 }) {
   const preview = getRestockPreview(gameState);
   const nothingToBuy = restockIngredients.every(
@@ -238,6 +233,7 @@ export function RestockControls({
 
   return (
     <div className="restock-panel" aria-label="Buy supplies for tomorrow">
+      {onPlanRecipe && <RecipeRestockPlanner gameState={gameState} onPlanRecipe={onPlanRecipe} />}
       {restockIngredients.map((ingredient) => {
         const qty = gameState.pendingSupplyPurchase[ingredient];
         const stock = gameState.supplies[ingredient];
@@ -272,13 +268,6 @@ export function RestockControls({
           </div>
         );
       })}
-      {preview.canAfford && (
-        <p className="action-hint">
-          {preview.sellableTomorrow.length > 0
-            ? `Tomorrow’s menu: ${preview.sellableTomorrow.map((product) => product.name).join(" · ")}`
-            : "Tomorrow: nothing on the menu with this stock."}
-        </p>
-      )}
       <button
         type="button"
         className="restock-confirm"
@@ -305,4 +294,35 @@ export function RestockControls({
       ) : null}
     </div>
   );
+}
+
+function RecipeRestockPlanner({ gameState, onPlanRecipe }: {
+  gameState: GameState;
+  onPlanRecipe: (productId: ProductId, portions: number) => void;
+}) {
+  const [portions, setPortions] = useState(4);
+  const plans = getRecipeRestockPlans(gameState, portions);
+  if (!plans.length) return null;
+  return <details className="recipe-restock-planner">
+    <summary>Plan stock by recipe</summary>
+    <label>Stock for <select aria-label="Target portions after restocking" value={portions}
+      onChange={event => setPortions(Number(event.target.value))}>
+      {[2, 4, 6, 8, 12].map(count => <option key={count} value={count}>{count} portions</option>)}
+    </select></label>
+    <div className="recipe-restock-planner__cards" role="group" aria-label="Replace basket with missing recipe ingredients">
+      {plans.map(plan => <button key={plan.product.id} type="button" className="secondary-button"
+        disabled={!plan.withinCapacity}
+        aria-label={`Plan ${portions} ${plan.product.name}: replace basket, ${formatAsche(plan.totalCost)}`}
+        title="Replaces the basket with missing ingredients. Does not buy yet or choose tomorrow's menu."
+        onClick={() => onPlanRecipe(plan.product.id, portions)}>
+        <span className="serve-menu__icon" data-product={plan.product.id} aria-hidden="true" />
+        <strong>{plan.product.name}</strong>
+        <small>{!plan.withinCapacity ? "Exceeds storage" : plan.totalCost === 0 ? "Already in stock" : formatAsche(plan.totalCost)}</small>
+        {plan.withinCapacity && plan.totalCost > 0 && <small className={plan.balanceAfter < 0 ? "recipe-restock-planner__short" : ""}>
+          {plan.balanceAfter < 0 ? `${formatAsche(-plan.balanceAfter)} short` : `${formatAsche(plan.balanceAfter)} left`}
+        </small>}
+      </button>)}
+    </div>
+    <small>Replaces basket · buy below · choose tomorrow’s menu separately</small>
+  </details>;
 }

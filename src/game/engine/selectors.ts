@@ -780,6 +780,25 @@ export function getRestockPreview(state: GameState) {
   };
 }
 
+/** Recipe targets describe total stock after shopping, never predicted demand. */
+export function getRecipeRestockPlans(state: GameState, portions: number) {
+  if (state.dayPhase !== "day_end" || state.day >= 7 || state.demoComplete || state.cafeClosed ||
+    !Number.isInteger(portions) || portions < 1 || portions > 12) return [];
+  const tomorrow = { ...state, day: (state.day + 1) as DayNumber, helperAssignment: null };
+  return getAvailableProducts(tomorrow).map(product => {
+    const purchase: SupplyState = { coffee: 0, milk: 0, pastries: 0 };
+    let withinCapacity = true;
+    for (const ingredient of Object.keys(purchase) as IngredientKey[]) {
+      const target = portions * getIngredientRequirement(product, ingredient, null);
+      if (target > SUPPLY_CAPS[ingredient]) withinCapacity = false;
+      purchase[ingredient] = Math.max(0, target - state.supplies[ingredient]);
+    }
+    const totalCost = getSupplyPurchaseCost(purchase);
+    return { product, portions, purchase, withinCapacity, totalCost,
+      balanceAfter: Math.round((state.resources.money - totalCost) * 100) / 100 };
+  });
+}
+
 export function getShiftActionBudget(state: GameState): number {
   const { actionPointsRemaining, actionPointsSpent } = state.dayManagement;
   return actionPointsRemaining + actionPointsSpent;

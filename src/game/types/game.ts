@@ -67,6 +67,8 @@ export interface HelperAssignment {
 export type SupplyPurchaseState = SupplyState;
 
 export interface OperationPlan {
+  /** Optional house recipe for Cash. Missing preserves automatic recipe selection. */
+  cashProductId?: ProductId;
   priority: "care" | "cash";
   reserve: number;
   running: boolean;
@@ -269,7 +271,7 @@ export type GameAction =
   | { type: "take_order" }
   | { type: "serve_product"; productId: ProductId }
   | { type: "run_staff_service" }
-  | { type: "set_operation_plan"; priority: "care" | "cash"; reserve: number }
+  | { type: "set_operation_plan"; priority: "care" | "cash"; reserve: number; cashProductId?: ProductId | null }
   | { type: "start_operation" }
   | { type: "pause_operation"; reason?: string }
   | { type: "operation_tick"; day: number; generation: number }
@@ -294,6 +296,7 @@ export type GameAction =
   | { type: "complete_day" }
   | { type: "open_day_seven_letter" }
   | { type: "set_supply_purchase"; ingredient: IngredientKey; quantity: number }
+  | { type: "plan_recipe_supplies"; productId: ProductId; portions: number }
   | { type: "confirm_supply_purchase"; withoutRestocking?: boolean }
   | { type: "upgrade_decor"; slot: DecorSlotId }
   | { type: "buy_equipment"; slot: EquipmentSlotId }

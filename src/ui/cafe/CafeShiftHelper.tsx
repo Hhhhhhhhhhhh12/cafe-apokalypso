@@ -79,7 +79,7 @@ export function CafeShiftHelper({ gameState }: { gameState: GameState }) {
     if (impact?.milkSaved) cues.push({ icon: "milk", phase: "done", value: String(impact.milkSaved) });
     if (gameState.dayManagement.baristaReputationBonus < 3) {
       cues.push({ icon: "star", phase: "ready" });
-      ready.push("Reputation bonus available for espresso or cappuccino");
+      ready.push("Reputation bonus available for single drinks");
     }
   }
   if (taskId === "counter" && impact?.openingStressReduction) {

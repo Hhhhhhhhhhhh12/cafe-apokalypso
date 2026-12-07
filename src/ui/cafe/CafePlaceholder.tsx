@@ -482,12 +482,12 @@ export function CafePlaceholder({
       )}
 
       {onAction && (gameState.dayManagement.operation ? (
-        <details className="status-message cafe-operation-result">
+        <details className="status-message cafe-operation-result" hidden={Boolean(activeStation)}>
           <summary>Shift result · {customersServed} served · ♥ {gameState.dayManagement.heartsRestored ?? 0}</summary>
           <span className="status-message__text">{gameState.statusMessage}</span>
         </details>
       ) : (
-        <p className="status-message" role="status" aria-live="polite" aria-atomic="true">
+        <p className={`status-message${activeStation ? " cafe-status-offstage" : ""}`} role="status" aria-live="polite" aria-atomic="true">
           <span key={gameState.statusMessage} className="status-message__text">{gameState.statusMessage}</span>
         </p>
       ))}

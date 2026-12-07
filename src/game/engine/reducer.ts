@@ -31,6 +31,7 @@ import {
   getManualWipeResearch,
   getMoneyRecoveryWarning,
   getRestockPreview,
+  getRecipeRestockPlans,
   getServedGuestIds,
   getServeLineForCustomer,
   getVisibleStaffOptions,
@@ -58,6 +59,7 @@ import {
   applyProductConsumption,
   applySupplyPurchase,
   canJanaClearTable,
+  canBaristaImproveDrink,
   CLEAN_TABLE_RECOVERY_TIP,
   TABLE_CLEANLINESS_GAIN,
   getJanaTableCleanlinessGain,
@@ -258,9 +260,11 @@ function applyAction(state: GameState, action: GameAction): GameState {
     case "set_operation_plan": {
       if (state.day < 3 || (state.dayPhase !== "day_start" && state.dayPhase !== "open")) return state;
       if (!["care", "cash"].includes(action.priority) || !Number.isInteger(action.reserve) || action.reserve < 0 || action.reserve > 2) return state;
+      if (action.cashProductId != null && !getAvailableProducts(state).some(product => product.id === action.cashProductId)) return state;
       const stopped = pauseOperation(state, "Plan updated. Ready when you are.");
       return { ...stopped, dayManagement: { ...stopped.dayManagement, operation: {
-        ...getOperationPlan(stopped), priority: action.priority, reserve: action.reserve
+        ...getOperationPlan(stopped), priority: action.priority, reserve: action.reserve,
+        ...(action.cashProductId !== undefined ? { cashProductId: action.cashProductId ?? undefined } : {})
       } } };
     }
     case "pause_operation":
@@ -323,6 +327,12 @@ function applyAction(state: GameState, action: GameAction): GameState {
 
     case "complete_day":
       return completeCurrentDay(state);
+
+    case "plan_recipe_supplies": {
+      const plan = getRecipeRestockPlans(state, action.portions).find(option => option.product.id === action.productId);
+      if (!plan?.withinCapacity) return state;
+      return { ...state, pendingSupplyPurchase: plan.purchase };
+    }
 
     case "set_supply_purchase":
       return setSupplyPurchase(state, action.ingredient, action.quantity);
@@ -694,11 +704,9 @@ function applySuccessfulServe(
       management = { ...management, cleanlinessStressApplied: true };
     }
 
-    const baristaBonusApplies =
-      workingState.helperAssignment?.helperId === "nino" &&
-      workingState.helperAssignment.taskId === "barista" &&
-      (product.id === "espresso" || product.id === "cappuccino") &&
-      management.baristaReputationBonus < 3;
+    const baristaBonusApplies = canBaristaImproveDrink(
+      { ...workingState, dayManagement: management }, product
+    );
 
     if (baristaBonusApplies) {
       const reputation = clampMeter(resources.reputation + 1);
