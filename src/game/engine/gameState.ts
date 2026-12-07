@@ -252,6 +252,13 @@ function isValidDayManagement(value: unknown): value is DayManagementState {
   const management = value as Partial<DayManagementState>;
   const impact = management.dayFiveHelperImpact;
   const observations = management.dayThreeObservations;
+  const operation = management.operation;
+  if (operation !== undefined && (!operation || typeof operation !== "object" ||
+      !["care", "cash"].includes(operation.priority) || !Number.isInteger(operation.reserve) ||
+      operation.reserve < 0 || operation.reserve > 2 || typeof operation.running !== "boolean" ||
+      !isCounter(operation.generation) || typeof operation.bonusDue !== "boolean" ||
+      !isCounter(operation.staffOrdersRemaining) || !isCounter(operation.served) || !isCounter(operation.cleanups) || typeof operation.pauseReason !== "string")) return false;
+
   const rush = management.rush;
 
   return (

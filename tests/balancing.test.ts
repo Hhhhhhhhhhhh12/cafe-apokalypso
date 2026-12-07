@@ -9,6 +9,7 @@ import {
   createFreshRunState,
   createInitialGameState
 } from "../src/game/engine/gameState";
+import { getGuestForCustomer } from "../src/game/engine/selectors";
 import { gameReducer } from "../src/game/engine/reducer";
 import {
   ACTION_BUDGET_BY_DAY,
@@ -224,7 +225,9 @@ describe("balancing: no overflow or underflow across day boundaries", () => {
 
   it("supplies never go below 0 while serving orders within action budget", () => {
     let state = createInitialGameState();
-    while (state.dayManagement.actionPointsRemaining > 0) {
+    const initialBudget = state.dayManagement.actionPointsRemaining;
+    for (let attempt = 0; attempt < initialBudget && state.dayManagement.actionPointsRemaining > 0; attempt++) {
+      if (!getGuestForCustomer(state, state.dayManagement.customersServed + state.dayManagement.guestsLost)) break;
       state = gameReducer(state, { type: "take_order" });
       expect(state.supplies.coffee).toBeGreaterThanOrEqual(0);
       expect(state.supplies.milk).toBeGreaterThanOrEqual(0);

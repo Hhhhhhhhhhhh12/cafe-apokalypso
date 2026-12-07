@@ -96,9 +96,9 @@ describe("screen-reader announcements (#70)", () => {
 
   it("labels expected income per guest and keeps the menu price as a detail", () => {
     const markup = renderService(openWithStreak());
-    expect(markup).toContain("Est. 1.5 Asche");
-    expect(markup).toContain('aria-label="Filter Coffee: estimated income 1.5 Asche per guest"');
-    expect(markup).toContain("Menu price 2.2 Asche.");
+    expect(markup).toContain("Est. 3.1 Asche");
+    expect(markup).toContain('aria-label="Filter Coffee: estimated income 3.1 Asche per guest"');
+    expect(markup).toContain("Menu price 4.4 Asche.");
   });
 
   it("previews the actual substitute and reputation penalty before an out-of-stock order", () => {

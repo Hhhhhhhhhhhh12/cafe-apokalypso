@@ -1,3 +1,5 @@
+import { hasPendingOperationBonus } from "../../game/engine/selectors";
+import { OperationControls } from "./OperationControls";
 import { RecoveryHearts } from "./RecoveryHearts";
 import { formatAsche } from "../../game/engine/currency";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -144,7 +146,7 @@ export function CafePlaceholder({
   const letterDelivered = isDaySevenLetterDelivered(gameState);
 
   const shiftOver = gameState.cafeClosed || gameState.demoComplete;
-  const showQueueGuest = isOpen && actionPointsRemaining > 0 && !shiftOver;
+  const showQueueGuest = isOpen && (actionPointsRemaining > 0 || hasPendingOperationBonus(gameState)) && !shiftOver && Boolean(getGuestForCustomer(gameState, queuePosition));
   const showFollowingGuest = getPendingRushGuests(gameState) > 1 ||
     (actionPointsRemaining > 1 && (finalRush || (gameState.day >= 4 && !isFinalShift)));
   const followingGuest = showQueueGuest && showFollowingGuest
@@ -479,11 +481,18 @@ export function CafePlaceholder({
         </p>
       )}
 
-      {onAction && (
+      {onAction && (gameState.dayManagement.operation ? (
+        <details className="status-message cafe-operation-result">
+          <summary>Shift result · {customersServed} served · ♥ {gameState.dayManagement.heartsRestored ?? 0}</summary>
+          <span className="status-message__text">{gameState.statusMessage}</span>
+        </details>
+      ) : (
         <p className="status-message" role="status" aria-live="polite" aria-atomic="true">
           <span key={gameState.statusMessage} className="status-message__text">{gameState.statusMessage}</span>
         </p>
-      )}
+      ))}
+
+      {onAction && <OperationControls gameState={gameState} onAction={onAction} />}
 
       <div className="cafe-scene-frame" data-station={activeStation ?? undefined} ref={sceneRef}>
         <div

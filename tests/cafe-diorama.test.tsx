@@ -189,10 +189,10 @@ describe("café diorama view", () => {
     const state = cafeStateFor(4, 4);
     state.dayManagement.servedGuestIds = ["pendler-kemal", "laptop-lukas", "lieferfahrer-cem", "herr-grau"];
     expect(getDioramaGuestVisibility(state).strange).toBe(true);
-    // The same guest is next again: do not duplicate them at a table.
+    // Grau stays seated after service; the finite queue does not repeat him.
     const markup = renderCafe(state);
-    expect(markup).toContain("cafe-pilot-asset--grau-standing");
-    expect(markup).not.toContain("placeholder-guest-strange.png");
+    expect(markup).not.toContain("cafe-pilot-asset--grau-standing");
+    expect(markup).toContain("placeholder-guest-strange.png");
     expect(getDioramaGuestVisibility(cafeStateFor(3, 3)).strange).toBe(false);
   });
 

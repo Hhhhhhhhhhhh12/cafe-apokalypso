@@ -86,8 +86,8 @@ describe("management tradeoff system", () => {
     expect(nextState.supplies.coffee).toBe(state.supplies.coffee - 1);
     expect(nextState.supplies.milk).toBe(state.supplies.milk - 1);
     // Income scales with reputation: at the starting reputation (25) the factor
-    // is 0.7, so a 3.4 Asche cappuccino earns 2.4 Asche.
-    expect(nextState.resources.money).toBe(state.resources.money + 2.4);
+    // is 0.7, so a 6.8 Asche cappuccino earns 4.8 Asche.
+    expect(nextState.resources.money).toBe(state.resources.money + 4.8);
   });
 
   it("substitutes or blocks unavailable products with a reputation penalty", () => {
@@ -272,6 +272,9 @@ describe("management tradeoff system", () => {
   it("adds stress only beyond the comfortable capacity", () => {
     let state: GameState = {
       ...createInitialGameState(),
+      day: 2,
+      // Isolate capacity from Day 2's separate commuter preference stress.
+      run: { ...createInitialGameState().run, modifierIds: createInitialGameState().run.modifierIds.map(() => "soft-opening" as const) },
       dayManagement: {
         ...createInitialGameState().dayManagement,
         actionPointsRemaining: 10

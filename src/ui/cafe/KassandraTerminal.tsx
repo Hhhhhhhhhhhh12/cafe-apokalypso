@@ -26,6 +26,8 @@ export function KassandraTerminal({ gameState, onConsult }: {
 
   return (
     <div className="kassandra-terminal">
+      {gameState.dayManagement.operation?.priority === "cash" &&
+        <p className="action-hint">Forecast: guest wishes. Cash priority may serve different recipes.</p>}
       {kassandraConsulted ? (
         <>
           <h4 ref={receiptRef} tabIndex={-1}>Forecast printed</h4>

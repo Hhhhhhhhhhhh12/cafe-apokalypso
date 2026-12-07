@@ -117,7 +117,7 @@ describe("action consequence feedback", () => {
     const before = openDay();
     before.dayManagement.offerReviewed = offerReviewed;
     const product = getProductById("filterkaffee");
-    expect(getExpectedProductIncome(before, product)).toBe(offerReviewed ? 1.7 : 1.5);
+    expect(getExpectedProductIncome(before, product)).toBe(offerReviewed ? 3.4 : 3.1);
     const after = gameReducer(before, { type: "serve_product", productId: product.id });
     expect(after.resources.money - before.resources.money).toBeCloseTo(getExpectedProductIncome(before, product));
   });

@@ -112,10 +112,10 @@ describe("guest entrance, departure and seat handover", () => {
     state = serve(state);
     expect(guest()).toBe("lieferfahrer-cem");
     expect(container.querySelector(".placeholder-guest-seated .cafe-pilot-asset--lukas")).not.toBeNull();
-    state.dayManagement.guestsLost = 7; // queue cycles back to a previously served Lukas
+    state.dayManagement.guestsLost = 7; // finite queue is exhausted instead of recycling a seated guest
     render({ ...state });
-    expect(guest()).toBe("laptop-lukas");
-    expect(container.querySelector(".cafe-pilot-asset--lukas")).toBeNull();
+    expect(guest()).toBeUndefined();
+    expect(container.querySelector(".placeholder-guest-seated .cafe-pilot-asset--lukas")).not.toBeNull();
     expect(frames.size).toBe(0);
   });
 

@@ -4,8 +4,8 @@ import { createInitialGameState } from "../src/game/engine/gameState";
 import { createInitialDayManagement } from "../src/game/engine/management";
 import { gameReducer } from "../src/game/engine/reducer";
 import { getTomorrowHelperBudget } from "../src/game/engine/selectors";
+import { OperationControls } from "../src/ui/cafe/OperationControls";
 import { readGameSave } from "../src/game/engine/save";
-import { GuestService } from "../src/ui/cafe/GuestService";
 import { RestockControls } from "../src/ui/cafe/CafeManagement";
 const noop = () => {};
 function dayFive() {
@@ -53,13 +53,12 @@ describe("management prototype in the current cafe", () => {
     expect(blocked.resources).toEqual(partial.resources);
     expect(blocked.dayManagement).toEqual(partial.dayManagement);
   });
-  it("offers the counter action only for assigned counter staff and disables it without capacity", () => {
+  it("offers a persistent operation plan for both staff and solo work", () => {
     const state = dayFive();
-    const render = (gameState: typeof state) => renderToStaticMarkup(<GuestService gameState={gameState} onServeProduct={noop} onRunStaffService={noop} />);
-    expect(render(state)).toContain("Start counter service");
-    expect(render({ ...state, helperAssignment: null })).not.toContain("Start counter service");
-    const exhausted = render({ ...state, dayManagement: { ...state.dayManagement, actionPointsRemaining: 0 } });
-    expect(exhausted).toMatch(/disabled="">Start counter service/);
+    const render = (gameState: typeof state) => renderToStaticMarkup(<OperationControls gameState={gameState} onAction={noop} />);
+    expect(render(state)).toContain("Run café");
+    expect(render({ ...state, helperAssignment: null })).toContain("Run café");
+    expect(render({ ...state, day: 2 })).not.toContain("Run café");
   });
   it("shows tomorrow's actual trial fee and remaining or missing cash in the active restock panel", () => {
     const base = createInitialGameState();

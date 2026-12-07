@@ -1,0 +1,23 @@
+.cafe-operation { border: 2px solid #6c4a34; border-radius: 12px; background: #fff6e6; padding: 10px 12px; margin: 10px 0; color: #482e22; }
+.cafe-operation__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cafe-operation__priorities { display: flex; gap: 4px; }
+.cafe-operation button, .cafe-operation select { min-height: 44px; min-width: 44px; border: 1px solid #866246; border-radius: 8px; padding: 8px 12px; color: #482e22; background: #fffaf0; font: inherit; cursor: pointer; }
+.cafe-operation button[aria-pressed="true"] { background: #2f6551; color: #fff; border-color: #244b3e; box-shadow: inset 0 -3px 0 #163b2d; }
+.cafe-operation button:disabled { cursor: default; opacity: .6; }
+.cafe-operation :is(button, select):focus-visible { outline: 3px solid #126b9a; outline-offset: 3px; }
+.cafe-operation__reserve { display: flex; gap: 6px; align-items: center; font-size: .85rem; }
+.cafe-operation__toggle { margin-left: auto; font-weight: 700 !important; }
+.cafe-operation__next { display: flex; gap: 8px; margin-top: 8px; font-size: .85rem; }
+.cafe-operation__next strong { white-space: nowrap; }
+.cafe-operation__next small { display: block; }
+.cafe-operation__pause { margin: 6px 0 0; font-size: .85rem; }
+.cafe-operation__result { display: block; margin-top: 4px; }
+.cafe-operation--running .cafe-operation__next strong::before { content: "● "; color: #286649; }
+@media (prefers-reduced-motion: no-preference) { .cafe-operation--running .cafe-operation__next strong::before { animation: operation-pulse 1.8s ease-in-out infinite; } }
+@keyframes operation-pulse { 50% { opacity: .35; } }
+
+.cafe-operation-result summary { cursor: pointer; min-height: 24px; }
+.cafe-operation-result[open] .status-message__text { display: block; margin-top: 6px; }
+/* Keep the existing closing shop inside its grid column at iPad width. */
+.workspace-grid--cafe .decor-shop, .workspace-grid--cafe .decor-row { min-width: 0; }
+.workspace-grid--cafe .decor-row .secondary-button { white-space: normal; overflow-wrap: anywhere; min-width: 0; }

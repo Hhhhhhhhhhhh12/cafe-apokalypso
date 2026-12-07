@@ -1,3 +1,4 @@
+import { canRoutineClear, getOperationPlan, getOperationStep } from "./operation";
 import {
   addUniqueAchievementIds,
   addUniqueDayAction,
@@ -166,7 +167,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     };
   }
 
-  let nextState = appendActionFeedback(state, applyAction(state, action), action);
+  // An explicit player action takes control before it can race the next routine step.
+  const autonomous = ["operation_tick", "start_operation", "pause_operation", "set_operation_plan"].includes(action.type);
+  const controlled = state.dayManagement.operation?.running && !autonomous
+    ? pauseOperation(state, "You took over. Resume when ready.") : state;
+  let nextState = appendActionFeedback(state, applyAction(controlled, action), action);
   if (isRushGuest(nextState) && !isRushGuest(state)) {
     nextState = {
       ...nextState,
@@ -205,7 +210,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
 /** Describe actual totals, including caps, helper effects and substitutions. */
 function appendActionFeedback(before: GameState, after: GameState, action: GameAction): GameState {
-  const showsFeedback = action.type === "run_staff_service" || action.type === "serve_product" || action.type === "serve_double_espresso" || action.type === "take_order" ||
+  const showsFeedback = action.type === "operation_tick" || action.type === "run_staff_service" || action.type === "serve_product" || action.type === "serve_double_espresso" || action.type === "take_order" ||
     action.type === "prepare_drink" || action.type === "clean_tables" || action.type === "clean_table";
   const actionsSpent = after.dayManagement.actionPointsSpent - before.dayManagement.actionPointsSpent;
   if (!showsFeedback || before.dayPhase !== "open" || actionsSpent <= 0) {
@@ -250,6 +255,26 @@ function applyAction(state: GameState, action: GameAction): GameState {
     case "take_order":
       return serveProduct(state, getDefaultProductForState(state).id);
 
+    case "set_operation_plan": {
+      if (state.day < 3 || (state.dayPhase !== "day_start" && state.dayPhase !== "open")) return state;
+      if (!["care", "cash"].includes(action.priority) || !Number.isInteger(action.reserve) || action.reserve < 0 || action.reserve > 2) return state;
+      const stopped = pauseOperation(state, "Plan updated. Ready when you are.");
+      return { ...stopped, dayManagement: { ...stopped.dayManagement, operation: {
+        ...getOperationPlan(stopped), priority: action.priority, reserve: action.reserve
+      } } };
+    }
+    case "pause_operation":
+      return pauseOperation(state, action.reason ?? "Paused by you.");
+    case "start_operation": {
+      const step = getOperationStep(state);
+      if (step.kind === "pause") return pauseOperation(state, step.reason);
+      const plan = getOperationPlan(state);
+      return { ...state, dayManagement: { ...state.dayManagement, operation: {
+        ...plan, running: true, generation: plan.generation + 1, pauseReason: ""
+      } }, statusMessage: "Café running. Pause whenever you want to intervene." };
+    }
+    case "operation_tick":
+      return operationTick(state, action.day, action.generation);
     case "run_staff_service":
       return runStaffService(state);
 
@@ -368,6 +393,9 @@ function serveProduct(state: GameState, productId: ProductId): GameState {
     };
   }
 
+  if (!getGuestForCustomer(state, state.dayManagement.customersServed + state.dayManagement.guestsLost))
+    return { ...state, statusMessage: "Today's guests have been served. Finish your café work, then close." };
+
   const actionState = spendActionPoint(state, "serve another order");
   if (!actionState) {
     return noActionCapacityState(state);
@@ -420,6 +448,51 @@ function serveProduct(state: GameState, productId: ProductId): GameState {
   // applySuccessfulServe already sets the status message to the served guest's
   // narrative serve line (plus any helper flavor note).
   return applySuccessfulServe(actionState, requestedProduct);
+}
+
+function pauseOperation(state: GameState, reason: string): GameState {
+  const plan = getOperationPlan(state);
+  return { ...state, dayManagement: { ...state.dayManagement, operation: {
+    ...plan, running: false, generation: plan.generation + 1, pauseReason: reason
+  } } };
+}
+
+function operationTick(state: GameState, day: number, generation: number): GameState {
+  const plan = getOperationPlan(state);
+  if (!plan.running || day !== state.day || generation !== plan.generation) return state;
+  const step = getOperationStep(state);
+  if (step.kind === "pause") return pauseOperation(state, step.reason);
+  let after: GameState;
+  if (step.kind === "clean") {
+    after = cleanTable(state, step.tableId, true);
+  } else {
+    const ready = step.free ? {
+      ...state, dayManagement: { ...state.dayManagement,
+        helperExtraOrdersRemaining: Math.max(0, state.dayManagement.helperExtraOrdersRemaining - 1),
+        dayThreeObservations: state.dayManagement.dayThreeObservations ? {
+          ...state.dayManagement.dayThreeObservations,
+          janaServed: state.dayManagement.dayThreeObservations.janaServed || state.helperAssignment?.helperId === "jana"
+        } : undefined,
+        dayFiveHelperImpact: state.dayManagement.dayFiveHelperImpact ? {
+          ...state.dayManagement.dayFiveHelperImpact, extraOrders: state.dayManagement.dayFiveHelperImpact.extraOrders + 1
+        } : undefined
+      }
+    } : spendActionPoint(state, "serve the next order");
+    if (!ready) return pauseOperation(state, "Shift time used. Ready to close.");
+    after = applySuccessfulServe(ready, step.product, false);
+  }
+  after = { ...after, dayManagement: { ...after.dayManagement, operation: {
+    ...plan, generation: plan.generation + 1,
+    staffOrdersRemaining: step.kind === "serve" && step.free && state.dayManagement.helperExtraOrdersRemaining === 0
+      ? Math.max(0, plan.staffOrdersRemaining - 1) : plan.staffOrdersRemaining,
+    bonusDue: step.kind === "serve" ? !step.free && (after.dayManagement.helperExtraOrdersRemaining > 0 || plan.staffOrdersRemaining > 0) : plan.bonusDue,
+    served: plan.served + (step.kind === "serve" ? 1 : 0),
+    cleanups: plan.cleanups + (step.kind === "clean" ? 1 : 0)
+  } } };
+  if (after.pendingEvents.some(id => !state.pendingEvents.includes(id)))
+    return pauseOperation(after, "A story moment arrived. Read Today, then resume.");
+  const next = getOperationStep(after);
+  return next.kind === "pause" ? pauseOperation(after, next.reason) : after;
 }
 
 function runStaffService(state: GameState): GameState {
@@ -510,6 +583,7 @@ function applySuccessfulServe(
 
   for (let index = 0; index < orderCount; index += 1) {
     const servedGuest = getGuestForCustomer(workingState, management.customersServed + management.guestsLost);
+    if (!servedGuest) break;
     const missingIngredients = getMissingIngredients(
       product,
       supplies,
@@ -779,7 +853,7 @@ function applySuccessfulServe(
     flavorLines.push(`Both rush orders landed. A guest asks if this table will be here when they come back. Rush tip +${formatAsche(rush.tip)}, Rep +${rush.reputationGained}.`);
   }
 
-  if (helperExtraOrder) {
+  if (helperExtraOrder && management.customersServed > state.dayManagement.customersServed + 1) {
     management = {
       ...management,
       helperExtraOrdersRemaining: Math.max(0, management.helperExtraOrdersRemaining - 1)
@@ -901,7 +975,7 @@ function cleanTables(state: GameState): GameState {
   return cleanTable(state, state.dayManagement.dirtyTableIds[0]);
 }
 
-function cleanTable(state: GameState, tableId: TableId | undefined): GameState {
+function cleanTable(state: GameState, tableId: TableId | undefined, routine = false): GameState {
   if (state.dayPhase !== "open") {
     return {
       ...state,
@@ -916,7 +990,7 @@ function cleanTable(state: GameState, tableId: TableId | undefined): GameState {
     };
   }
 
-  if (tableId && canJanaClearTable(state)) {
+  if (tableId && (canJanaClearTable(state) || (routine && canRoutineClear(state)))) {
     return {
       ...clearTableWithJana(state, tableId),
       completedActions: addUniqueDayAction(state.completedActions, "clean_tables"),
@@ -924,7 +998,7 @@ function cleanTable(state: GameState, tableId: TableId | undefined): GameState {
     };
   }
 
-  const researchEarned = tableId ? getManualWipeResearch(state, tableId) : 0;
+  const researchEarned = tableId && !routine ? getManualWipeResearch(state, tableId) : 0;
   const actionState = spendActionPoint(state, "clean the tables");
   if (!actionState) {
     return noActionCapacityState(state);
@@ -1327,6 +1401,8 @@ function openDay(state: GameState): GameState {
   const shortStaffedPenalty = modifier.id === "short-staffed" && !state.helperAssignment ? 1 : 0;
   const baristaTraining = assignment?.helperId === "nino" && assignment.taskId === "barista" &&
     state.trainedStaff?.includes("nino") ? 1 : 0;
+  const openingActions = state.dayManagement.actionPointsRemaining + levelBonuses.extraAP -
+    shortStaffedPenalty + baristaTraining + (state.purchasedUpgrades.includes("second-table") ? 1 : 0);
   const management: GameState["dayManagement"] = {
     ...state.dayManagement,
     ...(getRushStart(state.day) !== null ? {
@@ -1341,13 +1417,11 @@ function openDay(state: GameState): GameState {
         ? 1
         : 0,
     helperDecisionMade: true,
+    ...(state.dayManagement.operation ? { operation: { ...getOperationPlan(state), running: false,
+      staffOrdersRemaining: assignment && ["service", "counter", "barista"].includes(assignment.taskId)
+        ? Math.max(0, openingActions - (assignment.taskId === "barista" ? 0 : 1)) : 0 } } : {}),
     // second-table upgrade: the extra seating enables one additional order per shift.
-    actionPointsRemaining:
-      state.dayManagement.actionPointsRemaining +
-      levelBonuses.extraAP -
-      shortStaffedPenalty +
-      baristaTraining +
-      (state.purchasedUpgrades.includes("second-table") ? 1 : 0)
+    actionPointsRemaining: openingActions
   };
 
   if (state.helperAssignment) {

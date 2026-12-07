@@ -1,3 +1,4 @@
+import { useCafeOperation } from "./useCafeOperation";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { gameReducer } from "../game/engine/reducer";
 import { createFreshRunState } from "../game/engine/gameState";
@@ -80,6 +81,8 @@ export function App() {
       setStorageStatus((currentStatus) => resolveStorageStatusAfterSave(currentStatus, result.ok));
     }
   }, [gameState, storage, canAutoSave]);
+
+  useCafeOperation(gameState, dispatch, canAutoSave && (storageStatus === null || storageStatus === "unavailable"));
 
   // Achievement toast queue — detect newly unlocked achievements each render
   const seenAchievementsRef = useRef<readonly string[]>(gameState.unlockedAchievements);

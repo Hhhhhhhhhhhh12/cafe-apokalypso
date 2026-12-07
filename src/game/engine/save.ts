@@ -99,6 +99,13 @@ function normalizeLoadedState(parsedSave: GameState): GameState {
     };
   }
 
+  if (state.dayManagement.operation?.running) {
+    state.dayManagement = { ...state.dayManagement, operation: {
+      ...state.dayManagement.operation, running: false,
+      generation: state.dayManagement.operation.generation + 1,
+      pauseReason: "Welcome back. Review the café, then resume."
+    } };
+  }
   return state;
 }
 
