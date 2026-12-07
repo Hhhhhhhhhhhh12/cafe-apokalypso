@@ -1,3 +1,4 @@
+import { getDecorTier } from "../src/game/data/decor";
 import { describe, expect, it } from "vitest";
 import { createFreshRunState, createInitialGameState } from "../src/game/engine/gameState";
 import { createInitialDayManagement, getProductById } from "../src/game/engine/management";
@@ -146,7 +147,7 @@ describe("late-week rush", () => {
   });
 });
 
-it("funds a furnished setup while keeping the first décor upgrade out of reach after a quiet opening", () => {
+it("funds a furnished setup and charges the first affordable décor upgrade after opening", () => {
   let state = createFreshRunState();
   for (const slot of ["machine", "grinder", "seating"] as const) {
     state = gameReducer(state, { type: "buy_equipment", slot });
@@ -158,6 +159,6 @@ it("funds a furnished setup while keeping the first décor upgrade out of reach 
   const closed = gameReducer(state, { type: "complete_day" });
   expect(closed.daySummary?.objectiveCompleted).toBe(true);
   const attempted = gameReducer(closed, { type: "upgrade_decor", slot: "cups" });
-  expect(attempted.decor.cups).toBe(closed.decor.cups);
-  expect(attempted.resources.money).toBe(closed.resources.money);
+  expect(attempted.decor.cups).toBe(closed.decor.cups + 1);
+  expect(attempted.resources.money).toBeCloseTo(closed.resources.money - getDecorTier("cups", closed.decor.cups + 1)!.cost);
 });

@@ -37,18 +37,14 @@ function reload(state: GameState): GameState {
 }
 
 describe("Day 4 second brew group", () => {
-  it("does not count a repeated queue identity as two waiting guests or two recoveries", () => {
+  it("uses real later guests instead of an infinitely repeated strange guest", () => {
     const state = gameReducer(openDayFour(), install);
     state.dayManagement.customersServed = 3;
     expect(getGuestForCustomer(state, 3)?.id).toBe("herr-grau");
-    expect(getGuestForCustomer(state, 4)?.id).toBe("herr-grau");
-    expect(getDoubleEspressoOption(state).unavailable).toBe("Two guests must be waiting.");
-    const refused = gameReducer(state, double);
-    expect(refused.dayManagement).toEqual(state.dayManagement);
-    expect(refused.supplies).toEqual(state.supplies);
-    const served = gameReducer(state, single);
-    expect(served.dayManagement.customersServed).toBe(4);
-    expect(served.dayManagement.heartsRestored).toBe(1);
+    expect(getGuestForCustomer(state, 4)?.id).not.toBe("herr-grau");
+    const last = { ...state, dayManagement: { ...state.dayManagement, customersServed: 100 } };
+    expect(getDoubleEspressoOption(last).unavailable).toBe("Two guests must be waiting.");
+    expect(gameReducer(last, single).dayManagement).toEqual(last.dayManagement);
   });
   it("only fits during an open shift from Day 4 onward and records the discovery once for free", () => {
     const state = openDayFour();

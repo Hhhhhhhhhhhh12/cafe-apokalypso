@@ -1,5 +1,38 @@
 # Codex Handoff
 
+## Management core candidate — 2026-12-07
+
+The user rejected the previous prototype as an adequate core and commissioned
+an autonomous redesign with subagents. Candidate branch: `codex/management-core-loop`,
+based on merged main `51b7a215d23cb145e1f0b06b1d97da7cbf9ebe9b` (PR #244).
+See [design and economic assumptions](MANAGEMENT_CORE_CANDIDATE.md).
+
+Implemented: persistent player-started operation from Day 3, care/cash priorities,
+0–2 reserved actions, actual table cleanup, bounded productive staff capacity,
+finite real guest demand, stock/story/manual/background/reload pauses. Prices are
+an explicit economic candidate; wages and stock costs retain existing values.
+The approved room, character artwork and seat anchors were not changed.
+
+Two read-only subagents reviewed core decisions and implementation. Their findings
+(phantom last-guest sales, invisible free-order guests, Day-3 patience exception)
+were corrected and covered with targeted regressions. Local verification stayed
+below the 15-minute package budget, each run below 5 minutes: 206 targeted tests
+in the final engine/save/guest group, an earlier 46-case operation/clock/service
+and recovery group (overlapping core cases), TypeScript and scoped ESLint passed.
+The existing deterministic seven-day route through the letter also passed
+(19.9 seconds including process startup). Isolated Chromium at 1024×768 passed
+care/cash comparison, pause, reload without production, closing and overflow
+checks in 24.6 seconds. Care gained two hearts for two actions; cash gained one
+heart for one action with higher revenue from the identical starting state.
+
+The user subsequently explicitly requested main integration. The integration
+candidate reconciles current main `a02cdfa` (Research/training/rushes from #242 and
+jsdom from #240) with this core. Current main wages/shop prices remain intact;
+menu prices follow the core candidate. Routine cleanup earns no manual Research,
+and trained helper effects feed the operation planner. Main integration proceeds
+through a PR and regular CI. Human acceptance and finished economic balance are
+not established by technical checks. No native build or publication is requested.
+
 ## Cloud-to-local reconciliation — 2026-12-07
 
 This snapshot reconciles the readable cloud handovers with GitHub main

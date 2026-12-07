@@ -192,15 +192,10 @@ export function getGuestForCustomer(
     (guest) => guest.category === "subtly_strange"
   );
 
-  if (index >= 3 && strangePool.length > 0) {
-    return strangePool[(index - 3) % strangePool.length];
-  }
-
-  if (normalPool.length > 0) {
-    return normalPool[index % normalPool.length];
-  }
-
-  return dayGuests[index % dayGuests.length];
+  // Keep the established first strange arrival, then admit the rest of the
+  // day's real roster. No infinitely repeating Grau/Meda queue.
+  const queue = [...normalPool.slice(0, 3), ...strangePool, ...normalPool.slice(3)];
+  return queue[index];
 }
 
 export interface NextGuestPreview {
@@ -278,8 +273,12 @@ export function canImproveRecoveryByTidying(state: GameState): boolean {
  * choose a drink with some foresight. Deterministic — uses the same guest
  * selection as the serve flow. Returns null when the café is not actively open.
  */
+export function hasPendingOperationBonus(state: GameState): boolean {
+  return Boolean(state.dayManagement.operation?.bonusDue && (state.dayManagement.helperExtraOrdersRemaining > 0 || state.dayManagement.operation.staffOrdersRemaining > 0));
+}
+
 export function getNextGuestPreview(state: GameState): NextGuestPreview | null {
-  if (state.dayPhase !== "open" || state.dayManagement.actionPointsRemaining <= 0) {
+  if (state.dayPhase !== "open" || (state.dayManagement.actionPointsRemaining <= 0 && !hasPendingOperationBonus(state))) {
     return null;
   }
 

@@ -6,7 +6,7 @@ export const weekOneProducts = [
     name: "Filter Coffee",
     category: "drink",
     firstDay: 1,
-    basePrice: 2.2,
+    basePrice: 4.4,
     ingredients: { coffee: 1 },
     qualityTier: 1,
     summary: "The grounded first drink for the opening café loop."
@@ -16,7 +16,7 @@ export const weekOneProducts = [
     name: "Espresso",
     category: "drink",
     firstDay: 1,
-    basePrice: 2.4,
+    basePrice: 4.8,
     ingredients: { coffee: 1 },
     qualityTier: 2,
     summary: "Fast, simple, and useful for impatient guests."
@@ -26,7 +26,7 @@ export const weekOneProducts = [
     name: "Cappuccino",
     category: "drink",
     firstDay: 1,
-    basePrice: 3.4,
+    basePrice: 6.8,
     ingredients: { coffee: 1, milk: 1 },
     qualityTier: 3,
     summary: "A higher-expectation product for quality-sensitive guests."
@@ -36,7 +36,7 @@ export const weekOneProducts = [
     name: "Croissant",
     category: "food",
     firstDay: 1,
-    basePrice: 2.8,
+    basePrice: 5.6,
     ingredients: { pastries: 1 },
     qualityTier: 1,
     summary: "Basic pastry stock for the early café economy."
@@ -46,7 +46,7 @@ export const weekOneProducts = [
     name: "Coffee + Croissant",
     category: "combo",
     firstDay: 3,
-    basePrice: 4.6,
+    basePrice: 9.2,
     ingredients: { coffee: 1, pastries: 1 },
     qualityTier: 2,
     summary: "The first simple daily-offer style combo."
@@ -56,7 +56,7 @@ export const weekOneProducts = [
     name: "Pour-Over Special",
     category: "drink",
     firstDay: 4,
-    basePrice: 4.2,
+    basePrice: 8.4,
     ingredients: { coffee: 2 },
     qualityTier: 3,
     summary:

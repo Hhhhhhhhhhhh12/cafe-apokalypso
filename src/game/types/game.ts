@@ -66,7 +66,20 @@ export interface HelperAssignment {
 
 export type SupplyPurchaseState = SupplyState;
 
+export interface OperationPlan {
+  priority: "care" | "cash";
+  reserve: number;
+  running: boolean;
+  generation: number;
+  bonusDue: boolean;
+  staffOrdersRemaining: number;
+  served: number;
+  cleanups: number;
+  pauseReason: string;
+}
+
 export interface DayManagementState {
+  operation?: OperationPlan;
   actionPointsRemaining: number;
   actionPointsSpent: number;
   customersServed: number;
@@ -256,6 +269,10 @@ export type GameAction =
   | { type: "take_order" }
   | { type: "serve_product"; productId: ProductId }
   | { type: "run_staff_service" }
+  | { type: "set_operation_plan"; priority: "care" | "cash"; reserve: number }
+  | { type: "start_operation" }
+  | { type: "pause_operation"; reason?: string }
+  | { type: "operation_tick"; day: number; generation: number }
   | { type: "install_second_brew_group" }
   | { type: "serve_double_espresso" }
   | { type: "prepare_drink" }
