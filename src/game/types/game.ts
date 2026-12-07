@@ -255,6 +255,7 @@ export interface GameState {
 export type GameAction =
   | { type: "take_order" }
   | { type: "serve_product"; productId: ProductId }
+  | { type: "run_staff_service" }
   | { type: "install_second_brew_group" }
   | { type: "serve_double_espresso" }
   | { type: "prepare_drink" }

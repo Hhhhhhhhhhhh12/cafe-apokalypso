@@ -88,6 +88,7 @@ export function CafeInteraction({
         <GuestService
           gameState={gameState}
           onServeProduct={(productId) => onAction({ type: "serve_product", productId })}
+          onRunStaffService={() => onAction({ type: "run_staff_service" })}
           onServeDoubleEspresso={() => onAction({ type: "serve_double_espresso" })}
           onGoToDoor={onGoToDoor}
         />

@@ -1,3 +1,4 @@
+import { HelperBudgetHint } from "./HelperBudgetHint";
 import type { ReactNode } from "react";
 
 import {
@@ -83,6 +84,7 @@ export function SupplyPurchaseControls({
           : `Restock · €${preview.totalCost} → €${preview.balanceAfter} left`}
       </button>
 
+      <HelperBudgetHint gameState={gameState} />
       {children}
     </div>
   );
