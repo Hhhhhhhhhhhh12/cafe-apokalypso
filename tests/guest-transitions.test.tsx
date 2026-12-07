@@ -67,13 +67,13 @@ afterEach(() => {
 });
 
 describe("guest entrance, departure and seat handover", () => {
-  it("introduces Paula after the first Day 1 order", () => {
+  it("introduces Fatou after the first Day 1 order", () => {
     const state = createInitialGameState();
     render(state); arrive();
     serve(state);
     expect(guest()).toBe("pendler-kemal");
     exit(); arrive();
-    expect(guest()).toBe("pendlerin-paula");
+    expect(guest()).toBe("pendlerin-fatou");
     expect(container.querySelector(".placeholder-guest-seated")).toBeNull();
     expect(container.querySelector(".cafe-pilot-asset--cem-standing")).toBeNull();
   });

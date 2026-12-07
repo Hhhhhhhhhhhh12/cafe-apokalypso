@@ -627,6 +627,21 @@ describe("management tradeoff system", () => {
     expect(getVisibleKassandraMessages(daySixState).length).toBeGreaterThan(0);
   });
 
+  it("keeps Jana's automatic pickup free and ignores stale trips during operation", () => {
+    const ready = gameReducer(createDayStartState(3), { type: "select_helper", helperId: "jana", taskId: "cleaning" });
+    const state = gameReducer(ready, { type: "open_day" });
+    state.dayManagement.dirtyTableIds = ["left", "right"];
+    state.dayManagement.operation = { ...state.dayManagement.operation!, running: true };
+    const actions = state.dayManagement.actionPointsRemaining;
+    const pickup = (tableId: "left" | "right") => ({ type: "jana_clear_table" as const, tableId });
+    expect(gameReducer(state, pickup("right"))).toEqual(state);
+    const after = gameReducer(state, pickup("left"));
+    expect(after.dayManagement.dirtyTableIds).toEqual(["right"]);
+    expect(after.dayManagement.actionPointsRemaining).toBe(actions);
+    expect(after.dayManagement.operation?.running).toBe(true);
+    expect(gameReducer(after, pickup("right"))).toEqual(after);
+  });
+
   it("lets Jana clear one dirty table on Day 3 and reports a shortage even when the guest gets an available drink", () => {
     const ready = { ...createDayStartState(3), supplies: { coffee: 5, milk: 0, pastries: 1 } };
     const assigned = gameReducer(ready, { type: "select_helper", helperId: "jana", taskId: "cleaning" });
@@ -654,8 +669,8 @@ describe("management tradeoff system", () => {
     expect(closed.daySummary?.objectiveCompleted).toBe(true);
     expect(closed.daySummary?.helperAutonomyRecap).toBe("Jana cleared a table without using one of your actions.");
     expect(closed.daySummary?.flavorLines).toContain("Missing at the counter: Milk.");
-    expect(closed.dayManagement.dirtyTableIds).toEqual([]);
-    expect(closed.daySummary?.flavorLines.join(" ")).not.toContain("still needed clearing");
+    expect(closed.dayManagement.dirtyTableIds).toEqual(["left"]);
+    expect(closed.daySummary?.flavorLines.join(" ")).toContain("1 table still needed clearing at closing.");
   });
 
   it.each([1, 2])("reports whether Jana served an extra guest on Day 3 with %i coffee", (coffee) => {

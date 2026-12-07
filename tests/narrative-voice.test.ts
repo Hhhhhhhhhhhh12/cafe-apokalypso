@@ -71,16 +71,14 @@ describe("guest serve lines", () => {
     expect(getServeLineForCustomer(dayFour, 3)).toBe(herrGrau?.serveLine);
   });
 
-  it("serves Kemal, Paula and Fatou as distinct Day-1 guests", () => {
+  it("serves Kemal and Fatou as distinct Day-1 guests", () => {
     const dayOne = stateForDay(1);
     const kemal = weekOneGuests.find((guest) => guest.id === "pendler-kemal");
     const fatou = weekOneGuests.find((guest) => guest.id === "pendlerin-fatou");
-    const paula = weekOneGuests.find((guest) => guest.id === "pendlerin-paula");
     const nele = weekOneGuests.find((guest) => guest.id === "freelancerin-nele");
 
     expect(getServeLineForCustomer(dayOne, 0)).toBe(kemal?.serveLine);
-    expect(getServeLineForCustomer(dayOne, 1)).toBe(paula?.serveLine);
-    expect(getServeLineForCustomer(dayOne, 2)).toBe(fatou?.serveLine);
+    expect(getServeLineForCustomer(dayOne, 1)).toBe(fatou?.serveLine);
     expect(getServeLineForCustomer(dayOne, 0)).not.toBe(
       getServeLineForCustomer(dayOne, 1)
     );

@@ -1,3 +1,6 @@
+import { useCoffeeVisits } from "./useCoffeeVisits";
+import brewingAsset from "../../../assets/sprites/guests/placeholder-staff-paula-brew-v01.png";
+import ownerAsset from "../../../assets/sprites/guests/placeholder-staff-paula-apron-v01.png";
 import { hasPendingOperationBonus } from "../../game/engine/selectors";
 import { OperationControls } from "./OperationControls";
 import { RecoveryHearts } from "./RecoveryHearts";
@@ -226,15 +229,15 @@ export function CafePlaceholder({
   const guestIsImpatient = showQueueGuest && patience &&
     (patience.critical || patience.patience / patience.max < 0.3);
 
-  // Paula entrance phases
-  const [paulaPhase, setPaulaPhase] = useState<
-    "at-door" | "walking" | "idle" | "walking-to-counter" | "walking-to-door" | "leaving-queue"
+  // Guest entrance phases
+  const [guestPhase, setGuestPhase] = useState<
+    "at-door" | "walking" | "idle" | "brewing" | "walking-to-counter" | "walking-to-door" | "leaving-queue"
   >(() => prefersReducedMotion() ? "idle" : "at-door");
 
   const [queueGuest, setQueueGuest] = useState<GuestId>(incomingGuestId);
 
   // Adjust-during-render: when the queue toggles, snapshot the guest for this
-  // opening and place Paula — reading customersServed directly instead of
+  // opening and place the guest — reading customersServed directly instead of
   // smuggling it past the effect deps via a ref. With reduced motion she goes
   // straight to idle here; rAF timing can't be relied on (hidden tabs), and
   // there is no walk to stage anyway.
@@ -243,43 +246,49 @@ export function CafePlaceholder({
     setPrevShowQueueGuest(showQueueGuest);
     if (showQueueGuest) {
       setQueueGuest(incomingGuestId);
-      setPaulaPhase(prefersReducedMotion() ? "idle" : "at-door");
+      setGuestPhase(prefersReducedMotion() ? "idle" : "at-door");
     } else if (!isOpen || shiftOver) {
-      setPaulaPhase("at-door");
+      setGuestPhase("at-door");
     }
   }
 
   // The walk itself stays in an effect: it needs a painted "at-door" frame
   // before flipping to "walking", so the set happens inside rAF callbacks.
   useEffect(() => {
-    if (!showQueueGuest || paulaPhase !== "at-door" || prefersReducedMotion()) {
+    if (!showQueueGuest || guestPhase !== "at-door" || prefersReducedMotion()) {
       return;
     }
     let raf2 = 0;
     const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => setPaulaPhase("walking"));
+      raf2 = requestAnimationFrame(() => setGuestPhase("walking"));
     });
     return () => {
       cancelAnimationFrame(raf1);
       cancelAnimationFrame(raf2);
     };
-  }, [paulaPhase, showQueueGuest]);
+  }, [guestPhase, showQueueGuest]);
 
   // A serve sends the current guest to the counter before the queue advances.
+  const coffeeUsed = gameState.dayManagement.suppliesUsed.coffee;
+  const [prevCoffee, setPrevCoffee] = useState(coffeeUsed);
+  const brewing = guestPhase === "brewing";
+  const seatedService = gameState.day <= 3;
+  const visits = useCoffeeVisits(gameState, brewing, prefersReducedMotion());
   const [prevServed, setPrevServed] = useState(customersServed);
   const [prevQueuePosition, setPrevQueuePosition] = useState(queuePosition);
   if (prevQueuePosition !== queuePosition) {
     setPrevQueuePosition(queuePosition);
     setPrevServed(customersServed);
+    setPrevCoffee(coffeeUsed);
     if (
       customersServed > prevServed && isOpen && !shiftOver &&
-      (paulaPhase === "idle" || paulaPhase === "walking") && !prefersReducedMotion()
+      (guestPhase === "idle" || guestPhase === "walking") && !prefersReducedMotion()
     ) {
-      setPaulaPhase("walking-to-counter");
+      setGuestPhase(coffeeUsed > prevCoffee ? "brewing" : "walking-to-counter");
     } else if (gameState.day >= 4 && customersServed === prevServed &&
-      queuePosition > prevQueuePosition && paulaPhase === "idle" && !prefersReducedMotion()) {
-      setPaulaPhase("leaving-queue");
-    } else if (paulaPhase !== "walking-to-counter" && paulaPhase !== "walking-to-door" && paulaPhase !== "leaving-queue") {
+      queuePosition > prevQueuePosition && guestPhase === "idle" && !prefersReducedMotion()) {
+      setGuestPhase("leaving-queue");
+    } else if (!brewing && guestPhase !== "walking-to-counter" && guestPhase !== "walking-to-door" && guestPhase !== "leaving-queue") {
       // Reduced-motion serves advance immediately. Exiting guests keep their sprite.
       setQueueGuest(incomingGuestId);
     }
@@ -287,17 +296,24 @@ export function CafePlaceholder({
 
   // If an animation is interrupted, restore a selectable guest.
   useEffect(() => {
-    if (paulaPhase === "walking") {
-      const timer = setTimeout(() => setPaulaPhase("idle"), 1350);
+    if (brewing) {
+      const timer = setTimeout(() => {
+        if (seatedService) setQueueGuest(incomingGuestId);
+        setGuestPhase(seatedService ? "at-door" : "walking-to-door");
+      }, 2500);
       return () => clearTimeout(timer);
     }
-    if (paulaPhase !== "walking-to-counter" && paulaPhase !== "walking-to-door" && paulaPhase !== "leaving-queue") return;
+    if (guestPhase === "walking") {
+      const timer = setTimeout(() => setGuestPhase("idle"), 1350);
+      return () => clearTimeout(timer);
+    }
+    if (guestPhase !== "walking-to-counter" && guestPhase !== "walking-to-door" && guestPhase !== "leaving-queue") return;
     const timer = setTimeout(() => {
       setQueueGuest(incomingGuestId);
-      setPaulaPhase(prefersReducedMotion() ? "idle" : "at-door");
-    }, paulaPhase === "walking-to-counter" ? 850 : 1550);
+      setGuestPhase(prefersReducedMotion() ? "idle" : "at-door");
+    }, guestPhase === "walking-to-counter" ? 850 : 1550);
     return () => clearTimeout(timer);
-  }, [incomingGuestId, paulaPhase]);
+  }, [incomingGuestId, guestPhase, brewing, seatedService]);
 
   // A2: Serve reaction bubble — first sentence of statusMessage, shown 2.5 s
   const [serveReaction, setServeReaction] = useState<SceneLine | null>(null);
@@ -393,20 +409,26 @@ export function CafePlaceholder({
   }, [gameState.day, gameState.dayManagement.customersServed, gameState.dayManagement.moneyEarned, gameState.dayPhase, gameState.resources.reputation]);
 
   const visibleGuests = getDioramaGuestVisibility(gameState);
-  const frontOfQueue = showQueueGuest || paulaPhase === "walking-to-counter" ||
-    paulaPhase === "walking-to-door" || paulaPhase === "leaving-queue" ? queueGuest : null;
+  const frontOfQueue = showQueueGuest || brewing || guestPhase === "walking-to-counter" ||
+    guestPhase === "walking-to-door" || guestPhase === "leaving-queue" ? queueGuest : null;
   const queueIncludes = (guestId: GuestId) => frontOfQueue === guestId || followingGuest?.id === guestId;
+  // Restored shifts keep their existing seating. Live coffee visits own their
+  // chair until departure, even after the next order has been taken.
+  const [liveGuests, setLiveGuests] = useState<GuestId[]>([]);
+  if (!isOpen && liveGuests.length) setLiveGuests([]);
+  const arrivals = visits.filter(v => !liveGuests.includes(v.guest));
+  if (arrivals.length) setLiveGuests([...liveGuests, ...arrivals.map(v => v.guest)]);
   const seatedGuests: SeatedGuestId[] = ([
     ["laptop-lukas", visibleGuests.lukas], ["cappuccino-christa", visibleGuests.christa],
     ["pendlerin-fatou", visibleGuests.fatou], ["nachbarin-mira", visibleGuests.mira],
     ["meda", visibleGuests.meda], ["freelancerin-nele", visibleGuests.nele]
-  ] as const).filter(([id, visible]) => visible && !queueIncludes(id)).map(([id]) => id);
+  ] as const).filter(([id, visible]) => visible && !queueIncludes(id) && !liveGuests.includes(id)).map(([id]) => id);
   const nextGuest = getNextGuestPreview(gameState);
   const recovery = nextGuest?.recovery;
   const wantedProduct = getAvailableProducts(gameState).find(product => product.name === nextGuest?.wants);
   const canTakeOrder =
     canInteract && showQueueGuest && queueGuest === incomingGuestId &&
-    paulaPhase === "idle";
+    guestPhase === "idle";
 
   const cleanTable = (tableId: TableId) => {
     headingRef.current?.focus({ preventScroll: true });
@@ -414,6 +436,42 @@ export function CafePlaceholder({
     else onAction?.({ type: "clean_table", tableId });
   };
   const dirtyTableIds = new Set(gameState.dayManagement.dirtyTableIds);
+
+  for (const visit of visits) {
+    if (visit.table && visit.phase !== "leaving") dirtyTableIds.delete(visit.table);
+  }
+  const janaOnShift = gameState.day === 3 && isOpen && !shiftOver &&
+    gameState.helperAssignment?.helperId === "jana";
+  const firstDirty = gameState.dayManagement.dirtyTableIds[0];
+  const janaTarget = janaOnShift && canInteract && canJanaClearTable(gameState) &&
+    dirtyTableIds.has(firstDirty) ? firstDirty : undefined;
+  const [janaCarryingFrom, setJanaCarryingFrom] = useState<TableId | null>(null);
+  useEffect(() => {
+    if (!janaTarget || !onAction) return;
+    const reduced = prefersReducedMotion();
+    const pickup = setTimeout(() => {
+      onAction({ type: "jana_clear_table", tableId: janaTarget });
+      if (!reduced) setJanaCarryingFrom(janaTarget);
+    }, reduced ? 0 : 850);
+    return () => clearTimeout(pickup);
+  }, [janaTarget, onAction]);
+  useEffect(() => {
+    if (!janaCarryingFrom) return;
+    const drop = setTimeout(() => setJanaCarryingFrom(null), 1050);
+    return () => clearTimeout(drop);
+  }, [janaCarryingFrom]);
+  const janaServed = janaOnShift && gameState.dayManagement.dayThreeObservations?.janaServed === true;
+  const [previousJanaServed, setPreviousJanaServed] = useState(janaServed);
+  const [showJanaServe, setShowJanaServe] = useState(false);
+  if (previousJanaServed !== janaServed) {
+    setPreviousJanaServed(janaServed);
+    setShowJanaServe(janaServed);
+  }
+  useEffect(() => {
+    if (!showJanaServe) return;
+    const timer = setTimeout(() => setShowJanaServe(false), 2200);
+    return () => clearTimeout(timer);
+  }, [showJanaServe]);
 
   const showWeirdness = gameState.weirdnessVisible || gameState.day >= 7 || gameState.hiddenWeirdness >= 3;
   const kassandraAwake = gameState.kassandraInstalled || gameState.day >= 6;
@@ -546,13 +604,6 @@ export function CafePlaceholder({
               </div>
             )}
             <CafeShiftHelper gameState={gameState} />
-            {playFirstCup && (
-              <div className="cafe-first-cup" style={{ left: "42%", bottom: "58%", width: "3.25%", zIndex: 24 }} aria-hidden="true">
-                <div className="cafe-first-cup__steam"><span /><span /><span /></div>
-                <img src={approvedCupAsset} alt="" />
-                <div className="cafe-first-cup__coffee"><span /></div>
-              </div>
-            )}
             {isDusty && <div className="cafe-dust" aria-hidden="true" />}
             {gameState.equipment.clock >= 1 && (
               <img className="cafe-approved-wall-clock" src={approvedWallClockAsset} alt="" aria-hidden="true" />
@@ -605,7 +656,40 @@ export function CafePlaceholder({
               <div className="cafe-room-shadow" aria-hidden="true" />
 
               {/* Counter with sprite props */}
-              <div className="cafe-counter">
+              {janaOnShift && (
+                <div className={`cafe-jana cafe-jana--${gameState.helperAssignment?.taskId}`}
+                  data-table={janaCarryingFrom ?? janaTarget}
+                  data-trip={janaCarryingFrom ? "return" : janaTarget ? "out" : undefined}
+                  data-cleared={gameState.dayManagement.helperAutonomousActions > 0}>
+                  <span className="cafe-staff" data-staff="jana" role="img" aria-label="Jana" />
+                  {showJanaServe && <span role="status">+1 guest</span>}
+                  {janaCarryingFrom && <span className="cafe-jana__cup" aria-hidden="true" />}
+                </div>
+              )}
+              <div className="cafe-counter" data-brewing={brewing || undefined}>
+                <div className="cafe-owner">
+                  <img src={ownerAsset} alt="Paula · Café owner" />
+                  <img className="cafe-owner__reach" src={brewingAsset} alt="" />
+                </div>
+                {brewing && (
+                  <div className="cafe-brew" aria-hidden="true"
+                    onAnimationEnd={(event) => {
+                      if (event.animationName !== "cafe-cup-delivery") return;
+                      if (seatedService) setQueueGuest(incomingGuestId);
+                      setGuestPhase(seatedService ? "at-door" : "walking-to-door");
+                    }}>
+                    <svg viewBox="0 0 24 18" fill="#fff2cf" stroke="#643925" strokeWidth="1.4">
+                      <path d="M17 5h4q5 6-5 7" fill="none" strokeWidth="3" />
+                      <path d="M2 4h16q0 12-8 12T2 4Z" />
+                      <ellipse cx="10" cy="4" rx="8" ry="2.5" fill="#ceae80" />
+                      <ellipse className="cafe-brew__coffee" cx="10" cy="4" rx="7" ry="2" fill="#713820" stroke="none" />
+                    </svg>
+                    {playFirstCup && <>
+                      <div className="cafe-first-cup__steam"><span /><span /><span /></div>
+                      <div className="cafe-first-cup__coffee"><span /></div>
+                    </>}
+                  </div>
+                )}
                 <div className="cafe-counter__front" />
                 <div className="cafe-counter__ledge" />
 
@@ -738,7 +822,7 @@ export function CafePlaceholder({
                 const recoverySeat = recovery?.current === 1 && recovery.tableId === pos;
                 const recoveryWipe = canImproveRecoveryByCleaning(gameState, pos);
                 const wipeResearch = getManualWipeResearch(gameState, pos);
-                const clickable = dirty && isOpen && !shiftOver && !introActive &&
+                const clickable = dirty && !(janaOnShift && janaCanClear) && isOpen && !shiftOver && !introActive &&
                   (actionPointsRemaining > 0 || janaCanClear) && Boolean(onCleanTable || onAction);
                 const className = `cafe-table cafe-table--${pos} cafe-table--tier-${gameState.equipment.seating}`;
                 const inner = <>
@@ -759,12 +843,22 @@ export function CafePlaceholder({
                     aria-label={`Dirty ${pos} table — ${cleanLabel}${recoveryWipe ? " · Enables one extra recovery heart" : ""}${wipeResearch ? ` · +${wipeResearch} Research` : ""}`}
                     title={wipeResearch ? `${cleanLabel} · +${wipeResearch} Research` : cleanLabel}
                     onClick={() => cleanTable(pos)}>{inner}</button> : <div className={className} aria-hidden="true">{inner}</div>}
+                  {visits.filter(v => v.phase === "seated" && v.table === pos).map(v =>
+                    <CafeTableGuest key={v.id} guestId={v.guest} table={pos} />)}
                   {seatedGuests.filter(id => approvedSeats[id].table === pos).map(id => <CafeTableGuest key={id} guestId={id} />)}
                   <span className={`cafe-chair cafe-chair--front cafe-table--tier-${gameState.equipment.seating}`} aria-hidden="true" />
                 </div>;
               })}
 
-              <div className={`cafe-queue${paulaPhase === "at-door" || paulaPhase === "walking" ? " cafe-queue--entering" : ""}`}>
+              <div className={`cafe-queue${guestPhase === "at-door" || guestPhase === "walking" ? " cafe-queue--entering" : ""}`}>
+                {visits.map(v => v.phase === "carrying" || v.phase === "leaving" ? (
+                  <span key={v.id} aria-hidden="true" className="cafe-visit"
+                    data-phase={v.phase} data-route={v.table ?? "door"} data-customer={v.guest}
+                    data-chair={approvedSeats[v.guest as SeatedGuestId]?.chair ?? "back"}
+                    style={{ animationDelay: v.phase === "carrying" ? `${v.delay}ms` : undefined }}>
+                    <span className="cafe-pilot-asset cafe-pilot-asset--standing" data-sprite={QUEUE_SPRITES[v.guest]} />
+                  </span>
+                ) : null)}
                 {canInteract && !isDayEnd ? (
                   <button
                     type="button"
@@ -786,23 +880,23 @@ export function CafePlaceholder({
                     Noticeboard
                   </button>
                 ) : null}
-                {isOpen && !shiftOver && (showQueueGuest ||
-                paulaPhase === "walking-to-counter" ||
-                paulaPhase === "walking-to-door" || paulaPhase === "leaving-queue") ? (
+                {isOpen && !shiftOver && (showQueueGuest || brewing ||
+                guestPhase === "walking-to-counter" ||
+                guestPhase === "walking-to-door" || guestPhase === "leaving-queue") ? (
                   <span
                     data-guest-id={queueGuest}
                     className={[
                       "placeholder-guest",
                       "placeholder-guest-normal-01",
-                      paulaPhase === "at-door" ? "placeholder-guest--at-door" : "",
-                      paulaPhase === "walking" ? "placeholder-guest--arriving" : "",
-                      paulaPhase === "leaving-queue" ? "placeholder-guest--leaving-queue" : "",
-                      paulaPhase === "walking-to-counter"
+                      guestPhase === "at-door" ? "placeholder-guest--at-door" : "",
+                      guestPhase === "walking" ? "placeholder-guest--arriving" : "",
+                      guestPhase === "leaving-queue" ? "placeholder-guest--leaving-queue" : "",
+                      brewing || guestPhase === "walking-to-counter"
                         ? "placeholder-guest--walking-to-counter"
-                        : paulaPhase === "walking-to-door"
+                        : guestPhase === "walking-to-door"
                           ? "placeholder-guest--walking-to-door"
                           : "",
-                      guestIsImpatient && paulaPhase === "idle"
+                      guestIsImpatient && guestPhase === "idle"
                         ? "cafe-guest--impatient"
                         : "",
                     ]
@@ -810,22 +904,23 @@ export function CafePlaceholder({
                       .join(" ")}
                     onTransitionEnd={(e) => {
                       if (e.target === e.currentTarget && e.propertyName === "bottom" &&
-                        paulaPhase === "walking-to-counter") setPaulaPhase("walking-to-door");
+                        guestPhase === "walking-to-counter") setGuestPhase("walking-to-door");
                     }}
                     onAnimationEnd={(e) => {
                       if (e.target !== e.currentTarget) return;
-                      if (e.animationName === "cafe-guest-enter" && paulaPhase === "walking") {
-                        setPaulaPhase("idle");
+                      if (e.animationName === "cafe-guest-enter" && guestPhase === "walking") {
+                        setGuestPhase("idle");
                       }
-                      if ((e.animationName === "cafe-guest-leave" && paulaPhase === "walking-to-door") ||
-                        (e.animationName === "cafe-guest-walkout" && paulaPhase === "leaving-queue")) {
+                      if ((e.animationName === "cafe-guest-leave" && guestPhase === "walking-to-door") ||
+                        (e.animationName === "cafe-guest-walkout" && guestPhase === "leaving-queue")) {
                         setQueueGuest(incomingGuestId);
-                        setPaulaPhase(prefersReducedMotion() ? "idle" : "at-door");
+                        setGuestPhase(prefersReducedMotion() ? "idle" : "at-door");
                       }
                     }}
                   >
                     <span
                       className={`cafe-pilot-asset cafe-pilot-asset--standing cafe-pilot-asset--${QUEUE_SPRITES[queueGuest]}-standing`}
+                      data-sprite={queueGuest === "herr-bohn" ? undefined : QUEUE_SPRITES[queueGuest]}
                       ref={queueGuest === "herr-bohn" ? bohnRef : undefined}
                       style={queueGuest === "herr-bohn" ? { backgroundImage: `url("${bohnStanding}")` } : undefined}
                       aria-hidden="true"
@@ -871,12 +966,13 @@ export function CafePlaceholder({
                 {followingGuest && followingGuest.id !== frontOfQueue ? (
                   <span key={followingGuest.id} className="cafe-rush-queue-guest" aria-hidden="true">
                     <span className={`cafe-pilot-asset cafe-pilot-asset--standing cafe-pilot-asset--${QUEUE_SPRITES[followingGuest.id]}-standing`}
+                      data-sprite={followingGuest.id === "herr-bohn" ? undefined : QUEUE_SPRITES[followingGuest.id]}
                       style={followingGuest.id === "herr-bohn" ? { backgroundImage: `url("${bohnStanding}")` } : undefined} />
                   </span>
                 ) : null}
               </div>
 
-              {visibleGuests.bohn && !queueIncludes("herr-bohn") && (
+              {visibleGuests.bohn && !liveGuests.includes("herr-bohn") && !queueIncludes("herr-bohn") && (
                 <span className="cafe-standing-bohn" aria-hidden="true">
                   <img className="cafe-pilot-asset cafe-pilot-asset--guest" src={bohnStanding} ref={bohnRef} alt="" />
                 </span>

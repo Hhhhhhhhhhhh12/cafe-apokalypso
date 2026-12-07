@@ -43,7 +43,7 @@ describe("engine-driven guest display", () => {
     expect(markup).toContain('data-seat="right-front" data-service-table="right"');
     expect(markup).toContain('data-seat="back-front" data-service-table="back"');
     expect(markup).toContain('data-seat="left-front" data-service-table="left"');
-    expect(markup).toContain("placeholder-guest-christa-seated-v04-outfit-review.png");
+    expect(markup).toContain("data-sprite=\"christa\"");
     expect(markup).not.toContain("placeholder-guest-christa-seated.png");
     state.equipment.seating = 0;
     expect(renderToStaticMarkup(<CafePlaceholder gameState={state} />)).not.toContain('data-seated-guest=');
@@ -80,16 +80,16 @@ describe("engine-driven guest display", () => {
     expect(active).not.toContain('data-guest="fatou"');
     expect(active).not.toContain('data-guest="cem"');
     expect(active).not.toContain("placeholder-guest-normal-02");
-    expect(live(serve(serve(firstServe)))).toContain('data-guest="fatou"');
+    expect(live(serve(firstServe))).toContain('data-guest="fatou"');
     expect(live({ ...firstServe, dayPhase: "day_end" })).not.toContain('data-guest-id=');
   });
 
-  it("renders the two required Day 1 guests and then optional Fatou", () => {
-    const expected: GuestId[] = ["pendler-kemal", "pendlerin-paula", "pendlerin-fatou"];
+  it("renders the two required Day 1 guests without the owner", () => {
+    const expected: GuestId[] = ["pendler-kemal", "pendlerin-fatou"];
     for (const seating of [0, 1]) {
       let state = stateFor(1);
       state.equipment.seating = seating;
-      for (let served = 0; served <= 2; served++) {
+      for (let served = 0; served < expected.length; served++) {
         const guest = getGuestForCustomer(state, served);
         expect(guest?.id).toBe(expected[served]);
         expect(getNextGuestPreview(state)?.name).toBe(guest?.name);

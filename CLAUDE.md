@@ -26,6 +26,8 @@ KRITISCHE Regel: Immer auf gescheite Diversität der Figuren achten (Hauttöne, 
 
 ## Diorama-Geometrie (nicht neu herleiten!)
 
+**Raum A · Service:** In der aktiven Spielfassung ist Paula ausschließlich Betreiberin. Ihre frühere Gast-ID bleibt lesbar. `src/ui/cafe/compact-service.css` liegt über der v12-Geometrie. `useCoffeeVisits.ts` animiert an Tag 1–3 neu gebuchte Kaffeebestellungen. Die Tischzuordnung folgt `getServiceTableId`. An Tag 3 holt Jana beim Abräumen die erste freie schmutzige Tasse automatisch ab. Die Lookbook-Wege gelten nicht für diese Szene.
+
 **Aktive Spielfassung:** `App.tsx` verwendet `CafePlaceholder.tsx` und `cafe-scene.css`. Tag 1–7 nutzen die abgenommene kompakte v12-Fassung; `src/styles/approved-cafe.css` erhält deren Raum- und Sitzgeometrie. Die sechs freigegebenen Figuren bleiben auf den festen Plätzen aus `src/game/data/approvedSeats.ts`. Ab Tag 4 liegt die Maschinenaktion direkt auf dem Maschinensprite. An Tag 5 erscheinen Helfer mit ihrer Arbeitsanzeige an den in `cafe-scene.css` hinterlegten Stationen. Die nachfolgenden v06-Anker in `scene.ts` und die flache `CafeScene.tsx` gehören zum Lookbook.
 
 - **Kalibrieren = Zahl in `scene.ts` ändern.** Kein CSS-Positionsblock mehr suchen. Im Dev-Modus loggt ein Klick in die Szene die Stage-%-Koordinate (`[scene] left: …%, bottom: …%`) → direkt übernehmen.
@@ -54,7 +56,7 @@ KRITISCHE Regel: Immer auf gescheite Diversität der Figuren achten (Hauttöne, 
 
 - Key: `cafe-apokalypso.save.v5`. Wenn er fehlt, liest die App einmalig `cafe-apokalypso.save.v4` ein (siehe `src/game/engine/save.ts`).
 - Testzustand injizieren (preview_eval): Save lesen, Felder patchen (`day`, `dayPhase:'open'`, `decor:{clock:3,lamp:2,cups:2,plant:3,shelf:3}`, `dayManagement.customersServed`, `resources.cleanliness`), zurückschreiben, `location.reload()`. Danach im Testprofil beide Spielstandschlüssel aufräumen.
-- Gast-Sichtbarkeit: Warteschlange aus `getGuestForCustomer(customersServed + guestsLost)`. Sitzplätze nur für heute tatsächlich bediente `servedGuestIds`, mit Seating, Tages-Roster und `firstDay` als Gates; kein gleichzeitiges Sitz-/Queue-Duplikat. Tag 1 nur Kemal; Nele ab Tag 2. Alte Saves ohne Service-Historie: nur ohne Walkouts ist der bediente Präfix rekonstruierbar.
+- Gast-Sichtbarkeit: Warteschlange aus `getGuestForCustomer(customersServed + guestsLost)`. Sitzplätze nur für heute tatsächlich bediente `servedGuestIds`, mit Seating, Tages-Roster und `firstDay` als Gates; kein gleichzeitiges Sitz-/Queue-Duplikat. Tag 1 Kemal und Fatou; Nele ab Tag 2. Alte Saves ohne Service-Historie: nur ohne Walkouts ist der bediente Präfix rekonstruierbar.
 
 ## Pixellab
 

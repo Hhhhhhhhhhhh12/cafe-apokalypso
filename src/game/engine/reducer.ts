@@ -170,7 +170,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
   }
 
   // An explicit player action takes control before it can race the next routine step.
-  const autonomous = ["operation_tick", "start_operation", "pause_operation", "set_operation_plan"].includes(action.type);
+  const autonomous = ["jana_clear_table", "operation_tick", "start_operation", "pause_operation", "set_operation_plan"].includes(action.type);
   const controlled = state.dayManagement.operation?.running && !autonomous
     ? pauseOperation(state, "You took over. Resume when ready.") : state;
   let nextState = appendActionFeedback(state, applyAction(controlled, action), action);
@@ -300,6 +300,12 @@ function applyAction(state: GameState, action: GameAction): GameState {
 
     case "clean_tables":
       return cleanTables(state);
+
+    case "jana_clear_table":
+      // A late animation callback must never turn into a paid manual wipe.
+      if (state.day !== 3 || !canJanaClearTable(state) ||
+          state.dayManagement.dirtyTableIds[0] !== action.tableId) return state;
+      return { ...cleanTable(state, action.tableId), statusMessage: state.statusMessage };
 
     case "clean_table":
       return cleanTable(state, action.tableId);

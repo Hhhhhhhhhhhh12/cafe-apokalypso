@@ -12,7 +12,7 @@ export const weekOneGuests = [
     orderLine: "Filter coffee, please. And quickly — the S-Bahn does not wait.",
     learningCue: "Kemal keeps his jacket on and glances at the door before the order is finished.",
     preferredProductId: "filterkaffee",
-    serveLine: "He takes the cup mid-stride and is already halfway to the door.",
+    serveLine: "He takes his cup and checks the time.",
     matchedPreferenceLine: "Filter coffee. Exactly what he came for, no detour required.",
     missedPreferenceLine:
       "He takes it, but the extra step shows in the way he checks his watch twice."
@@ -31,22 +31,6 @@ export const weekOneGuests = [
     serveLine: "She thanks you, takes the cup with both hands, and finds a table without checking if one is free.",
     matchedPreferenceLine: "Filter coffee. The right call. She settles in without comment.",
     missedPreferenceLine: "She accepts it without complaint, which somehow makes it harder to forget."
-  },
-  {
-    id: "pendlerin-paula",
-    name: "Pendlerin Paula",
-    category: "normal",
-    firstDay: 1,
-    behaviorTags: ["practical", "regular", "low-seat-time"],
-    summary: "A tired commuter in a yellow jacket who returns for a quiet coffee to go.",
-    sampleLines: ["A large filter coffee to go. Please make it the easy part of today."],
-    orderLine: "Filter coffee to go, please. No extra decisions this morning.",
-    learningCue: "Paula keeps her yellow jacket on and one hand on her bag strap. She will take the coffee with her.",
-    preferredProductId: "filterkaffee",
-    serveLine: "Paula takes the cup, settles her bag on her shoulder and heads back out. 'See you tomorrow.'",
-    matchedPreferenceLine: "Filter coffee to go. One familiar thing before the rest of the day.",
-    missedPreferenceLine: "She accepts it with a tired smile. Tomorrow she will ask for filter coffee again.",
-    visualNotes: "Approved simplified pixel style: brown bun, mustard jacket, pale shirt, dark trousers and brown shoulder bag. Adult proportions, simple face and restrained shading. Standing only."
   },
   {
     id: "nachbarin-mira",

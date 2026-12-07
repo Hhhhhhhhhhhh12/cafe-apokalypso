@@ -281,7 +281,7 @@ export type GameAction =
   | { type: "prepare_counter" }
   | { type: "check_supplies" }
   | { type: "clean_tables" }
-  | { type: "clean_table"; tableId: TableId }
+  | { type: "clean_table" | "jana_clear_table"; tableId: TableId }
   | { type: "adjust_offer" }
   | { type: "run_advertising"; adType?: "flyer" | "social" }
   | { type: "consult_kassandra" }

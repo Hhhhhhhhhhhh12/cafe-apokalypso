@@ -1,0 +1,282 @@
+.cafe-owner {
+  position: absolute;
+  left: 25%;
+  top: -15%;
+  width: 43%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cafe-owner img {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+.cafe-diorama--compact-week .cafe-owner {
+  left: 18%;
+  top: -6%;
+  width: 48%;
+}
+
+/* Render the complete owner behind the furniture, rather than cropping her
+   torso in a rectangular box. Reuse the counter's exact image registration. */
+.cafe-diorama--compact-week .cafe-counter > .cafe-counter__front {
+  display: block;
+  inset: 0;
+  border: 0;
+  background: inherit;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* The approved counter also contains the rear workbench. Only its customer
+   side belongs in front of Paula; the diagonal follows the countertop edge. */
+.cafe-diorama--compact-week .cafe-counter__front {
+  clip-path: polygon(0 0, 35.25% 0, 35.25% 28%, 30.5% 28%,
+    72.1% 51.7%, 72.1% 100%, 0 100%);
+}
+
+/* Coordinates are relative to the counter. The machine is on the rear worktop to Paula's right. */
+.cafe-owner .cafe-owner__reach {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.cafe-diorama--compact-week .cafe-counter[data-brewing] {
+  --brew-time: 2200ms;
+  --walk-x: 9%;
+  --walk-y: -6%;
+  --face: 1;
+  --spout-x: 54%;
+  --spout-y: 22%;
+  --hand-x: 46%;
+  --hand-y: 30%;
+  --serve-x: 43%;
+  --serve-y: 41%;
+  --cup-width: 4.6%;
+}
+
+/* The day-one machine sits on the back worktop, behind Paula's hands. */
+.cafe-diorama--compact-week .cafe-pilot-asset--coffee-machine { z-index: 0; }
+
+.cafe-brew {
+  position: absolute;
+  z-index: 6;
+  width: var(--cup-width);
+  transform: translate(-42%, -80%);
+  pointer-events: none;
+}
+.cafe-brew svg { display: block; width: 100%; }
+.cafe-brew::before, .cafe-brew::after {
+  content: "";
+  position: absolute;
+  bottom: 78%;
+  left: 39%;
+  height: 100%;
+  width: 10%;
+  opacity: 0;
+  border-radius: 40%;
+  background: #703817;
+  transform-origin: top;
+}
+.cafe-brew::after {
+  width: 26%;
+  height: 110%;
+  background: transparent;
+  border-left: 2px solid #fff7dc;
+  border-radius: 50%;
+  filter: drop-shadow(3px 2px 1px #ffedc8);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-brewing] .cafe-owner { animation: cafe-owner-steps var(--brew-time) linear both; }
+  [data-brewing] .cafe-owner img:first-child { animation: cafe-owner-rest var(--brew-time) steps(1) both; }
+  [data-brewing] .cafe-owner .cafe-owner__reach { animation: cafe-owner-work var(--brew-time) steps(1) both; }
+  .cafe-brew { animation: cafe-cup-delivery var(--brew-time) ease-in-out both; }
+  .cafe-brew::before { animation: cafe-pour var(--brew-time) linear both; }
+  .cafe-brew::after { animation: cafe-brew-steam var(--brew-time) ease-out both; }
+  .cafe-brew__coffee { animation: cafe-coffee-fill var(--brew-time) both; }
+}
+
+@keyframes cafe-owner-steps {
+  0%, 10%, 85%, 100% { transform: translate(0, 0) scaleX(var(--face)); }
+  16%, 79% { transform: translate(calc(var(--walk-x) * .33), -5%) scaleX(var(--face)); }
+  22%, 73% { transform: translate(calc(var(--walk-x) * .66), -4%) scaleX(var(--face)); }
+  29%, 66% { transform: translate(var(--walk-x), var(--walk-y)) scaleX(var(--face)); }
+  38%, 57% { transform: translate(var(--walk-x), calc(var(--walk-y) + 2%)) scaleX(var(--face)); }
+}
+@keyframes cafe-owner-rest {
+  0%, 90% { opacity: 1; }
+  27% { opacity: 0; }
+}
+@keyframes cafe-owner-work {
+  0%, 90% { opacity: 0; }
+  27% { opacity: 1; }
+}
+@keyframes cafe-cup-delivery {
+  0%, 26% { left: var(--spout-x); top: var(--spout-y); opacity: 0; }
+  31%, 64% { left: var(--spout-x); top: var(--spout-y); opacity: 1; }
+  82% { left: var(--hand-x); top: var(--hand-y); opacity: 1; }
+  90%, 100% { left: var(--serve-x); top: var(--serve-y); opacity: 1; }
+}
+@keyframes cafe-pour {
+  0%, 32%, 62%, 100% { transform: scaleY(0); opacity: 0; }
+  37%, 58% { transform: scaleY(1); opacity: 1; }
+}
+@keyframes cafe-coffee-fill {
+  0%, 36% { opacity: 0; }
+  55%, 100% { opacity: 1; }
+}
+@keyframes cafe-brew-steam {
+  0%, 53% { opacity: 0; }
+  60%, 83% { opacity: .95; }
+  100% { opacity: 0; transform: translate(30%, -65%); }
+}
+
+.cafe-jana {
+  position: absolute;
+  left: 72%;
+  bottom: 38%;
+  z-index: 7;
+  width: 11%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.cafe-jana--cleaning { left: 55%; bottom: 18%; }
+.cafe-jana .cafe-staff { display: block; width: 100%; aspect-ratio: 1 / 2; }
+.cafe-jana[data-trip="out"] .cafe-staff { transform: scaleX(-1); }
+.cafe-jana [role="status"] {
+  position: absolute;
+  bottom: 90%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #fff5e2;
+  color: #44291d;
+  padding: .2rem .4rem;
+  border-radius: .25rem;
+}
+
+.cafe-jana--cleaning[data-cleared="true"] { left: 72%; bottom: 38%; }
+
+.cafe-jana[data-table="left"] { --pickup-x: 26%; --pickup-y: 77%; }
+.cafe-jana[data-table="right"] { --pickup-x: 46%; --pickup-y: 52%; }
+.cafe-jana[data-table="back"] { --pickup-x: 76%; --pickup-y: 88%; }
+
+.cafe-jana__cup {
+  position: absolute;
+  top: 38%;
+  left: 57%;
+  width: 21%;
+  aspect-ratio: 1.2;
+  border: 1px solid #805337;
+  border-radius: 25% 25% 45% 45%;
+  background: #fff5e2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cafe-jana[data-trip="out"] { animation: cafe-jana-pickup 850ms linear both; }
+  .cafe-jana[data-trip="return"] { animation: cafe-jana-return 1050ms linear both; }
+}
+
+@keyframes cafe-jana-pickup {
+  0% { left: 55%; top: auto; bottom: 18%; }
+  100% { left: var(--pickup-x); bottom: calc(100% - var(--pickup-y)); }
+}
+
+@keyframes cafe-jana-return {
+  0% { left: var(--pickup-x); bottom: calc(100% - var(--pickup-y)); }
+  35% { left: 56%; bottom: 21%; }
+  100% { left: 72%; bottom: 38%; }
+}
+
+/* One sheet per regular, with the same 512 × 1024 pose cells as Fatou.
+   Keep the outer square for the existing foot and chair anchors. */
+[data-sprite="kemal"] { background-image: url("../../../assets/sprites/guests/placeholder-guest-kemal-v02-approved-style.png"); }
+[data-sprite="paula"] { background-image: url("../../../assets/sprites/guests/placeholder-guest-paula-v02-approved-style.png"); }
+[data-sprite="fatou"] { --sheet: url("../../../assets/sprites/guests/placeholder-guest-fatou-coffee-v01.png"); }
+[data-sprite="cem"] { --sheet: url("../../../assets/sprites/guests/placeholder-guest-cem-coffee-v01.png"); }
+[data-sprite="mira"] { --sheet: url("../../../assets/sprites/guests/placeholder-guest-mira-coffee-v01.png"); }
+[data-sprite="lukas"] { --sheet: url("../../../assets/sprites/guests/placeholder-guest-lukas-coffee-v01.png"); }
+[data-sprite="christa"] { --sheet: url("../../../assets/sprites/guests/placeholder-guest-christa-coffee-v01.png"); }
+[data-sprite="bohn"] { --sheet: url("../../../assets/sprites/guests/placeholder-guest-bohn-coffee-v01.png"); }
+[data-sprite="nele"] { --sheet: url("../../../assets/sprites/guests/placeholder-guest-nele-coffee-v01.png"); }
+
+.cafe-pilot-asset[data-sprite]:not([data-sprite="kemal"], [data-sprite="paula"])::before {
+  content: "";
+  position: absolute;
+  inset: 0 25%;
+  background: var(--sheet) var(--cell, 0%) center / 300% 100% no-repeat;
+}
+.cafe-pilot-asset--guest { --cell: 100%; }
+.cafe-visit[data-phase="carrying"] .cafe-pilot-asset--standing { --cell: 50%; }
+
+/* Bohn's trailing shoe crosses the nominal divider by five source pixels. */
+.cafe-visit[data-phase="carrying"] [data-sprite="bohn"],
+.placeholder-guest-normal-07 [data-sprite="bohn"] { --cell: 48%; }
+.cafe-pilot-asset--standing[data-sprite="bohn"]::before { clip-path: inset(0 3% 0 0); }
+
+.cafe-seat-slot--front [data-sprite]::before { transform: scaleX(-1); }
+
+/* The three late-week visitors share a sheet of standing portraits. */
+[data-sprite="grau"], [data-sprite="meda"], [data-sprite="roter-regenschirm"] {
+  --sheet: url("../../../assets/sprites/guests/placeholder-guest-late-v01.png");
+}
+[data-sprite="grau"] { --cell: 0%; }
+[data-sprite="meda"] { --cell: 50%; }
+[data-sprite="roter-regenschirm"] { --cell: 100%; }
+
+.cafe-staff {
+  display: inline-block;
+  background: url("../../../assets/sprites/guests/placeholder-staff-team-v01.png") left top / 300% auto no-repeat;
+}
+.cafe-staff[data-staff="nino"] { background-position-x: center; }
+.cafe-staff[data-staff="nele"] { background-position-x: right; }
+.helper-picker legend .cafe-staff {
+  width: 3rem;
+  height: 3rem;
+  vertical-align: middle;
+}
+
+
+.cafe-diorama--compact-week .cafe-pilot-asset[data-sprite]:not([data-sprite="kemal"], [data-sprite="paula"]) {
+  background-image: none;
+}
+.cafe-diorama--compact-week .cafe-pilot-asset[data-sprite="kemal"] {
+  background-image: url("../../../assets/sprites/guests/placeholder-guest-kemal-v02-approved-style.png");
+}
+.cafe-diorama--compact-week :is(.cafe-visit[data-phase="carrying"], .cafe-seat-slot) [data-sprite="kemal"] {
+  background: url("../../../assets/sprites/guests/placeholder-guest-kemal-coffee-v01.png") var(--cell, 0%) center / 200% 100% no-repeat;
+}
+.cafe-diorama--compact-week .cafe-visit[data-phase="carrying"] [data-sprite="kemal"] { --cell: 0%; }
+.cafe-shift-helper > .cafe-staff { width: 50%; margin-inline: 25%; aspect-ratio: 1 / 2; }
+.cafe-visit {
+  position: absolute;
+  width: 23.235%;
+  aspect-ratio: 1;
+  transform: translate(-50%, 8.333333%);
+  pointer-events: none;
+  animation: cafe-to-chair 1250ms linear forwards;
+  opacity: 0;
+}
+.cafe-visit[data-route="left"] { --chair-x: 20.49%; --chair-y: 23%; }
+.cafe-visit[data-route="right"] { --chair-x: 42.68%; --chair-y: 48%; }
+.cafe-visit[data-route="back"] { --chair-x: 70.62%; --chair-y: 12%; }
+.cafe-visit[data-route="left"][data-chair="front"] { --chair-x: 31.56%; --chair-y: 12%; }
+.cafe-visit[data-route="right"][data-chair="front"] { --chair-x: 53.75%; --chair-y: 36%; }
+.cafe-visit[data-route="back"][data-chair="front"] { --chair-x: 81.7%; --chair-y: 1%; }
+.cafe-visit[data-route="door"] { animation-name: cafe-guest-leave; opacity: 1; }
+.cafe-visit[data-phase="leaving"] { animation: cafe-from-chair 1100ms linear both; }
+@keyframes cafe-to-chair {
+  0% { left: var(--counter-x); bottom: var(--counter-y); opacity: 1; }
+  28% { left: var(--queue-x); bottom: 36%; }
+  100% { left: var(--chair-x); bottom: var(--chair-y); opacity: 1; }
+}
+@keyframes cafe-from-chair {
+  0% { left: var(--chair-x); bottom: var(--chair-y); opacity: 1; }
+  48% { left: 34%; bottom: 39%; opacity: 1; }
+  100% { left: var(--cafe-door-x); bottom: var(--cafe-door-y); opacity: 0; }
+}

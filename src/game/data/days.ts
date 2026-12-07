@@ -15,11 +15,11 @@ export const weekOneDays = [
       id: "day-1-first-shift",
       day: 1,
       title: "Close the first shift",
-      description: "Get the café running on your first shift. Fatou, the third guest, is optional.",
+      description: "Serve Kemal and Fatou on your first shift.",
       completionHint: "Serve at least 2 customers and clean the café before closing."
     },
     unlocks: ["take order", "prepare coffee", "accept payment", "clean tables"],
-    guestIds: ["pendler-kemal", "pendlerin-paula", "pendlerin-fatou"],
+    guestIds: ["pendler-kemal", "pendlerin-fatou"],
     eventIds: ["day-1-opening-rhythm", "day-1-first-cup", "day-1-coffee-machine-flicker"]
   },
   {
@@ -66,7 +66,6 @@ export const weekOneDays = [
     unlocks: ["ingredient purchasing", "price adjustment", "daily offers"],
     guestIds: [
       "pendler-kemal",
-      "pendlerin-paula",
       "cappuccino-christa",
       "laptop-lukas",
       "lieferfahrer-cem",
@@ -95,13 +94,12 @@ export const weekOneDays = [
     unlocks: ["flyers", "student discount", "social media post"],
     guestIds: [
       "pendler-kemal",
-      "pendlerin-paula",
+      "pendlerin-fatou",
       "laptop-lukas",
       "lieferfahrer-cem",
       "cappuccino-christa",
       "herr-bohn",
       "freelancerin-nele",
-      "pendlerin-fatou",
       "nachbarin-mira",
       "herr-grau"
     ],
@@ -125,13 +123,12 @@ export const weekOneDays = [
     unlocks: ["stronger delegation pressure", "staff-flavored narrative beat"],
     guestIds: [
       "pendler-kemal",
-      "pendlerin-paula",
+      "pendlerin-fatou",
       "laptop-lukas",
       "lieferfahrer-cem",
       "cappuccino-christa",
       "herr-bohn",
       "freelancerin-nele",
-      "pendlerin-fatou",
       "nachbarin-mira",
       "herr-grau",
       "meda"
@@ -156,13 +153,12 @@ export const weekOneDays = [
     unlocks: ["KASSANDRA update", "automatic audience targeting"],
     guestIds: [
       "pendler-kemal",
-      "pendlerin-paula",
+      "pendlerin-fatou",
       "laptop-lukas",
       "lieferfahrer-cem",
       "cappuccino-christa",
       "herr-bohn",
       "freelancerin-nele",
-      "pendlerin-fatou",
       "nachbarin-mira",
       "herr-grau",
       "meda"
@@ -186,13 +182,12 @@ export const weekOneDays = [
     unlocks: ["visible weirdness after hook", "apocalypse operations foreshadowing"],
     guestIds: [
       "pendler-kemal",
-      "pendlerin-paula",
+      "pendlerin-fatou",
       "laptop-lukas",
       "lieferfahrer-cem",
       "cappuccino-christa",
       "herr-bohn",
       "freelancerin-nele",
-      "pendlerin-fatou",
       "nachbarin-mira",
       "frau-roter-regenschirm",
       "herr-grau",

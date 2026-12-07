@@ -1,18 +1,12 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { getDayFiveHelperRecap } from "../../game/engine/management";
 import type { GameState } from "../../game/types/game";
-import jana from "../../../assets/sprites/guests/placeholder-staff-jana-v02-off-duty-approved.webp";
-import nino from "../../../assets/sprites/guests/placeholder-staff-nino-v02-off-duty-approved.webp";
-import nele from "../../../assets/sprites/guests/placeholder-staff-nele-v02-off-duty-approved.webp";
-
-const staffPortraits = { jana, nino, nele };
-
 export function StaffPortrait({ helperId, className, alt }: {
-  helperId: keyof typeof staffPortraits;
+  helperId: "jana" | "nino" | "nele";
   className?: string;
   alt: string;
 }) {
-  return <img className={className} src={staffPortraits[helperId]} alt={alt} />;
+  return <span className={`cafe-staff ${className ?? ""}`} data-staff={helperId} role="img" aria-label={alt} />;
 }
 
 type WorkIcon = "broom" | "cup" | "star" | "flyer" | "calm" | "milk";

@@ -143,7 +143,7 @@ describe("initial game state", () => {
     state = gameReducer(state, { type: "serve_product", productId: "filterkaffee" });
 
     expect(state.guestMemory["pendler-kemal"]?.knownPreferenceId).toBe("filterkaffee");
-    expect(state.guestMemory["pendlerin-paula"]?.knownPreferenceId).toBe("filterkaffee");
+    expect(state.guestMemory["pendlerin-fatou"]?.knownPreferenceId).toBe("filterkaffee");
 
     state = gameReducer(state, { type: "clean_tables" });
     state = gameReducer(state, { type: "complete_day" });
@@ -159,8 +159,8 @@ describe("initial game state", () => {
     const state = closeCurrentDay(createInitialGameState());
 
     expect(state.guestMemory["pendler-kemal"]?.knownPreferenceId).toBe("filterkaffee");
-    expect(state.guestMemory["pendlerin-paula"]?.lastServedProductId).toBe("espresso");
-    expect(state.guestMemory["pendlerin-paula"]?.knownPreferenceId).toBeUndefined();
+    expect(state.guestMemory["pendlerin-fatou"]?.lastServedProductId).toBe("espresso");
+    expect(state.guestMemory["pendlerin-fatou"]?.knownPreferenceId).toBeUndefined();
     expect(state.day).toBe(2);
     expect(state.run.memoryFragments).toContain("day-1-objective-completed");
     expect(state.run.memoryFragments).not.toContain("guest-preference-ledger");
