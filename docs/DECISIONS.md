@@ -304,6 +304,14 @@ At the beginning, the player performs direct café work manually. Later, the pla
 
 The player should feel this transition through gameplay, not only through story text.
 
+### Decision: Staff own their assigned work
+
+The user confirmed that hired staff should handle routine work in their assigned area independently. During a well-run shift, the management game centers on balancing resources, income, and spending. The user leads story elements, and Codex can lead implementation of the management mechanics. The pace of an open shift remains a design question.
+
+First implementation slice: the restock controls preview whether the remaining cash can cover the cheapest helper available the following day. This connects two existing choices, restocking and hiring, without changing prices or staffing rules.
+
+The user confirmed a player-started counter-service prototype. During an open shift, a helper assigned to service or counter work can handle up to two orders per start. The prototype uses the existing action budget and can use the helper's existing extra order for the second sale. It pauses before a sale blocked by stock or capacity, and after a sale that triggers a story event. The player can read that event in Today and ledger. This decision covers the prototype's pace.
+
 ### Decision: Week 2 Escalates Faster
 
 Week 2 should not simply repeat week 1 with more numbers.

@@ -83,10 +83,10 @@ describe("Day 5 staffing on the café floor", () => {
   it("shows whether planned Day 4 restocking leaves enough cash for help on Day 5", () => {
     const base = startDayFive();
     const render = (money: number) => renderToStaticMarkup(
-      <RestockControls gameState={{ ...base, day: 4, resources: { ...base.resources, money } }}
+      <RestockControls gameState={{ ...base, day: 4, dayPhase: "day_end", resources: { ...base.resources, money } }}
         onSetSupplyPurchase={noop} onConfirmSupplyPurchase={noop} onSkipRestocking={noop} />
     );
-    expect(render(20)).toContain("Tomorrow: help from 14 Asche");
-    expect(render(10)).toContain("Tomorrow: 4 Asche short for help");
+    expect(render(20)).toContain("14 Asche");
+    expect(render(10)).toContain("4 Asche short after restocking");
   });
 });

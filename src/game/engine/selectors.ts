@@ -21,6 +21,7 @@ import {
   getMissingIngredients,
   getPatienceLabelFromCounter,
   getHelperLabel,
+  getHelperDailyCost,
   getProductById,
   getServiceTableId,
   getStressLabel,
@@ -835,4 +836,31 @@ export function getGuestPatienceState(state: GameState): GuestPatienceState | nu
   const critical = guestsCanWalkOut(state.day) && patience <= PATIENCE_TICK;
   const messyPenalty = state.resources.cleanliness < 50;
   return { patience, max, label, critical, messyPenalty };
+}
+
+export function getTomorrowHelperBudget(state: GameState, balanceAfterRestock: number) {
+  if (state.dayPhase !== "day_end" || state.demoComplete || state.day >= 7) {
+    return null;
+  }
+
+  const nextDay = (state.day + 1) as GameState["day"];
+  let cheapest: { name: string; fee: number } | null = null;
+  for (const helper of weekOneStaffOptions) {
+    if (helper.unlockDay > nextDay || (nextDay === 3 && helper.id !== "jana")) continue;
+    const fee = getHelperDailyCost(helper.id, helper.dailyCost, nextDay);
+    if (!cheapest || fee < cheapest.fee) {
+      cheapest = { name: helper.name, fee };
+    }
+  }
+
+  return cheapest && {
+    ...cheapest,
+    balanceAfterHiring: Math.round((balanceAfterRestock - cheapest.fee) * 100) / 100
+  };
+}
+
+
+export function hasAssignedCounterStaff(state: GameState): boolean {
+  const assignment = state.helperAssignment;
+  return Boolean(assignment?.locked && (assignment.taskId === "service" || assignment.taskId === "counter"));
 }

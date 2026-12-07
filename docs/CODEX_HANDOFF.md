@@ -1,5 +1,64 @@
 # Codex Handoff
 
+## Management prototype handoff and integration — 2026-12-07
+
+Owner: **CA - Orchestrator**, chat `01a1d1a6-db8c-7212-a39f-4fc97f1ef979`.
+The mechanics chat `01a1aae7-13d4-72b3-bac2-1b0ffbcb6a2c` has completed its
+handoff and may be archived; no implementation work remains assigned there.
+The user continues test feedback and play acceptance in another chat.
+
+The isolated branch `codex/cafe-management-cash`, worktree
+`/Users/Heineken/.codex/worktrees/cafe-management-cash/cafe-apokalypso`, is clean
+at `5035b460f6aa2099927999e70e81096a22c0ce96`. Preserve this worktree and branch.
+
+- `4b9b392f9666d66f6f6f7fdfa26f72f62ad355d0`: remaining budget for tomorrow's
+  cheapest available helper is shown during restocking.
+- `5035b460f6aa2099927999e70e81096a22c0ce96`: player-started staffed counter
+  service handles up to two orders, stopping at shortages or a newly triggered
+  story moment.
+
+Handoff baseline before integration: **not integrated**. On 2026-12-07, freshly fetched
+`origin/main` was `35e43ef`; neither commit has a patch-equivalent there.
+The main sources also lack `getTomorrowHelperBudget`, `run_staff_service` and
+`hasAssignedCounterStaff`. Existing service bonuses are not this prototype.
+
+The source chat reports 59 focused tests, TypeScript, a production build and an
+isolated Day-3 Chromium case passing on `5035b46`. These are transferred historical
+results, not checks rerun by the orchestrator or proof against current main.
+This handoff used only source, diff, Git status and chat review; no tests/builds.
+
+The orchestrator owns the later reconciliation with current helper bonuses,
+double espresso, recovery and story gates. Do not merge the old branch wholesale
+or count its old verification as integration proof. The user explicitly authorized integration of both changes on 2026-12-07 after
+this handoff. The source branch remains preserved; play acceptance and publication
+remain separate.
+
+
+### Integration candidate (2026-12-07)
+
+Both features are ported to current main `35e43ef`, without restoring the obsolete
+DayOneInteractions renderer or merging the divergent prototype branch wholesale.
+The active GuestService exposes one player-started counter action; existing manual
+service and double espresso remain. Each order uses the existing single-guest
+accounting, current known preference, recovery and story gates. Jana's actual free
+second order updates the Day-3 observation and Day-5 impact exactly once. Stock
+shortages preserve the first sale and do not spend the second action/bonus.
+Restock panels share the next-day helper-budget hint, including Jana's 2-Asche
+trial and the later 14-Asche fee. No price, save schema, art or seat changes.
+
+Checks on the candidate: 41 focused tests (staff service, budget/active controls,
+Day-5 staffing, second brew group, per-guest rewards, recovery preview, supplies),
+TypeScript and scoped ESLint passed. Eight affected cases plus type/lint repeated
+after removing a redundant local assignment. Initial prototype expectations were
+adapted to the current Day-3 roster (Christa/Lukas); the restock fixture now uses
+the actual day_end phase. Isolated 1024x768 touch browser passed Day-3 story pauses,
+bonus accounting, keyboard start, reload, closing and the helper-budget display
+in 9.4 s, without page errors. A prior 7.6-s attempt stopped on the test script's
+obsolete assumption that the service panel stays open after a guest change.
+All local checks together used under 30 seconds; runs capped at 150 seconds and
+own browser/server cleaned up. Read-only subagent review found no blocking issue.
+Full tests/build run in normal PR CI; actual main merge CI must be confirmed.
+
 Migration decision: 2026-10-12. Last documentation reconciliation: 2026-10-27,
 against `main` at `274133bd4bae61e4936f1cd10236181aafeb0a4b`.
 This is a dated context summary, not a live issue tracker or a new test report.

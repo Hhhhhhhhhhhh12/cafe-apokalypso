@@ -11,6 +11,7 @@ import {
   getIngredientLabel,
   getNextGuestPreview,
   hasActionCapacity,
+  hasAssignedCounterStaff,
   hasSecondBrewGroup
 } from "../../game/engine/selectors";
 import { findSubstituteProduct, getMissingIngredients, PATIENCE_TICK } from "../../game/engine/management";
@@ -21,11 +22,13 @@ export function GuestService({
   gameState,
   onServeProduct,
   onServeDoubleEspresso,
+  onRunStaffService,
   onGoToDoor
 }: {
   gameState: GameState;
   onServeProduct: (productId: ProductId) => void;
   onServeDoubleEspresso?: () => void;
+  onRunStaffService?: () => void;
   onGoToDoor?: () => void;
 }) {
   const nextGuest = getNextGuestPreview(gameState);
@@ -52,6 +55,17 @@ export function GuestService({
 
   return (
     <>
+      {onRunStaffService && hasAssignedCounterStaff(gameState) && (
+        <div role="group" aria-label="Staffed counter service">
+          <button type="button" className="secondary-button" onClick={onRunStaffService}
+            disabled={!canAct || gameState.dayPhase !== "open" || gameState.equipment.machine < 1}>
+            Start counter service
+          </button>
+          <p className="action-hint">Up to two orders, one action each.
+            {gameState.dayManagement.helperExtraOrdersRemaining > 0 ? " The helper can cover the second order for free." : null}
+          </p>
+        </div>
+      )}
       {nextGuest ? (
         <div className="next-guest" aria-label="Next guest in line">
           {nextGuest.orderLine ? (
