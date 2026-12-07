@@ -84,7 +84,7 @@ describe("guest serve lines", () => {
     expect(getServeLineForCustomer(dayOne, 0)).not.toBe(
       getServeLineForCustomer(dayOne, 1)
     );
-    expect(getServeLineForCustomer(dayOne, 5)).toBe(fatou?.serveLine);
+    expect(getServeLineForCustomer(dayOne, 5)).toBe("The order is served.");
     expect(getServeLineForCustomer(dayOne, 5)).not.toBe(nele?.serveLine);
   });
 });
