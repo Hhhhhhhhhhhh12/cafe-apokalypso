@@ -83,3 +83,53 @@ award manual Research. Training remains a reason to intervene personally. Traine
 Jana's gain is used by the care planner; Nino's opening action contributes equally
 to staff capacity whether the plan is chosen before or after opening. Existing
 rush tips, complaints, saved progress and training purchases remain intact.
+
+## House offer and staff fit — development continuation 2026-12-07
+
+The next candidate adds an optional fixed Cash recipe. Auto remains the legacy
+default; Care preserves but ignores the selection. A fixed recipe pauses when
+its actual stock runs out, including free helper orders. Manual service remains
+an explicit override. Product cards show stock-supported portions and contribution
+before wages/overhead, not future sales or hidden guest wishes. Invalid/unlocked
+recipe checks apply both when choosing and when executing; reload pauses work.
+
+Nino's existing three-per-shift quality bonus now applies to all single drinks,
+including filter and pour-over, while pastries and combos do not use the quota.
+This is a new candidate role decision. His ineffective milk-saving promise was
+removed from current help and flavor text; ingredient quantities were not reduced.
+His Research training still grants one opening action only when assigned barista.
+House cards expose the remaining applicable reputation bonus beside contribution.
+
+Evidence: 27 scoped operation/clock/house cases passed, then 103 scoped cases
+including role, training, rush and Day-5 regressions passed after the role change.
+TypeScript passed. An isolated 1024x768 touch/keyboard browser case checked recipe
+selection, pastry-only consumption, sold-out pause, reload, Auto restoration and
+no overflow (6.3 seconds). The first browser startup was blocked by the process
+sandbox; the authorized isolated retry succeeded. 1280x1400 preview inspected;
+no room/art/seat files changed. No integration or release implied by these checks.
+
+## Recipe-based restock and compact staffing — development continuation
+
+A recipe and target portion count now prepare a replacement basket containing
+only the missing ingredients. Targets are total stock after shopping, not extra
+portions or a demand forecast. The engine uses tomorrow's unlocked menu without
+today's helper. Oversized storage targets are rejected; unaffordable baskets
+remain visible and cannot be purchased. Existing confirm, custom quantities and
+tomorrow's helper budget remain authoritative. No recipe is silently selected
+for the next shift. All quantities update atomically; planning spends no money.
+
+Staff selection emphasizes portraits, role choices, wage and cash left. Research
+help and training details use native disclosures. The selected role retains an
+accessible full description. Repeated feedback above an open station is visually
+hidden while its announcement remains available. No approved geometry or art was
+edited. A second read-only control reviewer identified tooltip-only caveats;
+contribution-before-wages and basket-versus-menu distinctions are now visible.
+
+Evidence: 20 focused restock/staff/integration tests, TypeScript and scoped lint
+passed. An isolated touch/keyboard browser route bought the planned missing
+stock, reloaded the basket, selected Jana, compared pre-opening cash with the
+wage preview and verified the once-only opening debit. No page errors or iPad
+horizontal overflow (2.8 seconds). The earlier restock-only route passed in
+2.5 seconds. Review caught a test that wrongly treated the exact pastry capacity
+as oversized; it now checks 24 pour-over beans against the real 20-bean cap.
+The candidate remains separate from main until integration is requested.

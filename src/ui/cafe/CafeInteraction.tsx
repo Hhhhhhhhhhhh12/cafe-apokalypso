@@ -151,6 +151,7 @@ export function CafeInteraction({
             onSetSupplyPurchase={(ingredient, quantity) =>
               onAction({ type: "set_supply_purchase", ingredient, quantity })
             }
+            onPlanRecipe={(productId, portions) => onAction({ type: "plan_recipe_supplies", productId, portions })}
             onConfirmSupplyPurchase={() => onAction({ type: "confirm_supply_purchase" })}
             onSkipRestocking={() => onAction({ type: "confirm_supply_purchase", withoutRestocking: true })}
           />

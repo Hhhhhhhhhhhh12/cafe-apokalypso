@@ -21,3 +21,38 @@
 /* Keep the existing closing shop inside its grid column at iPad width. */
 .workspace-grid--cafe .decor-shop, .workspace-grid--cafe .decor-row { min-width: 0; }
 .workspace-grid--cafe .decor-row .secondary-button { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+
+.cafe-operation__offers { margin-top: 6px; border-top: 1px solid #d5bd98; }
+.cafe-operation__offers summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-size: .85rem; }
+.cafe-operation__offers summary strong { margin-inline: 8px; }
+.cafe-operation__offers summary:focus-visible { outline: 3px solid #126b9a; outline-offset: 2px; }
+.cafe-operation__stock { color: #35614c; font-variant-numeric: tabular-nums; }
+.cafe-operation [data-empty="true"] { color: #a13d25; }
+.cafe-operation button[aria-pressed="true"] [data-empty="true"] { color: #ffdaa8; }
+.cafe-operation__offer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 6px; padding-bottom: 8px; }
+.cafe-operation__offer-grid button { display: grid; justify-items: center; gap: 3px; padding: 7px; }
+.cafe-operation__offer-grid strong { font-size: .8rem; }
+.cafe-operation__offer-grid small { font-size: .7rem; font-variant-numeric: tabular-nums; }
+.cafe-operation__offer-grid .serve-menu__icon { grid-area: auto; }
+
+.recipe-restock-planner { border-bottom: 1px solid #d5bd98; padding-bottom: 8px; margin-bottom: 8px; }
+.recipe-restock-planner summary { cursor: pointer; min-height: 44px; padding-block: 10px; font-weight: 700; }
+.recipe-restock-planner label { display: flex; align-items: center; gap: 8px; }
+.recipe-restock-planner select { min-height: 44px; font: inherit; border: 1px solid #866246; border-radius: 6px; }
+.recipe-restock-planner__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 6px; margin-block: 8px; }
+.recipe-restock-planner__cards button { display: grid; justify-items: center; gap: 3px; white-space: normal; font-size: .8rem; min-height: 90px; }
+.recipe-restock-planner__cards .serve-menu__icon { grid-area: auto; }
+.recipe-restock-planner__short { color: #a13d25; }
+.recipe-restock-planner :is(summary, select, button):focus-visible { outline: 3px solid #126b9a; outline-offset: 3px; }
+
+.helper-picker__budget { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-block: 4px 8px; }
+.helper-picker__budget span { display: grid; border: 1px solid #d5bd98; border-radius: 6px; padding: 6px; font-size: .75rem; }
+.helper-picker__budget strong { font-size: .95rem; font-variant-numeric: tabular-nums; }
+.helper-picker fieldset[data-selected="true"] { border-color: #35614c; background: #edf4e6; }
+.helper-picker :is(.helper-training, .helper-picker__research) summary { cursor: pointer; min-height: 44px; padding-block: 10px; font-size: .8rem; }
+.helper-picker .radio-row label { min-height: 52px; align-items: center; padding: 6px; }
+.helper-picker .helper-task__hint { max-width: 22ch; font-size: .72rem; }
+.helper-picker :is(summary, input):focus-visible { outline: 3px solid #126b9a; outline-offset: 3px; }
+
+/* The station already shows current feedback; retain announcements without a second visible paragraph. */
+.cafe-status-offstage { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip-path: inset(50%); white-space: nowrap; border: 0 !important; }

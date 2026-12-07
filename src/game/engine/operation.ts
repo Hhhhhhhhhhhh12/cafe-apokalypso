@@ -1,5 +1,5 @@
 import { getAvailableProducts, getExpectedProductIncome, getGuestForCustomer, getGuestRecovery, getGuestWantedProductId } from "./selectors";
-import { canJanaClearTable, guestsCanWalkOut, getJanaTableCleanlinessGain, getServiceTableId, getIngredientRequirement, getMissingIngredients, PATIENCE_TICK, SUPPLY_UNIT_COSTS, TABLE_CLEANLINESS_GAIN } from "./management";
+import { canBaristaImproveDrink, canJanaClearTable, guestsCanWalkOut, getJanaTableCleanlinessGain, getServiceTableId, getIngredientRequirement, getMissingIngredients, PATIENCE_TICK, SUPPLY_UNIT_COSTS, TABLE_CLEANLINESS_GAIN } from "./management";
 import type { ProductDefinition } from "../types/content";
 import type { GameState, OperationPlan, TableId } from "../types/game";
 
@@ -22,6 +22,18 @@ export function getContribution(state: GameState, product: ProductDefinition): n
   return Math.round((getExpectedProductIncome(state, product) - cost) * 100) / 100;
 }
 
+/** Stock-supported portions, not a forecast of demand or shift sales. */
+export function getHouseOffers(state: GameState) {
+  return getAvailableProducts(state).map(product => {
+    const requirements = (Object.keys(SUPPLY_UNIT_COSTS) as (keyof typeof SUPPLY_UNIT_COSTS)[])
+      .map(ingredient => ({ ingredient, amount: getIngredientRequirement(product, ingredient, state.helperAssignment) }))
+      .filter(item => item.amount > 0);
+    const portions = requirements.length ? Math.min(...requirements.map(item => Math.floor(state.supplies[item.ingredient] / item.amount))) : 0;
+    return { product, portions, contribution: getContribution(state, product), requirements,
+      reputation: canBaristaImproveDrink(state, product) ? Math.min(1, 100 - state.resources.reputation) : 0 };
+  });
+}
+
 export type OperationStep = { kind: "pause"; reason: string } |
   { kind: "clean"; tableId?: TableId; free: boolean; guest: string } |
   { kind: "serve"; product: ProductDefinition; free: boolean; guest: string; contribution: number; hearts: number };
@@ -37,7 +49,10 @@ export function getOperationStep(state: GameState): OperationStep {
   if (state.dayManagement.servedGuestIds?.includes(guest.id))
     return { kind: "pause", reason: "Today's waiting guests have been served. Finish your café work, then close." };
   const products = getAvailableProducts(state);
-  const product = plan.priority === "cash"
+  const fixedRecipe = plan.priority === "cash" && plan.cashProductId;
+  if (fixedRecipe && !products.some(product => product.id === fixedRecipe))
+    return { kind: "pause", reason: "House recipe unavailable. Choose another offer." };
+  const product = fixedRecipe ? products.find(product => product.id === fixedRecipe) : plan.priority === "cash"
     ? products.filter(p => getMissingIngredients(p, state.supplies, state.helperAssignment).length === 0)
       .sort((a, b) => getContribution(state, b) - getContribution(state, a))[0]
     : products.find(p => p.id === getGuestWantedProductId(state, guest)) ?? products[0];

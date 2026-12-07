@@ -434,6 +434,12 @@ export function getIngredientRequirement(
   return baseRequirement;
 }
 
+/** Nino's quality work applies to individual drinks, not pastry or combo offers. */
+export function canBaristaImproveDrink(state: GameState, product: ProductDefinition): boolean {
+  return state.helperAssignment?.helperId === "nino" && state.helperAssignment.taskId === "barista" &&
+    product.category === "drink" && state.dayManagement.baristaReputationBonus < 3;
+}
+
 export const TABLE_CLEANLINESS_GAIN = 12;
 export const CLEAN_TABLE_RECOVERY_TIP = 2;
 
@@ -563,7 +569,7 @@ export function getDayFiveHelperRecap(assignment: HelperAssignment, management: 
     case "service":
       return `${name}: ${extraOrderRecap}`;
     case "barista":
-      return `${name}: +${Number(impact.reputationGained.toFixed(2))} reputation from drinks. ${impact.milkSaved} milk saved.`;
+      return `${name}: +${Number(impact.reputationGained.toFixed(2))} reputation from drinks.${impact.milkSaved > 0 ? ` ${impact.milkSaved} milk saved.` : ""}`;
     case "counter":
       return `${name}: opening stress reduced by ${Number(impact.openingStressReduction.toFixed(2))}. ${extraOrderRecap}`;
     case "marketing":
@@ -587,7 +593,7 @@ export function getHelperTaskHint(taskId: HelperTaskId): string {
   const hints: Record<HelperTaskId, string> = {
     cleaning: "Keeps the floor tidy — Jana can clear a specific marked table without spending your action. Each serve still drops cleanliness by 2; she also keeps it above 45.",
     service: "Serves a second guest on each order — doubles income per action point while the extra-orders pool lasts.",
-    barista: "Espresso and cappuccino earn +1 Rep each (up to 3 times today). Nino also uses slightly less milk on milk drinks.",
+    barista: "Single drinks: +1 reputation, up to 3 times per shift. Pastries and combo offers do not use this bonus.",
     counter: "Steady hands at the till reduce opening stress — Nino saves 8 Stress on arrival, Nele saves 5.",
     marketing: "Adds a free advertising action today. Nele's post can reach further than a standard flyer."
   };
@@ -608,7 +614,7 @@ export function getHelperFlavorLine(
   }
   // Nino — barista/counter
   if (helperId === "nino" && taskId === "barista") {
-    return "Nino ran the espresso machine. Each espresso or cappuccino earned +1 Rep (up to three times today). He used slightly less milk. The latte art was a bird. Or a bureaucratic stamp.";
+    return "Nino ran the espresso machine. Single drinks earned +1 Rep (up to three times today). The latte art was a bird. Or a bureaucratic stamp.";
   }
   if (helperId === "nino" && taskId === "counter") {
     return "Nino handled the till. The queue moved without incident. Opening stress was 8 lower than it would have been.";

@@ -1,5 +1,19 @@
 # Codex Handoff
 
+## Autonomous core continuation — 2026-12-07
+
+The integrated core is main `3b20a1f` / PR #245 (611 tests and both PR/main CI
+passed). The user's next instruction commissions more meaningful management and
+less text while preserving the approved diorama, characters and seats. Work is
+on `codex/management-stock-policy`, based on that main. See the continuation
+sections in [the core candidate](MANAGEMENT_CORE_CANDIDATE.md): house offers,
+Nino's drink-quality fit, recipe-based purchasing and compact wage decisions.
+Two focused read-only subagents assisted design and control review. No integration
+or new native build is implied by the development checks. The user set a shared
+weekly-usage stopping threshold of 40 percent remaining; check the account limit
+between packages and do not spend a reset credit.
+
+
 ## Management core candidate — 2026-12-07
 
 The user rejected the previous prototype as an adequate core and commissioned

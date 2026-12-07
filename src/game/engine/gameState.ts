@@ -1,3 +1,4 @@
+import { weekOneProducts } from "../data/products";
 import { INITIAL_GRINDER_COST } from "../data/equipment";
 import { weekOneDayModifiers } from "../data/dayModifiers";
 import type { AchievementId, DayModifierId, EventId, GuestId } from "../types/content";
@@ -254,7 +255,8 @@ function isValidDayManagement(value: unknown): value is DayManagementState {
   const observations = management.dayThreeObservations;
   const operation = management.operation;
   if (operation !== undefined && (!operation || typeof operation !== "object" ||
-      !["care", "cash"].includes(operation.priority) || !Number.isInteger(operation.reserve) ||
+      !["care", "cash"].includes(operation.priority) ||
+      (operation.cashProductId !== undefined && !weekOneProducts.some(product => product.id === operation.cashProductId)) || !Number.isInteger(operation.reserve) ||
       operation.reserve < 0 || operation.reserve > 2 || typeof operation.running !== "boolean" ||
       !isCounter(operation.generation) || typeof operation.bonusDue !== "boolean" ||
       !isCounter(operation.staffOrdersRemaining) || !isCounter(operation.served) || !isCounter(operation.cleanups) || typeof operation.pauseReason !== "string")) return false;
