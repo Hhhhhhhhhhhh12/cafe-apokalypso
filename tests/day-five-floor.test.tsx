@@ -86,7 +86,7 @@ describe("Day 5 staffing on the café floor", () => {
       <RestockControls gameState={{ ...base, day: 4, dayPhase: "day_end", resources: { ...base.resources, money } }}
         onSetSupplyPurchase={noop} onConfirmSupplyPurchase={noop} onSkipRestocking={noop} />
     );
-    expect(render(20)).toContain("14 Asche");
-    expect(render(10)).toContain("4 Asche short after restocking");
+    expect(render(20)).toContain("7 Asche");
+    expect(render(3)).toContain("4 Asche short after restocking");
   });
 });

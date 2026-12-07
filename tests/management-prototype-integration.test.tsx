@@ -4,6 +4,7 @@ import { createInitialGameState } from "../src/game/engine/gameState";
 import { createInitialDayManagement } from "../src/game/engine/management";
 import { gameReducer } from "../src/game/engine/reducer";
 import { getTomorrowHelperBudget } from "../src/game/engine/selectors";
+import { readGameSave } from "../src/game/engine/save";
 import { GuestService } from "../src/ui/cafe/GuestService";
 import { RestockControls } from "../src/ui/cafe/CafeManagement";
 const noop = () => {};
@@ -30,7 +31,27 @@ describe("management prototype in the current cafe", () => {
     expect(after.dayManagement.doubleEspressoServed).toBe(true);
     expect(after.dayManagement.servedGuestIds?.length).toBe(4);
     expect(after.dayManagement.heartsRestored).toBeGreaterThan(before.dayManagement.heartsRestored ?? 0);
+    expect(after.dayManagement.rush).toMatchObject({ satisfied: 2, tip: 4, reputationGained: 2 });
+    expect(after.dayManagement.moneyEarned - before.dayManagement.moneyEarned)
+      .toBeCloseTo(after.resources.money - before.resources.money);
     expect(gameReducer(after, { type: "run_staff_service" }).supplies).toEqual(after.supplies);
+  });
+  it("preserves a partial staffed rush across reload without charging for the blocked second order", () => {
+    const fitted = gameReducer(dayFive(), { type: "install_second_brew_group" });
+    const double = gameReducer(fitted, { type: "serve_double_espresso" });
+    const before = { ...double, supplies: { ...double.supplies, coffee: 1 } };
+    const partial = gameReducer(before, { type: "run_staff_service" });
+    expect(partial.dayManagement.customersServed).toBe(3);
+    expect(partial.dayManagement.rush).toMatchObject({ satisfied: 1, tip: 0 });
+    expect(partial.dayManagement.helperExtraOrdersRemaining).toBe(1);
+    expect(partial.dayManagement.actionPointsSpent - before.dayManagement.actionPointsSpent).toBe(1);
+    const storage = { getItem: () => JSON.stringify(partial), setItem() {}, removeItem() {} };
+    const saved = readGameSave(storage);
+    expect(saved.status).toBe("loaded");
+    if (saved.status !== "loaded") throw new Error("Expected a playable mid-rush save");
+    const blocked = gameReducer(saved.state, { type: "run_staff_service" });
+    expect(blocked.resources).toEqual(partial.resources);
+    expect(blocked.dayManagement).toEqual(partial.dayManagement);
   });
   it("offers the counter action only for assigned counter staff and disables it without capacity", () => {
     const state = dayFive();
@@ -51,5 +72,20 @@ describe("management prototype in the current cafe", () => {
     expect(render({ ...state, resources: { ...state.resources, money: 2.8 } })).toContain("would empty the till");
     expect(getTomorrowHelperBudget({ ...state, day: 7 }, 100)).toBeNull();
     expect(getTomorrowHelperBudget({ ...state, day: 1 }, 100)).toBeNull();
+  });
+  it.each([2, 3, 4, 5, 6] as const)("matches the helper forecast after Day %s to the actual next-opening fee", (day) => {
+    const base = createInitialGameState();
+    const closed = { ...base, day, dayPhase: "day_end" as const };
+    const forecast = getTomorrowHelperBudget(closed, 100);
+    expect(forecast?.fee).toBe(day === 2 ? 2 : 7);
+    const nextDay = (day + 1) as 3 | 4 | 5 | 6 | 7;
+    const morning = { ...base, day: nextDay, dayPhase: "day_start" as const,
+      resources: { ...base.resources, money: 100 },
+      unlocks: { ...base.unlocks, staff: true },
+      dayManagement: createInitialDayManagement(base.resources.reputation, nextDay) };
+    const assigned = gameReducer(morning, { type: "select_helper", helperId: "jana", taskId: "service" });
+    const opened = gameReducer(assigned, { type: "open_day" });
+    expect(opened.resources.money).toBe(forecast?.balanceAfterHiring);
+    expect(opened.helperAssignment?.dailyCost).toBe(forecast?.fee);
   });
 });
