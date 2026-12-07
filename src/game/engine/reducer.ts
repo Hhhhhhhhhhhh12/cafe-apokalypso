@@ -31,6 +31,7 @@ import {
   getServedGuestIds,
   getServeLineForCustomer,
   hasSecondBrewGroup,
+  hasAssignedCounterStaff,
   isEarlyKassandraConsult,
   isDaySevenLetterDelivered,
   isDaySevenRush
@@ -183,7 +184,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
 /** Describe actual totals, including caps, helper effects and substitutions. */
 function appendActionFeedback(before: GameState, after: GameState, action: GameAction): GameState {
-  const showsFeedback = action.type === "serve_product" || action.type === "serve_double_espresso" || action.type === "take_order" ||
+  const showsFeedback = action.type === "run_staff_service" || action.type === "serve_product" || action.type === "serve_double_espresso" || action.type === "take_order" ||
     action.type === "prepare_drink" || action.type === "clean_tables" || action.type === "clean_table";
   const actionsSpent = after.dayManagement.actionPointsSpent - before.dayManagement.actionPointsSpent;
   if (!showsFeedback || before.dayPhase !== "open" || actionsSpent <= 0) {
@@ -225,6 +226,9 @@ function applyAction(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case "take_order":
       return serveProduct(state, getDefaultProductForState(state).id);
+
+    case "run_staff_service":
+      return runStaffService(state);
 
     case "serve_product":
       return serveProduct(state, action.productId);
@@ -390,6 +394,74 @@ function serveProduct(state: GameState, productId: ProductId): GameState {
   // applySuccessfulServe already sets the status message to the served guest's
   // narrative serve line (plus any helper flavor note).
   return applySuccessfulServe(actionState, requestedProduct);
+}
+
+function runStaffService(state: GameState): GameState {
+  if (state.dayPhase !== "open" || !hasAssignedCounterStaff(state)) {
+    return { ...state, statusMessage: "Open with a helper assigned to service or the counter first." };
+  }
+  if (state.equipment.machine < 1) {
+    return { ...state, statusMessage: "Counter service paused. No coffee machine." };
+  }
+
+  let current = state;
+  let stop = "";
+  const sales: string[] = [];
+  const reactions: string[] = [];
+  const menu = getAvailableProducts(state);
+
+  for (let index = 0; index < 2; index += 1) {
+    const guest = getGuestForCustomer(current, current.dayManagement.customersServed + current.dayManagement.guestsLost);
+    if (!guest) {
+      stop = "No guest is waiting.";
+      break;
+    }
+    const usesBonus = index === 1 && current.dayManagement.helperExtraOrdersRemaining > 0;
+    if (!usesBonus && current.dayManagement.actionPointsRemaining <= 0) {
+      stop = "No actions left.";
+      break;
+    }
+    const product = [getGuestWantedProductId(current, guest), ...(guest.appreciatedProductIds ?? [])]
+      .map((id) => menu.find((item) => item.id === id))
+      .find((item) => item !== undefined) ?? menu[0];
+    const missing = getMissingIngredients(product, current.supplies, current.helperAssignment);
+    if (missing.length > 0) {
+      stop = `Paused before ${guest.name}’s ${product.name}. ${formatMissingSupply(missing)}`;
+      break;
+    }
+
+    let ready: GameState;
+    if (usesBonus) {
+      const management = current.dayManagement;
+      const impact = management.dayFiveHelperImpact;
+      ready = {
+        ...current,
+        dayManagement: {
+          ...management,
+          helperExtraOrdersRemaining: management.helperExtraOrdersRemaining - 1,
+          dayThreeObservations: management.dayThreeObservations ? { ...management.dayThreeObservations, janaServed: management.dayThreeObservations.janaServed || current.helperAssignment?.helperId === "jana" } : management.dayThreeObservations,
+          dayFiveHelperImpact: impact ? { ...impact, extraOrders: impact.extraOrders + 1 } : impact
+        }
+      };
+    } else {
+      ready = spendActionPoint(current, "run counter service") ?? current;
+    }
+
+    const served = applySuccessfulServe(ready, product, false);
+    sales.push(product.name);
+    reactions.push(served.statusMessage);
+    const storyMoment = served.pendingEvents.some(id => !current.pendingEvents.includes(id));
+    current = served;
+    if (storyMoment) {
+      stop = "Paused for a new story moment in Today and ledger.";
+      break;
+    }
+  }
+
+  const salesSummary = sales.length
+    ? `Counter served ${sales.join(" and ")}.`
+    : "Counter served no orders.";
+  return { ...current, statusMessage: [salesSummary, ...reactions, stop].filter(Boolean).join(" ") };
 }
 
 function applySuccessfulServe(

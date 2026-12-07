@@ -1,3 +1,4 @@
+import { HelperBudgetHint } from "../interactions/HelperBudgetHint";
 import { formatAsche } from "../../game/engine/currency";
 import {
   getEquipmentShopOptions,
@@ -206,11 +207,6 @@ export function RestockControls({
   onSkipRestocking: () => void;
 }) {
   const preview = getRestockPreview(gameState);
-  const nextShiftHelpCost = gameState.day === 4
-    ? Math.min(...getVisibleStaffOptions({ ...gameState, day: 5 }).map(
-      option => getHelperDailyCost(option.id, option.dailyCost, 5)
-    ))
-    : null;
   const nothingToBuy = restockIngredients.every(
     (i) => gameState.pendingSupplyPurchase[i] === 0
   );
@@ -268,13 +264,7 @@ export function RestockControls({
           ? "Open tomorrow without restocking"
           : `Restock · ${formatAsche(preview.totalCost)} → ${formatAsche(preview.balanceAfter)} left`}
       </button>
-      {nextShiftHelpCost !== null && preview.canAfford ? (
-        <p className="action-hint">
-          {preview.balanceAfter >= nextShiftHelpCost
-            ? `Tomorrow: help from ${formatAsche(nextShiftHelpCost)}`
-            : `Tomorrow: ${formatAsche(nextShiftHelpCost - preview.balanceAfter)} short for help`}
-        </p>
-      ) : null}
+      <HelperBudgetHint gameState={gameState} />
       {!preview.canAfford ? (
         <p className="action-hint">Reduce the quantities to stay within {formatAsche(gameState.resources.money)}.</p>
       ) : null}
