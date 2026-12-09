@@ -70,9 +70,9 @@ describe("Research and staff training", () => {
   it("keeps autonomous clearing on a different table while the player earns Research", () => {
     const assigned = gameReducer(beforeOpening(4), { type: "select_helper", helperId: "jana", taskId: "cleaning" });
     const served = serveWanted(serveWanted(gameReducer(assigned, { type: "open_day" })));
-    expect(served.dayManagement.dirtyTableIds).toEqual(["left", "right"]);
+    expect(served.dayManagement.dirtyTableIds).toEqual(["left", "back"]);
 
-    const wiped = gameReducer(served, { type: "clean_table", tableId: "right" });
+    const wiped = gameReducer(served, { type: "clean_table", tableId: "back" });
     expect(wiped.research).toBe(1);
     expect(wiped.dayManagement.dirtyTableIds).toEqual([]);
     expect(wiped.dayManagement.helperAutonomousActions).toBe(1);
@@ -147,18 +147,27 @@ describe("late-week rush", () => {
   });
 });
 
-it("funds a furnished setup and charges the first affordable décor upgrade after opening", () => {
+it.each([
+  { drink: "filterkaffee" as const, affordable: false },
+  { drink: "cappuccino" as const, affordable: true }
+])("charges the first cups upgrade only when the two $drink sales cover it", ({ drink, affordable }) => {
   let state = createFreshRunState();
   for (const slot of ["machine", "grinder", "seating"] as const) {
     state = gameReducer(state, { type: "buy_equipment", slot });
   }
   state = gameReducer(state, { type: "finish_setup" });
-  state = serveWanted(serveWanted(state));
+  for (const id of ["pendler-kemal", "pendlerin-fatou"]) {
+    expect(getGuestForCustomer(state, state.dayManagement.customersServed)?.id).toBe(id);
+    state = gameReducer(state, { type: "serve_product", productId: drink });
+  }
   state = gameReducer(state, { type: "clean_tables" });
-  state = serveWanted(state);
+  expect(getGuestForCustomer(state, state.dayManagement.customersServed)).toBeUndefined();
   const closed = gameReducer(state, { type: "complete_day" });
   expect(closed.daySummary?.objectiveCompleted).toBe(true);
-  const attempted = gameReducer(closed, { type: "upgrade_decor", slot: "cups" });
-  expect(attempted.decor.cups).toBe(closed.decor.cups + 1);
-  expect(attempted.resources.money).toBeCloseTo(closed.resources.money - getDecorTier("cups", closed.decor.cups + 1)!.cost);
+  const price = getDecorTier("cups", closed.decor.cups + 1)!.cost;
+  expect(closed.resources.money >= price).toBe(affordable);
+
+  const purchased = gameReducer(closed, { type: "upgrade_decor", slot: "cups" });
+  expect(purchased.decor.cups).toBe(closed.decor.cups + (affordable ? 1 : 0));
+  expect(purchased.resources.money).toBeCloseTo(closed.resources.money - (affordable ? price : 0));
 });

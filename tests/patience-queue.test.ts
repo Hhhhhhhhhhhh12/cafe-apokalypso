@@ -287,7 +287,7 @@ describe("messy café patience penalty", () => {
   });
 
   it("cleaning above threshold removes messyPenalty for next guest", () => {
-    let state = openDayN(1);
+    let state = openDayN(2);
     // Start messy
     state = { ...state, resources: { ...state.resources, cleanliness: 30 } };
     state = gameReducer(state, { type: "serve_product", productId: "filterkaffee" });
