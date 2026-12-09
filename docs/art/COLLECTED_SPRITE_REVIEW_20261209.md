@@ -84,3 +84,16 @@ es wurde nichts installiert. JavaScript-Syntax und Diff-Prüfung bestanden.
 Alle Änderungen betreffen Grafikdateien, ihre Vorlagen/Prüfwerkzeuge und diese
 Dokumentation; `src`, Paketdateien und Workflows sind unverändert.
 Janas hochauflösende Originalansichten und Erzeugungsprompt sind mitgesichert.
+
+## Lokaler main und offener GitHub-Push
+
+Die geprüfte Dateiübernahme wurde lokal konfliktfrei nach main vorgezogen
+(Grafikstand `06c9d15`, Basis `07a0c0f`). Der ursprüngliche Chat-Checkout und
+seine Änderungen an Paketdateien wurden nicht angefasst.
+
+Der HTTPS-Push scheiterte an ungültiger GitHub-Anmeldung. Der anschließend
+vorgesehene Push über einen vorhandenen SSH-Schlüssel wurde vor Ausführung von
+der automatischen Freigabeprüfung abgelehnt: Die lokale main-Freigabe gelte
+nicht automatisch für den separaten GitHub-Veröffentlichungsschritt. Kein
+Umgehungsweg wurde benutzt. Der Remote-Push benötigt eine ausdrückliche Freigabe.
+Die andere mobile Frage betrifft ausschließlich die kollidierende Raum-A-Anbindung.
