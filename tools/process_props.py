@@ -5,6 +5,7 @@ Usage: python3 tools/process_props.py
 import urllib.request
 import os
 import sys
+from tempfile import TemporaryDirectory
 import numpy as np
 from PIL import Image
 
@@ -41,9 +42,13 @@ def check_edges(path: str) -> dict:
 def download_and_clean(url: str, dest_filename: str) -> tuple[int, int]:
     dest = os.path.join(PROPS_DIR, dest_filename)
     print(f"  Downloading {dest_filename} ...")
-    urllib.request.urlretrieve(url, dest)
-    w, h = remove_bg(dest)
-    edges = check_edges(dest)
+    # Stage on the destination filesystem so the final replace is atomic.
+    with TemporaryDirectory(dir=os.path.dirname(dest)) as temp_dir:
+        staged_image = os.path.join(temp_dir, os.path.basename(dest))
+        urllib.request.urlretrieve(url, staged_image)
+        w, h = remove_bg(staged_image)
+        edges = check_edges(staged_image)
+        os.replace(staged_image, dest)
     print(f"  Saved {dest} ({w}x{h}px)")
     print(f"  Edge artefact counts: {edges}")
     # Warn if significant edge artefacts
