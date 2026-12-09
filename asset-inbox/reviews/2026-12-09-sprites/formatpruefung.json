@@ -11,7 +11,7 @@
     "Füße bleiben in jeder ruhigen Standanimation bytegenau unverändert",
     "Alle Bildpfade und Fußanker der gesammelten Abnahme vorhanden"
   ],
-  "dauer_sekunden": 1.153,
+  "dauer_sekunden": 0.999,
   "native_app": "Echte Öffnung in Pixelorama wegen Werkzeugbedienung nicht nachgewiesen; Formatprüfung ersetzt keine native Sichtprüfung",
   "kein_spieltest": true
 }

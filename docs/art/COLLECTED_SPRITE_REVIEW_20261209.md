@@ -1,6 +1,6 @@
 # Gesammelte Sprite-Abnahme · 9. Dezember 2026
 
-Status: Vorschau zur Nutzerabnahme vorbereitet; keine Spielintegration.
+Status: Grafikübernahme nach main am 9. Dezember vom Nutzer freigegeben; Laufzeit-Anbindung wegen Raum-A-Konflikt getrennt offen.
 
 Die Ansicht `asset-inbox/reviews/2026-12-09-sprites/index.html` zeigt 15 Figuren
 im abgenommenen Café. Sie enthält 13 Abnahmegegenstände: Janas Größe und zwölf
@@ -59,3 +59,28 @@ Eine neue Nutzerabnahme und der anschließende Spieleinbau sind separate Schritt
 
 Offen: gesammelte Nutzerabnahme, native Pixelorama-Sichtprüfung, weitere
 Animations-/Integrationsarbeit nach den geltenden Freigabegrenzen.
+
+## Übernahmefreigabe nach main · 9. Dezember 2026
+
+Nutzerauftrag: „du kannst die hier erarbeiteten grafiken nach main übernehmen.
+frag mich bei konflikten“. Übernommen werden die beiden Grafikpaket-Commits
+`fe93152` und `a5b47bc` als gezielte Änderungen ohne ihre sonstigen Vorfahren.
+Die schon zuvor abgenommenen Paula-/Kemal-Sheets und nativen Pixelorama-Quellen
+werden zusätzlich unverändert aus `0a71649` / `11964b5` gesichert.
+
+Konflikt: Aktueller main auf `07a0c0f` verwendet Raum A, Paula ausschließlich
+als Betreiberin, feste Sitzplätze und neue Servicewege. Die alte TSX-/CSS-Anbindung
+der beiden Gehzyklen stammt aus einem anderen Szenenstand. Diese Laufzeitänderungen
+werden nicht ungefragt übernommen; die mobile Konfliktfrage ist noch offen.
+Die Freigabe zur Dateiübernahme ist keine Aussage, dass die neuen Zyklen bereits
+im Spiel laufen. Keine neue visuelle Abnahme, kein Build und keine Veröffentlichung
+werden daraus behauptet. Die native Pixelorama-Sichtprüfung bleibt offen.
+
+Gezielte Übernahmeprüfung auf Basis `07a0c0f`: 48 neue Pixelorama-Projekte,
+1152 Frames und 3456 Ebenenbilder bestanden; vier zusätzliche Paula-/Kemal-Dateien
+sind bytegleich zu ihren Original-Commits. Abschlusslauf mit vorhandenem
+Python 3.13/Pillow: insgesamt 1,101 s. Standard-Python 3.15 hatte kein Pillow;
+es wurde nichts installiert. JavaScript-Syntax und Diff-Prüfung bestanden.
+Alle Änderungen betreffen Grafikdateien, ihre Vorlagen/Prüfwerkzeuge und diese
+Dokumentation; `src`, Paketdateien und Workflows sind unverändert.
+Janas hochauflösende Originalansichten und Erzeugungsprompt sind mitgesichert.
