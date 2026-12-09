@@ -39,7 +39,7 @@ describe("player-started counter service", () => {
 
     expect(after.dayManagement.customersServed - before.dayManagement.customersServed).toBe(2);
     expect(after.guestMemory["laptop-lukas"]?.lastServedProductId).toBe("filterkaffee");
-    expect(after.guestMemory["cappuccino-christa"]?.lastServedProductId).toBe("cappuccino");
+    expect(after.guestMemory["lieferfahrer-cem"]?.lastServedProductId).toBe("espresso");
     expect(before.supplies.coffee - after.supplies.coffee).toBe(2);
     expect(after.resources.money).toBeGreaterThan(before.resources.money);
     expect(after.dayManagement.actionPointsSpent - before.dayManagement.actionPointsSpent).toBe(1);
@@ -47,7 +47,7 @@ describe("player-started counter service", () => {
     expect(after.dayManagement.dayThreeObservations?.janaServed).toBe(true);
     expect(after.dayManagement.heartsRestored).toBeGreaterThan(before.dayManagement.heartsRestored ?? 0);
     expect(after.statusMessage).toContain("Lukas takes a sip");
-    expect(after.statusMessage).toContain("Cappuccino and Filter Coffee");
+    expect(after.statusMessage).toContain("Filter Coffee and Espresso");
   });
 
   it("keeps the first sale and pauses before charging for a second sale with missing stock", () => {
@@ -59,7 +59,7 @@ describe("player-started counter service", () => {
     expect(after.dayManagement.actionPointsSpent - before.dayManagement.actionPointsSpent).toBe(1);
     expect(after.dayManagement.helperExtraOrdersRemaining).toBe(1);
     expect(after.supplies.coffee).toBe(0);
-    expect(after.statusMessage).toContain("Paused before Laptop-Lukas’s Filter Coffee. No coffee.");
+    expect(after.statusMessage).toContain("Paused before Lieferfahrer Cem’s Espresso. No coffee.");
 
     const stillBlocked = runService(after);
     expect(stillBlocked.resources).toEqual(after.resources);

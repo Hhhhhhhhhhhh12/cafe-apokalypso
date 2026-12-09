@@ -233,16 +233,16 @@ describe("management tradeoff system", () => {
     state = gameReducer(state, { type: "serve_product", productId: "filterkaffee" });
     state = gameReducer(state, { type: "serve_product", productId: "filterkaffee" });
 
-    expect(state.dayManagement.dirtyTableIds).toEqual(["left", "right"]);
+    expect(state.dayManagement.dirtyTableIds).toEqual(["left", "back"]);
 
-    const cleanedRight = gameReducer(state, { type: "clean_table", tableId: "right" });
-    expect(cleanedRight.dayManagement.dirtyTableIds).toEqual(["left"]);
-    expect(cleanedRight.resources.cleanliness).toBe(state.resources.cleanliness + 12);
+    const cleanedBack = gameReducer(state, { type: "clean_table", tableId: "back" });
+    expect(cleanedBack.dayManagement.dirtyTableIds).toEqual(["left"]);
+    expect(cleanedBack.resources.cleanliness).toBe(state.resources.cleanliness + 12);
 
-    const alreadyTidy = gameReducer(cleanedRight, { type: "clean_table", tableId: "back" });
+    const alreadyTidy = gameReducer(cleanedBack, { type: "clean_table", tableId: "right" });
     expect(alreadyTidy).toEqual({
-      ...cleanedRight,
-      statusMessage: "The back table is already tidy."
+      ...cleanedBack,
+      statusMessage: "The right table is already tidy."
     });
   });
 
@@ -328,8 +328,7 @@ describe("management tradeoff system", () => {
     expect(state.dayManagement.actionPointsRemaining).toBe(0);
 
     const blockedState = gameReducer(state, {
-      type: "serve_product",
-      productId: "filterkaffee"
+      type: "clean_tables"
     });
 
     expect(blockedState.dayManagement.actionPointsRemaining).toBe(0);

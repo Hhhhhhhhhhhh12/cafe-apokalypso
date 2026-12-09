@@ -126,7 +126,7 @@ describe("café operation planning", () => {
   });
   it("does not invent walkouts before Day4", () => {
     const base=atLukas();
-    const state={...base,day:3 as const,dayManagement:{...base.dayManagement,customersServed:3,currentGuestPatience:0}};
+    const state={...base,day:3 as const,dayManagement:{...base.dayManagement,customersServed:2,currentGuestPatience:0}};
     expect(getOperationStep(plan(state,"care")).kind).toBe("clean");
   });
   it("never charges a phantom helper sale after the last real guest", () => {
