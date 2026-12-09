@@ -700,7 +700,7 @@ export interface EquipmentShopOption {
   label: string;
   /** Owned-tier name, or the "empty" hint while the slot is still unowned (tier 0). */
   currentTierName: string;
-  /** True while nothing is owned yet (tier 0) — used to nudge the required machine purchase. */
+  /** True while nothing is owned yet (tier 0) — used to identify the first purchase. */
   unowned: boolean;
   /** The next purchasable tier, or null when the slot is maxed. */
   next: {

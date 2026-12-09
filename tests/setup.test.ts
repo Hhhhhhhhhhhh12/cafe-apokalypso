@@ -22,6 +22,17 @@ describe("createFreshRunState", () => {
   });
 });
 
+it("starts a fresh café with 50 Asche and leaves 10 after furnishing it", () => {
+  let state = createFreshRunState();
+  expect(state.resources.money).toBe(50);
+  for (const slot of ["machine", "grinder", "seating"] as const) {
+    state = gameReducer(state, { type: "buy_equipment", slot });
+    expect(state.equipment[slot]).toBe(1);
+  }
+  expect(state.resources.money).toBe(10);
+  expect(gameReducer(state, { type: "finish_setup" }).resources.money).toBe(10);
+});
+
 describe("finish_setup action", () => {
   it("is blocked without a coffee machine", () => {
     const state = createFreshRunState();

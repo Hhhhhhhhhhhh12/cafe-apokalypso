@@ -22,12 +22,13 @@ export interface EquipmentSlotDefinition {
 
 /**
  * Core café equipment bought before opening (see the "setup" day phase): the
- * coffee machine and the seating furniture. Unlike décor, these start at tier 0
- * (= nothing owned). The starting till (42 Asche) covers exactly the cheapest used
- * machine + used furniture (18 Asche + 14 Asche = 32 Asche), so the player opens bare and
+ * machine, grinder, clock and seating furniture. These start at tier 0.
+ * A fresh run has 50 Asche and the inherited KASSANDRA register. The used
+ * machine (18), grinder (8) and optional furniture (14) leave 10 Asche.
+ * The player opens with their chosen equipment and
  * upgrades later from the day-end shop. See GAME_DESIGN.md and #setup.
  *
- * The machine is required to open (no machine, no café). Seating is optional —
+ * Both machine and grinder are required to open. Seating is optional —
  * with seating tier 0 guests order at the counter and stand / take away; tables
  * and seated guests only appear once furniture is owned.
  *

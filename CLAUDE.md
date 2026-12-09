@@ -30,6 +30,8 @@ KRITISCHE Regel: Immer auf gescheite Diversität der Figuren achten (Hauttöne, 
 
 **Aktive Spielfassung:** `App.tsx` verwendet `CafePlaceholder.tsx` und `cafe-scene.css`. Tag 1–7 nutzen die abgenommene kompakte v12-Fassung; `src/styles/approved-cafe.css` erhält deren Raum- und Sitzgeometrie. Die sechs freigegebenen Figuren bleiben auf den festen Plätzen aus `src/game/data/approvedSeats.ts`. Ab Tag 4 liegt die Maschinenaktion direkt auf dem Maschinensprite. An Tag 5 erscheinen Helfer mit ihrer Arbeitsanzeige an den in `cafe-scene.css` hinterlegten Stationen. Die nachfolgenden v06-Anker in `scene.ts` und die flache `CafeScene.tsx` gehören zum Lookbook.
 
+Das Arcana-Intro hat eine eigene 16:9-Szene. Die Abnahme steht in `docs/art/INTRO_ARCANA_REVIEW.md`. Maschine, Mühle und Uhr folgen ihrem Kaufstatus.
+
 - **Kalibrieren = Zahl in `scene.ts` ändern.** Kein CSS-Positionsblock mehr suchen. Im Dev-Modus loggt ein Klick in die Szene die Stage-%-Koordinate (`[scene] left: …%, bottom: …%`) → direkt übernehmen.
 - **CSS macht nur noch Aussehen**, nicht Ort: Sprite-Größen, Tier-Varianten, Personality-Animationen (breathe/fidget/lean), Filter/Opacity bleiben in `global.css` (Klassen `cafe-decor-*`, `placeholder-guest-normal-NN`, `cafe-table--tier-N`).
 
@@ -38,6 +40,7 @@ KRITISCHE Regel: Immer auf gescheite Diversität der Figuren achten (Hauttöne, 
 **Detail-Kompositions-Schicht (`.cafe-stage-detail`, z 3, Spots `STAGE_DETAIL_SPOTS` in scene.ts):** Der Raum-PNG ist bei 400 Art-px Breite gecappt (~2,9 Screen-px/Pixel). Fokale Wandelemente sind daher als eigene, kleiner rendernde Sprites überlagert (~1 Screen-px/Pixel, sichtbar feiner): zwei Bogenfenster (`placeholder-cafe-window-arched.png`, ein Asset links+rechts) und die Tür (`placeholder-cafe-door.png`). Sie überdecken die im PNG gemalten Fenster/Tür vollständig (`background-size: 100% 100%`, leichte Streckung erlaubt). Generiert mit `create_map_object`, view `side`, high detail. **Funktioniert nur bei flachen, frontalen Wandelementen** — der perspektivische Tresen ist KEIN Kompositions-Kandidat (Pixellab liefert nur freistehende Inseln in falscher Flucht).
 
 - `.cafe-counter` = Rahmen für Kaffeemaschine + KASSANDRA-Kasse (deren Offsets liegen weiter in CSS-Klassen); Position via `COUNTER_FRAME` in `scene.ts`.
+- Tag-1-Ranken: `DayOneVines` sitzt an der Thekenpflanze (`DECOR_SPOTS.plant2`). Die Rankenspitzen ziehen sich mit dem Anteil verbrauchter Tagesaktionen um insgesamt höchstens 1,2 CSS-Pixel vor dem Diorama-Zoom zurück. Der sichtbare Stand ergibt sich auch nach einem Laden aus den gespeicherten Tagesaktionen.
 - `.cafe-storage` = Regal-Slot, aktuell `display:none` (Stage-PNG malt Regale); DOM-Knoten bleibt für Tier-Klassen/Tests, bis ein echtes Sprite kommt.
 - Serve-Menü (Produktliste) liegt in der ActionPanel-Sidebar (`.serve-menu`), nicht im Diorama.
 - Paula-Walk-Choreografie: Phasen-Maschine in `CafeScene.tsx` (`at-door` → `walking` → `idle` → `walking-to-counter` → `exiting-east`), Wegpunkte als `PAULA_PATH` in `scene.ts`.

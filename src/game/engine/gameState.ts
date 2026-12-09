@@ -104,8 +104,8 @@ export function createInitialGameState(): GameState {
 
 /**
  * The real start of a fresh café week: Day 1 begins in the "setup" phase with
- * no equipment owned. The player buys a coffee machine and (optionally) used
- * furniture from the setup shop, then opens. Used by the app initializer and
+ * only the inherited KASSANDRA register owned. The player buys a machine and
+ * grinder, plus optional seating and a replacement clock, then opens. Used by the app initializer and
  * reset_game; createInitialGameState() stays the already-open baseline that the
  * existing test suite builds on. See the "setup" phase and #setup.
  */
@@ -117,7 +117,7 @@ export function createFreshRunState(): GameState {
     resources: { ...initialResources, money: initialResources.money + INITIAL_GRINDER_COST },
     equipment: { machine: 0, grinder: 0, clock: 0, seating: 0, register: 1 },
     statusMessage:
-      "An empty room and a small till. Buy a coffee machine and grinder to open the doors. Seating and a replacement clock are optional."
+      "The arcane machine, grinder and clock were discarded. KASSANDRA stays. Buy a replacement machine and grinder; seating and a clock are optional."
   };
 }
 
@@ -826,6 +826,8 @@ export function migrateRawSave(raw: unknown): unknown {
 
     for (const slot of EQUIPMENT_SLOT_KEYS) {
       if (typeof equipment[slot] !== "number") {
+        // Existing cafés already had a grinder and clock. Only an older,
+        // still-empty setup needs to buy its first grinder; preserve all owned tiers.
         equipment[slot] = slot === "grinder" && equipment.machine === 0 ? 0 : 1;
         patched = true;
       }

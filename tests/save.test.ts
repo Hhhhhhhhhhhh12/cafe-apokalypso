@@ -355,6 +355,39 @@ describe("save migration", () => {
   });
 });
 
+describe("arcana replacement equipment migration", () => {
+  it("funds an old empty setup once and keeps purchased equipment and cash on reload", () => {
+    const fresh = createFreshRunState();
+    const legacy = { ...fresh, resources: { ...fresh.resources, money: 42 },
+      equipment: { machine: 0, seating: 0, register: 1 } };
+    const storage = createMemoryStorage(JSON.stringify(legacy));
+    const funded = loadGameState(storage);
+    expect(funded.resources.money).toBe(50);
+    const bought = gameReducer(funded, { type: "buy_equipment", slot: "grinder" });
+    expect(bought.resources.money).toBe(42);
+    expect(saveGameState(bought, storage).ok).toBe(true);
+    expect(loadGameState(storage)).toEqual(bought);
+  });
+
+  it("preserves an existing café's previously implicit grinder and clock", () => {
+    const raw = createInitialGameState() as unknown as Record<string, unknown>;
+    raw.equipment = { machine: 2, seating: 1, register: 1 };
+    const migrated = migrateRawSave(raw) as ReturnType<typeof createInitialGameState>;
+    expect(migrated.equipment.grinder).toBe(1);
+    expect(migrated.equipment.clock).toBe(1);
+    expect(migrated.equipment.machine).toBe(2);
+  });
+
+  it("preserves explicitly unbought replacements on reload", () => {
+    const state = createInitialGameState();
+    state.equipment.grinder = 0;
+    state.equipment.clock = 0;
+    const migrated = migrateRawSave(state) as typeof state;
+    expect(migrated.equipment.grinder).toBe(0);
+    expect(migrated.equipment.clock).toBe(0);
+  });
+});
+
 describe("daily served guest history", () => {
   it("preserves seated guest identities over a save round trip", () => {
     const state = createInitialGameState();

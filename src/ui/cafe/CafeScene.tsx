@@ -7,6 +7,7 @@ import type { GuestId, ProductId } from "../../game/types/content";
 import type { StorageLike } from "../../game/engine/save";
 import { getDioramaGuestVisibility, getGuestForCustomer, getNextGuestPreview, getNarrativeEventCards } from "../../game/engine/selectors";
 import { kassandraMessages } from "../../game/data/kassandra";
+import { DayOneVines } from "./DayOneVines";
 import { useBohnAppearance } from "./bohnAppearance";
 import {
   COUNTER_FRAME,
@@ -23,6 +24,7 @@ import {
 import firstCupAsset from "../../../assets/sprites/props/placeholder-cafe-cup-v01-target-reference.png";
 import stageBaseAsset from "../../../assets/backgrounds/placeholder-cafe-stage-base-v06-pixellab.png";
 import coffeeMachineAsset from "../../../assets/sprites/props/placeholder-cafe-coffee-machine.png";
+import grinderAsset from "../../../assets/sprites/props/placeholder-cafe-coffee-grinder-v01-target-reference.png";
 import kassandraRegisterAsset from "../../../assets/sprites/props/placeholder-kassandra-register.png";
 import strangeGuestAsset from "../../../assets/sprites/guests/placeholder-guest-strange.png";
 import cemSeatedAsset from "../../../assets/sprites/guests/placeholder-guest-cem-seated.png";
@@ -128,7 +130,7 @@ export function CafeScene({ gameState, onCleanTables, bohnStorage = null, bohnOc
         : "cafe-diorama--weirdness-deniable";
 
   // --- State-driven guest + prop visibility ---
-  const { customersServed, actionPointsRemaining } = gameState.dayManagement;
+  const { customersServed, actionPointsRemaining, actionPointsSpent } = gameState.dayManagement;
   const isOpen = gameState.dayPhase === "open";
   const firstCupQueued = gameState.day === 1 && isOpen &&
     gameState.pendingEvents.includes("day-1-first-cup");
@@ -327,6 +329,8 @@ export function CafeScene({ gameState, onCleanTables, bohnStorage = null, bohnOc
           dayClass,
           kassandraClass,
           weirdnessClass,
+          gameState.equipment.machine < 1 ? "cafe-diorama--no-machine" : "",
+          gameState.equipment.clock < 1 ? "cafe-diorama--no-clock" : "",
         ].join(" ")}
         role="img"
         aria-label={`3/4 café room on Day ${gameState.day}: counter, coffee machine, register, queue, ${gameState.equipment.seating >= 1 ? "two tables, " : "standing room only, "}door, window, storage shelf, and menu board.`}
@@ -364,7 +368,14 @@ export function CafeScene({ gameState, onCleanTables, bohnStorage = null, bohnOc
           <div style={spotStyle(DECOR_SPOTS.lamp)} className={`cafe-decor-lamp cafe-decor--tier-${gameState.decor?.lamp ?? 1}`} aria-hidden="true" />
           <div style={spotStyle(DECOR_SPOTS.cups)} className={`cafe-decor-cups cafe-decor--tier-${gameState.decor?.cups ?? 1}`} aria-hidden="true" />
           <div style={spotStyle(DECOR_SPOTS.plant)} className={`cafe-plant cafe-decor-plant cafe-decor--tier-${gameState.decor?.plant ?? 1}`} aria-hidden="true" />
-          <div style={spotStyle(DECOR_SPOTS.plant2)} className={`cafe-decor-plant2 cafe-decor--tier-${gameState.decor?.plant2 ?? 1}`} aria-hidden="true" />
+          <div style={spotStyle(DECOR_SPOTS.plant2)} className={`cafe-decor-plant2 cafe-decor--tier-${gameState.decor?.plant2 ?? 1}`} aria-hidden="true">
+            {gameState.day === 1 && (
+              <DayOneVines
+                actionPointsSpent={actionPointsSpent}
+                actionPointsRemaining={actionPointsRemaining}
+              />
+            )}
+          </div>
           <div style={spotStyle(DECOR_SPOTS.shelf)} className={`cafe-storage cafe-decor--tier-${gameState.decor?.shelf ?? 1}`} aria-hidden="true">
             <span />
             <span />
@@ -388,6 +399,10 @@ export function CafeScene({ gameState, onCleanTables, bohnStorage = null, bohnOc
                 <span className="cafe-coffee-machine__steam cafe-coffee-machine__steam--soft" />
               )}
             </div>
+
+            {gameState.equipment.grinder > 0 && (
+              <img className="cafe-counter-grinder" src={grinderAsset} alt="" />
+            )}
 
             <div
               className={`cafe-register placeholder-kassandra-ui${kassandraAwake ? " cafe-register--awake" : ""}`}
