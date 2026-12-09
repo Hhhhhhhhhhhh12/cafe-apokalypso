@@ -7,6 +7,7 @@ import "./styles/approved-cafe.css";
 import "./styles/off-duty-cast.css";
 import "./styles/cafe-operation.css";
 import "./ui/cafe/compact-service.css";
+import "./ui/cafe/cafe-sprite-motion.css";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>

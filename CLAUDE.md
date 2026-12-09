@@ -47,6 +47,8 @@ Das Arcana-Intro hat eine eigene 16:9-Szene. Die Abnahme steht in `docs/art/INTR
 
 ## Sprite-Pipeline
 
+- **Raum-A-Animationen (9. Dezember):** `CafeMotionSprite.tsx` und `cafe-sprite-motion.css` legen die neuen Frames auf die vorhandenen Akteure. Gehphasen folgen der gemessenen Wegstrecke; Rollen, Wege, Zeiten und Sitzplätze bleiben beim bisherigen Spiel. Paula bleibt Betreiberin; Bohn erhält die neue Animation nur in seiner ältesten Erscheinung. Quellen und Prüfstand: [gesammelte Sprite-Übernahme](docs/art/COLLECTED_SPRITE_REVIEW_20261209.md).
+
 - Ab Tag 6 öffnet das Kassensprite KASSANDRA direkt im Diorama. Der Kamerafokus liegt in `cafe-scene.css`.
 
 - Ablage: `assets/sprites/guests/` und `assets/sprites/props/`, Schema `placeholder-<name>[-t2|-t3].png`

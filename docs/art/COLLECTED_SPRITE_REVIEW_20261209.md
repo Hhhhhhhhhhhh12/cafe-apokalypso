@@ -1,6 +1,6 @@
 # Gesammelte Sprite-Abnahme · 9. Dezember 2026
 
-Status: Grafikübernahme nach main am 9. Dezember vom Nutzer freigegeben; Laufzeit-Anbindung wegen Raum-A-Konflikt getrennt offen.
+Status: Dateiübernahme und Anpassung der Laufzeit-Anbindung an Raum A am 9. Dezember vom Nutzer freigegeben. GitHub-Push und neue visuelle Abnahme getrennt offen.
 
 Die Ansicht `asset-inbox/reviews/2026-12-09-sprites/index.html` zeigt 15 Figuren
 im abgenommenen Café. Sie enthält 13 Abnahmegegenstände: Janas Größe und zwölf
@@ -70,8 +70,10 @@ werden zusätzlich unverändert aus `0a71649` / `11964b5` gesichert.
 
 Konflikt: Aktueller main auf `07a0c0f` verwendet Raum A, Paula ausschließlich
 als Betreiberin, feste Sitzplätze und neue Servicewege. Die alte TSX-/CSS-Anbindung
-der beiden Gehzyklen stammt aus einem anderen Szenenstand. Diese Laufzeitänderungen
-werden nicht ungefragt übernommen; die mobile Konfliktfrage ist noch offen.
+der beiden Gehzyklen stammt aus einem anderen Szenenstand. Diese alten Laufzeitänderungen
+wurden zunächst zurückgehalten. Der Nutzer bestätigte anschließend hier im Chat
+mit „ja“, Raum-A-Rollen, Sitzplätze und Servicewege beizubehalten und die neuen
+Grafiken daran anzupassen.
 Die Freigabe zur Dateiübernahme ist keine Aussage, dass die neuen Zyklen bereits
 im Spiel laufen. Keine neue visuelle Abnahme, kein Build und keine Veröffentlichung
 werden daraus behauptet. Die native Pixelorama-Sichtprüfung bleibt offen.
@@ -96,4 +98,61 @@ vorgesehene Push über einen vorhandenen SSH-Schlüssel wurde vor Ausführung vo
 der automatischen Freigabeprüfung abgelehnt: Die lokale main-Freigabe gelte
 nicht automatisch für den separaten GitHub-Veröffentlichungsschritt. Kein
 Umgehungsweg wurde benutzt. Der Remote-Push benötigt eine ausdrückliche Freigabe.
-Die andere mobile Frage betrifft ausschließlich die kollidierende Raum-A-Anbindung.
+Die Konfliktfrage zur Raum-A-Anbindung ist durch die ausdrückliche Antwort im Chat erledigt; diese Antwort erteilt keine Push-Freigabe.
+
+
+## Laufzeit-Anpassung an Raum A · 9. Dezember 2026
+
+Auftrag: neue Grafiken an die aktuelle Spielfassung anpassen. `CafeMotionSprite`
+ist eine visuelle Ebene auf den vorhandenen bewegten Figuren. Die Framephase
+folgt ihrer tatsächlich gemessenen Wegstrecke; Vorder-/Rückansicht und Spiegelung
+folgen der Richtung. Stillstand nutzt die ruhigen Frames, reduzierte Bewegung
+eine feste Pose. Größenänderung und unsichtbarer Tab setzen die Messung zurück.
+Die neuen Quellen werden über Vite-Asset-URLs eingebunden.
+
+Aktiv: Jana, Nino und Nele im Dienst, die zehn neuen Gästepaare sowie Kemals
+bereits abgenommener Sechs-Frame-Zyklus. Kemal hat weiterhin nur seine freigegebene
+Blickrichtung; eine zusätzliche Rückansicht wird damit nicht behauptet. Paula
+bleibt mit ihren Betreiberinnen-Grafiken an der Theke. Die neue Bohn-Animation
+erscheint ausschließlich in seinem ältesten Alter; sein Alterswechsel bleibt
+bestehen. Sitzgrafiken und feste Sitzanker sind unverändert. Janas größerer
+Maßstab ist auf rund 145 Pixel Körperhöhe bei 900 Pixel Raumbreite eingestellt;
+die Größenwahl bleibt ein Gegenstand der visuellen Abnahme.
+
+Gezielte technische Prüfung auf `55bf339` plus diesem Runtime-Diff: 49 Tests aus
+`cafe-sprite-motion`, `guest-display`, `helper-work-cues` und `bohn-appearance`
+bestanden (2,327 s); Typprüfung 0,491 s und begrenztes ESLint 4,657 s bestanden.
+Ein abgebrochener Sandbox-Start davor dauerte 1,123 s, ohne Testausführung.
+Isolierter Browserfall mit echtem `CafePlaceholder` und speicherlosem React-Zustand:
+Jana/Kemal wechselten zwischen Gehen und Stillstand, Rückansicht wurde bei
+Bewegung nach hinten gewählt; Ninos Ruhezyklus war aktiv. Keine Konsolenfehler.
+Der eigene Vite-Prüfdienst endete nach 240,13 s am festen Zeitlimit; die noch
+nicht bediente Nele-Dienstansicht und Bedienfolge wurden dadurch nicht geprüft.
+Die Messung zeigte Janas um 12 Prozent zu kleinen Maßstab durch den eingerückten Bodenbereich;
+dieser wurde anschließend korrigiert und gezielt nachgemessen (Nachweis unten).
+Keine vollständige Spielwoche, keine vollständige Testsuite, kein Build;
+keine neue visuelle Nutzerabnahme oder native Pixelorama-Sichtprüfung.
+
+
+Abschluss nach Größenkorrektur: 50 gezielte Tests bestanden (1,163 s),
+Typprüfung 0,236 s, begrenztes ESLint 2,353 s. Der zusätzliche Fall belegt für
+die aktive Warteschlange: ältester Bohn animiert, jüngerer Bohn mit bestehender
+Standgrafik. Browser-Nachmessung: Jana-Frame 98,169 Pixel bei 554,400 Pixel
+Raumbreite; aus 232 Pixel Körperhöhe je 256-Pixel-Frame ergeben sich auf
+900 Pixel Raumbreite umgerechnet 144,424 Pixel. Nele im Dienst verwendet
+`ruhig-vorne.png`, ohne Konsolenfehler. Dieser Prüfdienst lief 59,08 s.
+Die kurze Kaffeeübergabe war zunächst zwischen zwei Beobachtungen bereits
+vorbei (Wartefall daher nicht bestanden). Der gezielte Wiederholungsschritt
+beobachtete die Übergabe innerhalb desselben Werkzeugaufrufs: Kemal mit
+`carrying`, `walking` und Frame 1 seines freigegebenen Zyklus. Keine
+Konsolenfehler; eigener Dienst nach 33,09 s beendet. Ein fehlgeschlagener
+Pillow-Start davor dauerte 0,017 s. Alle eigenen Prüfdienste sind beendet,
+Testseiten und die eigene temporäre Modulverknüpfung entfernt. Die Summe der
+Prüfprozesse dieses Runtime-Pakets beträgt rund 345 Sekunden, kein Lauf über
+fünf Minuten. Der vorhandene Grafik-Vorschaudienst bleibt unberührt.
+
+Währenddessen kam lokal `6716ab0` mit einer unabhängigen Korrektur ausschließlich
+in `tools/process_props.py` hinzu. Sie wurde per Fast-forward erhalten; der
+geprüfte Runtime-Diff blieb dabei unverändert. Kein Konflikt mit Spielcode,
+Grafiken oder Dokumentation. Die neue Integration bleibt lokal; der separate
+GitHub-Push ist weiterhin nicht freigegeben.

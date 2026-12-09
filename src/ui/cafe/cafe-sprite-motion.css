@@ -1,0 +1,40 @@
+/* This layer uses the existing floor anchors. It never sets an actor's route. */
+.cafe-diorama--compact-week [data-cafe-motion] {
+  background-image: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+.cafe-diorama--compact-week [data-cafe-motion]::before { display: none; }
+.cafe-motion-layer {
+  position: absolute;
+  height: 100%;
+  aspect-ratio: 1;
+  top: 6.25%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.cafe-motion-frame {
+  position: absolute;
+  inset: 0;
+  background-position: 0 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: auto;
+}
+/* About 145 px body at 900 px world width, accounting for the inset floor
+   and its border. Keep the soles on the existing anchor. */
+.cafe-diorama--compact-week .cafe-jana .cafe-staff[data-cafe-motion] { aspect-ratio: .5465625; }
+.cafe-visit[data-phase="carrying"] [data-cafe-motion]:not([data-cafe-motion="christa"], [data-cafe-motion="bohn"], [data-cafe-motion="roter-regenschirm"])::after {
+  content: "";
+  position: absolute;
+  top: 44%;
+  left: 55%;
+  width: 7%;
+  height: 6%;
+  border: 1px solid #805337;
+  border-radius: 15% 15% 35% 35%;
+  background: #fff5e2;
+  pointer-events: none;
+}
+.cafe-staff[data-cafe-motion] { position: relative; }

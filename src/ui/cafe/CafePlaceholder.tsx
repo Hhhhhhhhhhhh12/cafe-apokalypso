@@ -1,3 +1,5 @@
+import { CafeMotionSprite } from "./CafeMotionSprite";
+import { cafeSpriteId } from "./cafeSpriteProfiles";
 import { useCoffeeVisits } from "./useCoffeeVisits";
 import brewingAsset from "../../../assets/sprites/guests/placeholder-staff-paula-brew-v01.png";
 import ownerAsset from "../../../assets/sprites/guests/placeholder-staff-paula-apron-v01.png";
@@ -104,7 +106,9 @@ export function CafePlaceholder({
   bohnStorage = null,
   bohnOccluder = null
 }: CafePlaceholderProps) {
-  const { standing: bohnStanding, spriteRef: bohnRef } = useBohnAppearance(bohnStorage, bohnOccluder);
+  const { standing: bohnStanding, spriteRef: bohnRef, appearanceIndex: bohnAppearance } = useBohnAppearance(bohnStorage, bohnOccluder);
+  const guestMotionId = (guestId: GuestId) => guestId === "herr-bohn" && bohnAppearance !== 0
+    ? undefined : cafeSpriteId(guestId === "freelancerin-nele" ? "nele-gast" : QUEUE_SPRITES[guestId]);
   // --- Visual state classes ---
   const cleanlinessClass =
     gameState.resources.cleanliness >= 70
@@ -600,7 +604,7 @@ export function CafePlaceholder({
             )}
             {showNino && (
               <div className="cafe-shift-helper cafe-shift-helper--legacy" data-helper="nino">
-                <StaffPortrait helperId="nino" alt="Nino" />
+                <StaffPortrait helperId="nino" alt="Nino" animated />
               </div>
             )}
             <CafeShiftHelper gameState={gameState} />
@@ -661,7 +665,7 @@ export function CafePlaceholder({
                   data-table={janaCarryingFrom ?? janaTarget}
                   data-trip={janaCarryingFrom ? "return" : janaTarget ? "out" : undefined}
                   data-cleared={gameState.dayManagement.helperAutonomousActions > 0}>
-                  <span className="cafe-staff" data-staff="jana" role="img" aria-label="Jana" />
+                  <span className="cafe-staff" data-staff="jana" data-cafe-motion="jana" role="img" aria-label="Jana"><CafeMotionSprite id="jana" /></span>
                   {showJanaServe && <span role="status">+1 guest</span>}
                   {janaCarryingFrom && <span className="cafe-jana__cup" aria-hidden="true" />}
                 </div>
@@ -856,7 +860,9 @@ export function CafePlaceholder({
                     data-phase={v.phase} data-route={v.table ?? "door"} data-customer={v.guest}
                     data-chair={approvedSeats[v.guest as SeatedGuestId]?.chair ?? "back"}
                     style={{ animationDelay: v.phase === "carrying" ? `${v.delay}ms` : undefined }}>
-                    <span className="cafe-pilot-asset cafe-pilot-asset--standing" data-sprite={QUEUE_SPRITES[v.guest]} />
+                    <span className="cafe-pilot-asset cafe-pilot-asset--standing" data-sprite={QUEUE_SPRITES[v.guest]} data-cafe-motion={guestMotionId(v.guest)}>
+                      {guestMotionId(v.guest) && <CafeMotionSprite key={v.guest} id={guestMotionId(v.guest)!} />}
+                    </span>
                   </span>
                 ) : null)}
                 {canInteract && !isDayEnd ? (
@@ -924,7 +930,10 @@ export function CafePlaceholder({
                       ref={queueGuest === "herr-bohn" ? bohnRef : undefined}
                       style={queueGuest === "herr-bohn" ? { backgroundImage: `url("${bohnStanding}")` } : undefined}
                       aria-hidden="true"
-                    />
+                      data-cafe-motion={guestMotionId(queueGuest)}
+                    >
+                      {guestMotionId(queueGuest) && <CafeMotionSprite key={queueGuest} id={guestMotionId(queueGuest)!} />}
+                    </span>
                     {canTakeOrder && nextGuest ? (
                       <button
                         type="button"
@@ -967,7 +976,10 @@ export function CafePlaceholder({
                   <span key={followingGuest.id} className="cafe-rush-queue-guest" aria-hidden="true">
                     <span className={`cafe-pilot-asset cafe-pilot-asset--standing cafe-pilot-asset--${QUEUE_SPRITES[followingGuest.id]}-standing`}
                       data-sprite={followingGuest.id === "herr-bohn" ? undefined : QUEUE_SPRITES[followingGuest.id]}
-                      style={followingGuest.id === "herr-bohn" ? { backgroundImage: `url("${bohnStanding}")` } : undefined} />
+                      style={followingGuest.id === "herr-bohn" ? { backgroundImage: `url("${bohnStanding}")` } : undefined}
+                      data-cafe-motion={guestMotionId(followingGuest.id)}>
+                      {guestMotionId(followingGuest.id) && <CafeMotionSprite key={followingGuest.id} id={guestMotionId(followingGuest.id)!} />}
+                    </span>
                   </span>
                 ) : null}
               </div>

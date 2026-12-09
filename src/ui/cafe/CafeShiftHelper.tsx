@@ -1,12 +1,16 @@
+import { CafeMotionSprite } from "./CafeMotionSprite";
 import { useEffect, useId, useRef, useState } from "react";
 import { getDayFiveHelperRecap } from "../../game/engine/management";
 import type { GameState } from "../../game/types/game";
-export function StaffPortrait({ helperId, className, alt }: {
+export function StaffPortrait({ helperId, className, alt, animated = false }: {
   helperId: "jana" | "nino" | "nele";
   className?: string;
   alt: string;
+  animated?: boolean;
 }) {
-  return <span className={`cafe-staff ${className ?? ""}`} data-staff={helperId} role="img" aria-label={alt} />;
+  return <span className={`cafe-staff ${className ?? ""}`} data-staff={helperId} data-cafe-motion={animated ? helperId : undefined} role="img" aria-label={alt}>
+    {animated && <CafeMotionSprite id={helperId} />}
+  </span>;
 }
 
 type WorkIcon = "broom" | "cup" | "star" | "flyer" | "calm" | "milk";
@@ -103,7 +107,7 @@ export function CafeShiftHelper({ gameState }: { gameState: GameState }) {
 
   return (
     <div className={`cafe-shift-helper cafe-shift-helper--${taskId}`} data-helper={helperId}>
-      <StaffPortrait helperId={helperId} alt={name} />
+      <StaffPortrait helperId={helperId} alt={name} animated />
       <div className="cafe-shift-helper__work" ref={workRef}
         onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(true); }}
         onPointerLeave={event => { if (event.pointerType === "mouse") setHovered(false); }}

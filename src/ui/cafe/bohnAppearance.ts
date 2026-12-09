@@ -104,7 +104,7 @@ export function useBohnAppearance(storage: StorageLike | null, occluder: HTMLEle
     };
   }, [sprite, occluder, recordVisibility]);
 
-  return { ...appearances[index], spriteRef };
+  return { ...appearances[index], spriteRef, appearanceIndex: index };
 }
 
 function fullyCovered(sprite: HTMLElement, occluder: HTMLElement | null): boolean {
