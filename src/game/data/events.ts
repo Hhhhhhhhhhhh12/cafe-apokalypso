@@ -38,8 +38,11 @@ export const weekOneEvents = [
     tone: "anomaly",
     kicker: "On the floor",
     trigger: "The first coffee of the café's existence is poured.",
-    text: "Steam rises, hangs in the air, then slips back into the first cup.",
-    flavorLines: ["The crema pulls inward, then settles."]
+    text: "The first cup pours exactly to the line, without you watching it. You decide that is just a steady hand.",
+    flavorLines: [
+      "The crema settles into a shape, then thinks better of it.",
+      "You check the machine's calibration. It has not been calibrated."
+    ]
   },
   {
     id: "day-1-coffee-machine-flicker",
@@ -131,6 +134,15 @@ export const weekOneEvents = [
       "Their bag is heavy. They do not say what is in it. You do not ask.",
       "The table they left is clean. You did not clean it."
     ]
+  },
+  {
+    id: "day-4-second-brew-group",
+    day: 4,
+    title: "The Second Brew Group",
+    tone: "anomaly",
+    kicker: "At the counter",
+    trigger: "The second brew group is installed.",
+    text: "The second group clicks into place. An extra connector opens. From inside the pipe, someone knocks grounds out of a portafilter."
   },
   {
     id: "day-4-herr-grau-coin",

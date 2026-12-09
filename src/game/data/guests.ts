@@ -12,7 +12,7 @@ export const weekOneGuests = [
     orderLine: "Filter coffee, please. And quickly — the S-Bahn does not wait.",
     learningCue: "Kemal keeps his jacket on and glances at the door before the order is finished.",
     preferredProductId: "filterkaffee",
-    serveLine: "He takes the cup mid-stride and is already halfway to the door.",
+    serveLine: "He takes his cup and checks the time.",
     matchedPreferenceLine: "Filter coffee. Exactly what he came for, no detour required.",
     missedPreferenceLine:
       "He takes it, but the extra step shows in the way he checks his watch twice."
@@ -21,7 +21,7 @@ export const weekOneGuests = [
     id: "pendlerin-fatou",
     name: "Pendlerin Fatou",
     category: "normal",
-    firstDay: 2,
+    firstDay: 1,
     behaviorTags: ["steady", "practical", "patient"],
     summary: "Calm commuter who comes in without fuss and leaves without lingering.",
     sampleLines: ["Filter coffee, and maybe something to read if you have it."],
@@ -34,6 +34,7 @@ export const weekOneGuests = [
   },
   {
     id: "nachbarin-mira",
+    recoveryLine: "Mira wraps both hands around the cup. Her shoulders settle.",
     name: "Nachbarin Mira",
     category: "normal",
     firstDay: 2,
@@ -51,6 +52,7 @@ export const weekOneGuests = [
   },
   {
     id: "laptop-lukas",
+    recoveryLine: "Lukas takes a sip. \"That can wait.\"",
     name: "Laptop-Lukas",
     category: "normal",
     firstDay: 2,
@@ -69,6 +71,7 @@ export const weekOneGuests = [
   },
   {
     id: "lieferfahrer-cem",
+    recoveryLine: "For one sip, Cem stops checking the street.",
     name: "Lieferfahrer Cem",
     category: "normal",
     firstDay: 2,
@@ -90,8 +93,8 @@ export const weekOneGuests = [
     firstDay: 2,
     behaviorTags: ["quality-expectations", "higher-spend", "foam-precision"],
     summary: "Pays better and has precise expectations for cappuccino foam.",
-    sampleLines: ["I have standards about cappuccino foam. Today I am open to evidence."],
-    orderLine: "Cappuccino, please. I have standards about foam. Today I am open to evidence.",
+    sampleLines: ["The foam was good yesterday. Today I am open to evidence."],
+    orderLine: "Cappuccino, please. The foam was good yesterday. Today I am open to evidence.",
     learningCue: "Christa studies the cup before she studies the price.",
     preferredProductId: "cappuccino",
     serveLine:
@@ -128,7 +131,7 @@ export const weekOneGuests = [
     firstDay: 2,
     behaviorTags: ["dry-humor", "observant", "freelancer", "persistent"],
     summary:
-      "Dry, observant recurring guest and early tone anchor. Persists across runs. She is not Meda. KASSANDRA does not classify her.",
+      "Dry, observant recurring guest from Day 2. Remembers earlier runs in the story only; gameplay memory resets with a new run. She is not Meda. KASSANDRA does not classify her.",
     sampleLines: [
       "The café is authentic. I am not sure whether that is good.",
       "The light is good. Slightly existential, but good."
@@ -148,6 +151,7 @@ export const weekOneGuests = [
   },
   {
     id: "herr-grau",
+    recoveryLine: "Herr Grau stays for another quiet sip.",
     name: "Herr Grau",
     category: "subtly_strange",
     firstDay: 4,
@@ -172,6 +176,7 @@ export const weekOneGuests = [
   },
   {
     id: "frau-roter-regenschirm",
+    recoveryLine: "Her hand loosens around the umbrella. She breathes out.",
     name: "Frau mit rotem Regenschirm",
     category: "subtly_strange",
     firstDay: 7,
@@ -194,6 +199,7 @@ export const weekOneGuests = [
   },
   {
     id: "meda",
+    recoveryLine: "Meda rests her hands around the cup. Nobody stares.",
     name: "Meda",
     category: "subtly_strange",
     firstDay: 5,

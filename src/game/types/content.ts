@@ -13,6 +13,7 @@ export type DayModifierId =
 
 export type GuestId =
   | "pendler-kemal"
+  | "pendlerin-paula"
   | "pendlerin-fatou"
   | "laptop-lukas"
   | "lieferfahrer-cem"
@@ -60,6 +61,7 @@ export type EventId =
   | "day-3-guest-checks-in"
   | "day-3-supply-tally"
   | "day-4-herr-grau-coin"
+  | "day-4-second-brew-group"
   | "day-4-poster-before-printed"
   | "day-4-flyer-wrong-address"
   | "day-4-bohn-recognizes-coin"
@@ -92,6 +94,7 @@ export type DayObjectiveId =
   | "day-1-first-shift"
   | "day-2-regular-rhythm"
   | "day-3-offer-board"
+  | "day-3-keep-the-cafe-moving"
   | "day-4-local-ad"
   | "day-5-helper-choice"
   | "day-6-kassandra-check"
@@ -116,6 +119,8 @@ export interface GuestDefinition {
    * Distinct from sampleLines (which are authoring/reference lines).
    */
   serveLine: string;
+  /** Replaces the ordinary reaction only after an actual recovery-producing serve. */
+  recoveryLine?: string;
   /** Shown after serving the guest's soft preference when no reputation bonus applies. */
   matchedPreferenceLine?: string;
   /** Shown after missing the guest's soft preference when no penalty applies. */
@@ -180,6 +185,8 @@ export interface UpgradeDefinition {
   name: string;
   unlockDay: DayNumber;
   cost: number;
+  /** Supported shop purchase; planned or automatically installed upgrades are false. */
+  purchasable: boolean;
   effects: readonly string[];
   summary: string;
 }

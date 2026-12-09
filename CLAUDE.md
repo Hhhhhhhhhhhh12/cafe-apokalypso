@@ -26,9 +26,11 @@ KRITISCHE Regel: Immer auf gescheite Diversität der Figuren achten (Hauttöne, 
 
 ## Diorama-Geometrie (nicht neu herleiten!)
 
-- Das Arcana-Intro hat eine eigene 16:9-Szene. Die aufgeräumte Ansicht verwendet die aktuelle `CafeScene`. Die Mühle sitzt als separater Sprite auf der Theke. Maschine, Mühle und Uhr werden entsprechend ihrem Kaufstatus angezeigt. Ablauf und Abnahme stehen in `docs/art/INTRO_ARCANA_REVIEW.md`.
+**Raum A · Service:** In der aktiven Spielfassung ist Paula ausschließlich Betreiberin. Ihre frühere Gast-ID bleibt lesbar. `src/ui/cafe/compact-service.css` liegt über der v12-Geometrie. `useCoffeeVisits.ts` animiert an Tag 1–3 neu gebuchte Kaffeebestellungen. Die Tischzuordnung folgt `getServiceTableId`. An Tag 3 holt Jana beim Abräumen die erste freie schmutzige Tasse automatisch ab. Die Lookbook-Wege gelten nicht für diese Szene.
 
-**Positionen sind DATEN, kein Magic-Number-CSS mehr.** Seit dem Render-Neustart liegen alle Szenen-Anker in [`src/ui/cafe/scene.ts`](src/ui/cafe/scene.ts) — EIN Koordinatensystem („Stage-%": Prozent der `.cafe-world`-Box, x von links, y von unten). Die Render-Komponente ist [`src/ui/cafe/CafeScene.tsx`](src/ui/cafe/CafeScene.tsx) (flache Sprite-Liste, Positionen inline aus `scene.ts`). `CafePlaceholder.tsx` und das alte Floor-/Queue-/Wall-Container-System sind gelöscht.
+**Aktive Spielfassung:** `App.tsx` verwendet `CafePlaceholder.tsx` und `cafe-scene.css`. Tag 1–7 nutzen die abgenommene kompakte v12-Fassung; `src/styles/approved-cafe.css` erhält deren Raum- und Sitzgeometrie. Die sechs freigegebenen Figuren bleiben auf den festen Plätzen aus `src/game/data/approvedSeats.ts`. Ab Tag 4 liegt die Maschinenaktion direkt auf dem Maschinensprite. An Tag 5 erscheinen Helfer mit ihrer Arbeitsanzeige an den in `cafe-scene.css` hinterlegten Stationen. Die nachfolgenden v06-Anker in `scene.ts` und die flache `CafeScene.tsx` gehören zum Lookbook.
+
+Das Arcana-Intro hat eine eigene 16:9-Szene. Die Abnahme steht in `docs/art/INTRO_ARCANA_REVIEW.md`. Maschine, Mühle und Uhr folgen ihrem Kaufstatus.
 
 - **Kalibrieren = Zahl in `scene.ts` ändern.** Kein CSS-Positionsblock mehr suchen. Im Dev-Modus loggt ein Klick in die Szene die Stage-%-Koordinate (`[scene] left: …%, bottom: …%`) → direkt übernehmen.
 - **CSS macht nur noch Aussehen**, nicht Ort: Sprite-Größen, Tier-Varianten, Personality-Animationen (breathe/fidget/lean), Filter/Opacity bleiben in `global.css` (Klassen `cafe-decor-*`, `placeholder-guest-normal-NN`, `cafe-table--tier-N`).
@@ -45,16 +47,19 @@ KRITISCHE Regel: Immer auf gescheite Diversität der Figuren achten (Hauttöne, 
 
 ## Sprite-Pipeline
 
+- Ab Tag 6 öffnet das Kassensprite KASSANDRA direkt im Diorama. Der Kamerafokus liegt in `cafe-scene.css`.
+
 - Ablage: `assets/sprites/guests/` und `assets/sprites/props/`, Schema `placeholder-<name>[-t2|-t3].png`
 - Hintergrund/Artefakt-Entfernung per PIL (bewährt): helle Pixel (`r,g,b > 200`) mit Sättigung `(max−min)/max < 0.25` → alpha 0. Bei Teilbereichen (z. B. Standscheibe unter Füßen) Maske auf Zeilenbereich begrenzen.
 - Nach Generierung immer Randspalten/-zeilen auf Artefakte prüfen (`alpha > 40`-Zählung je Randspalte).
 - Gäste-Sprites rendern 108 px hoch (`.cafe-pilot-asset--guest`), `image-rendering: pixelated`.
+- Bohns Posen und Sitzanker sind in [Herr Bohn im Café](docs/art/BOHN_APPEARANCES.md) dokumentiert.
 
 ## Savegame-Testing
 
-- Key: `cafe-apokalypso.save.v4` (siehe `src/game/engine/save.ts`)
-- Testzustand injizieren (preview_eval): Save lesen, Felder patchen (`day`, `dayPhase:'open'`, `decor:{clock:3,lamp:2,cups:2,plant:3,shelf:3}`, `dayManagement.customersServed`, `resources.cleanliness`), zurückschreiben, `location.reload()`. Danach mit `localStorage.removeItem(key)` aufräumen.
-- Gast-Sichtbarkeit: Warteschlange aus `getGuestForCustomer(customersServed + guestsLost)`. Sitzplätze nur für heute tatsächlich bediente `servedGuestIds`, mit Seating, Tages-Roster und `firstDay` als Gates; kein gleichzeitiges Sitz-/Queue-Duplikat. Tag 1 nur Kemal; Nele ab Tag 2. Alte Saves ohne Service-Historie: nur ohne Walkouts ist der bediente Präfix rekonstruierbar.
+- Key: `cafe-apokalypso.save.v5`. Wenn er fehlt, liest die App einmalig `cafe-apokalypso.save.v4` ein (siehe `src/game/engine/save.ts`).
+- Testzustand injizieren (preview_eval): Save lesen, Felder patchen (`day`, `dayPhase:'open'`, `decor:{clock:3,lamp:2,cups:2,plant:3,shelf:3}`, `dayManagement.customersServed`, `resources.cleanliness`), zurückschreiben, `location.reload()`. Danach im Testprofil beide Spielstandschlüssel aufräumen.
+- Gast-Sichtbarkeit: Warteschlange aus `getGuestForCustomer(customersServed + guestsLost)`. Sitzplätze nur für heute tatsächlich bediente `servedGuestIds`, mit Seating, Tages-Roster und `firstDay` als Gates; kein gleichzeitiges Sitz-/Queue-Duplikat. Tag 1 Kemal und Fatou; Nele ab Tag 2. Alte Saves ohne Service-Historie: nur ohne Walkouts ist der bediente Präfix rekonstruierbar.
 
 ## Pixellab
 

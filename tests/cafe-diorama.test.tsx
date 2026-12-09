@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { App } from "../src/app/App";
 import { createInitialGameState } from "../src/game/engine/gameState";
@@ -21,7 +21,15 @@ function visibleText(markup: string) {
 
 describe("café diorama view", () => {
   it("renders the main screen as stage, HUD, actions, and today regions", () => {
-    const markup = renderToStaticMarkup(<App />);
+    vi.stubGlobal("window", {
+      localStorage: { getItem: (key: string) => key === "cafe-apokalypso.booted.v1" ? "1" : null }
+    });
+    let markup: string;
+    try {
+      markup = renderToStaticMarkup(<App />);
+    } finally {
+      vi.unstubAllGlobals();
+    }
     const text = visibleText(markup);
 
     expect(markup).toContain("workspace-grid");
@@ -109,6 +117,8 @@ describe("café diorama view", () => {
     const assignment = state.helperAssignment!;
 
     expect(renderCafe(state)).toContain(ninoClass);
+    expect(renderCafe(state)).toContain("cafe-staff-nino__portrait");
+    expect(renderCafe(state)).not.toContain("cafe-staff-nino__walk");
     expect(renderCafe({ ...state, day: 2 })).not.toContain(ninoClass);
     expect(renderCafe({ ...state, dayPhase: "day_end" })).not.toContain(ninoClass);
     expect(renderCafe({ ...state, helperAssignment: null })).not.toContain(ninoClass);
@@ -117,7 +127,7 @@ describe("café diorama view", () => {
   });
 
   it("seats only served Day 2 guests and never the current queue guest", () => {
-    const base = cafeStateFor(2, 3);
+    const base = cafeStateFor(2, 4);
     const markup = renderCafe({ ...base, dayManagement: {
       ...base.dayManagement,
       servedGuestIds: ["pendler-kemal", "laptop-lukas", "lieferfahrer-cem"]
@@ -179,10 +189,10 @@ describe("café diorama view", () => {
     const state = cafeStateFor(4, 4);
     state.dayManagement.servedGuestIds = ["pendler-kemal", "laptop-lukas", "lieferfahrer-cem", "herr-grau"];
     expect(getDioramaGuestVisibility(state).strange).toBe(true);
-    // The same guest is next again: do not duplicate them at a table.
+    // Grau stays seated after service; the finite queue does not repeat him.
     const markup = renderCafe(state);
-    expect(markup).toContain("cafe-pilot-asset--strange-standing");
-    expect(markup).not.toContain("placeholder-guest-strange.png");
+    expect(markup).not.toContain("cafe-pilot-asset--grau-standing");
+    expect(markup).toContain("placeholder-guest-strange.png");
     expect(getDioramaGuestVisibility(cafeStateFor(3, 3)).strange).toBe(false);
   });
 

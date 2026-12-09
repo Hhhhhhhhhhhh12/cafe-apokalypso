@@ -3,7 +3,7 @@ import { createFreshRunState, createInitialGameState } from "../src/game/engine/
 import { gameReducer } from "../src/game/engine/reducer";
 import { getDioramaGuestVisibility, getEquipmentShopOptions } from "../src/game/engine/selectors";
 import type { GuestId } from "../src/game/types/content";
-import { getEquipmentDailyBonuses } from "../src/game/data/equipment";
+import { getEquipmentDailyBonuses, INITIAL_GRINDER_COST } from "../src/game/data/equipment";
 
 describe("createFreshRunState", () => {
   it("starts in setup phase with no machine/seating but the basic till already on the counter", () => {
@@ -15,11 +15,22 @@ describe("createFreshRunState", () => {
     expect(state.equipment.register).toBe(1);
   });
 
-  it("has the same starting money as createInitialGameState", () => {
+  it("covers the mandatory grinder without reducing the previous opening budget", () => {
     expect(createFreshRunState().resources.money).toBe(
-      createInitialGameState().resources.money
+      createInitialGameState().resources.money + INITIAL_GRINDER_COST
     );
   });
+});
+
+it("starts a fresh café with 50 Asche and leaves 10 after furnishing it", () => {
+  let state = createFreshRunState();
+  expect(state.resources.money).toBe(50);
+  for (const slot of ["machine", "grinder", "seating"] as const) {
+    state = gameReducer(state, { type: "buy_equipment", slot });
+    expect(state.equipment[slot]).toBe(1);
+  }
+  expect(state.resources.money).toBe(10);
+  expect(gameReducer(state, { type: "finish_setup" }).resources.money).toBe(10);
 });
 
 describe("finish_setup action", () => {

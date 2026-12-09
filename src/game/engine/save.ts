@@ -1,7 +1,10 @@
 import { createFreshRunState, isValidGameState, migrateRawSave } from "./gameState";
+import { ACTION_BUDGET_BY_DAY } from "./management";
+import { formatAsche } from "./currency";
 import type { GameState } from "../types/game";
 
-export const SAVE_KEY = "cafe-apokalypso.save.v4";
+export const SAVE_KEY = "cafe-apokalypso.save.v5";
+export const PREVIOUS_SAVE_KEY = "cafe-apokalypso.save.v4";
 const LEGACY_SAVE_KEYS = [
   "cafe-apokalypso.save.v1",
   "cafe-apokalypso.save.v2",
@@ -28,31 +31,86 @@ export function getBrowserStorage(): StorageLike | null {
 
 export type GameLoadResult =
   | { status: "loaded"; state: GameState }
-  | { status: "missing" | "load-failed" };
+  | { status: "missing" }
+  | { status: "load-failed"; rejectedPreviousSave?: string; previousSaveReadFailed?: true };
 
 export function readGameSave(storage: StorageLike): GameLoadResult {
+  let rawSave: string | null;
+  let fromPreviousKey = false;
   try {
-    const rawSave = storage.getItem(SAVE_KEY);
-
+    rawSave = storage.getItem(SAVE_KEY);
     if (rawSave === null) {
-      return { status: "missing" };
+      fromPreviousKey = true;
+      rawSave = storage.getItem(PREVIOUS_SAVE_KEY);
     }
-
-    const parsedSave: unknown = migrateRawSave(JSON.parse(rawSave));
-
-    if (!isValidGameState(parsedSave)) {
-      return { status: "load-failed" };
-    }
-
-    return { status: "loaded", state: parsedSave };
   } catch {
-    return { status: "load-failed" };
+    return fromPreviousKey
+      ? { status: "load-failed", previousSaveReadFailed: true }
+      : { status: "load-failed" };
+  }
+
+  if (rawSave === null) return { status: "missing" };
+  try {
+    const parsedSave: unknown = migrateRawSave(JSON.parse(rawSave));
+    if (isValidGameState(parsedSave)) {
+      return { status: "loaded", state: normalizeLoadedState(parsedSave) };
+    }
+  } catch {
+    // Keep rejected bytes available for recovery.
+  }
+
+  return fromPreviousKey
+    ? { status: "load-failed", rejectedPreviousSave: rawSave }
+    : { status: "load-failed" };
+}
+
+export function preserveRejectedPreviousSave(storage: StorageLike, rawSave: string): boolean {
+  try {
+    const current = storage.getItem(SAVE_KEY);
+    if (current !== null) return current === rawSave;
+    storage.setItem(SAVE_KEY, rawSave);
+    return true;
+  } catch {
+    return false;
   }
 }
 
 export function loadGameState(storage: StorageLike): GameState {
   const result = readGameSave(storage);
   return result.status === "loaded" ? result.state : createFreshRunState();
+}
+
+function normalizeLoadedState(parsedSave: GameState): GameState {
+  const summary = parsedSave.daySummary;
+  const state: GameState = {
+    ...parsedSave,
+    statusMessage: formatLegacyCurrency(parsedSave.statusMessage),
+    daySummary: summary ? { ...summary, flavorLines: summary.flavorLines.map(formatLegacyCurrency) } : null
+  };
+
+  // Bring unfinished first shifts from the old three-action budget forward once.
+  const management = state.dayManagement;
+  const savedBudget = management.actionPointsRemaining + management.actionPointsSpent;
+  if (state.day === 1 && !state.cafeClosed && !state.demoComplete &&
+    (state.dayPhase === "setup" || state.dayPhase === "open") && savedBudget === 3) {
+    state.dayManagement = {
+      ...management,
+      actionPointsRemaining: ACTION_BUDGET_BY_DAY[1] - management.actionPointsSpent
+    };
+  }
+
+  if (state.dayManagement.operation?.running) {
+    state.dayManagement = { ...state.dayManagement, operation: {
+      ...state.dayManagement.operation, running: false,
+      generation: state.dayManagement.operation.generation + 1,
+      pauseReason: "Welcome back. Review the café, then resume."
+    } };
+  }
+  return state;
+}
+
+function formatLegacyCurrency(text: string): string {
+  return text.replace(/€(-?\d+(?:\.\d+)?)/g, (_, amount: string) => formatAsche(Number(amount)));
 }
 
 export function saveGameState(
@@ -68,9 +126,17 @@ export function saveGameState(
 }
 
 export function resetSavedGameState(storage: StorageLike): StorageMutationResult {
+  return removeSaveKeys(storage, [SAVE_KEY, PREVIOUS_SAVE_KEY, ...LEGACY_SAVE_KEYS]);
+}
+
+export function clearLegacySaves(storage: StorageLike): StorageMutationResult {
+  return removeSaveKeys(storage, LEGACY_SAVE_KEYS);
+}
+
+function removeSaveKeys(storage: StorageLike, keys: readonly string[]): StorageMutationResult {
   const failedKeys: string[] = [];
 
-  for (const key of [SAVE_KEY, ...LEGACY_SAVE_KEYS]) {
+  for (const key of keys) {
     try {
       storage.removeItem(key);
     } catch {

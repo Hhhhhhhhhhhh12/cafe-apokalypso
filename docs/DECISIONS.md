@@ -218,8 +218,12 @@ the valve is closed. A manifold can share that reserve across multiple brew
 groups, with priority set before opening. Each branch can take further modules.
 Eventually the small service hatch opens onto an entire machine room.
 
-The exact Day 4 trigger and the unlocks, costs and balance of later modules
-remain open.
+**Playable first step.** From Day 4, inspect the machine during an open shift
+and optionally fit the second group for free. The connector discovery appears
+in the shift log. The group can brew two espressos for two consecutive guests
+in one action once per shift, using the beans for both cups. The Day 4 goal
+remains one neighbourhood flyer and two guests served. Later modules and
+their costs remain open.
 
 ### Decision: Early Pacing Must Not Feel Slow
 
@@ -299,6 +303,14 @@ The core management arc is micro to macro.
 At the beginning, the player performs direct café work manually. Later, the player increasingly manages systems: staff, roles, shifts, advertising, supply chains, pricing, expansion, strange guest groups, and apocalyptic incidents.
 
 The player should feel this transition through gameplay, not only through story text.
+
+### Decision: Staff own their assigned work
+
+The user confirmed that hired staff should handle routine work in their assigned area independently. During a well-run shift, the management game centers on balancing resources, income, and spending. The user leads story elements, and Codex can lead implementation of the management mechanics. The pace of an open shift remains a design question.
+
+First implementation slice: the restock controls preview whether the remaining cash can cover the cheapest helper available the following day. This connects two existing choices, restocking and hiring, without changing prices or staffing rules.
+
+The user confirmed a player-started counter-service prototype. During an open shift, a helper assigned to service or counter work can handle up to two orders per start. The prototype uses the existing action budget and can use the helper's existing extra order for the second sale. It pauses before a sale blocked by stock or capacity, and after a sale that triggers a story event. The player can read that event in Today and ledger. This decision covers the prototype's pace.
 
 ### Decision: Week 2 Escalates Faster
 

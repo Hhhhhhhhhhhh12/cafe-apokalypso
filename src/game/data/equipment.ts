@@ -22,11 +22,10 @@ export interface EquipmentSlotDefinition {
 
 /**
  * Core café equipment bought before opening (see the "setup" day phase): the
- * machine, grinder, clock and seating furniture. These start at tier 0
- * (= nothing owned); the inherited KASSANDRA register stays at tier 1. The starting till (€42) covers the required used machine + grinder (€18 + €8)
- * and optional used furniture (€14), leaving €2. The replacement clock (€10)
- * is optional and can be bought later. Separate purchases replace the discarded
- * arcane intro devices, so the player opens bare and
+ * machine, grinder, clock and seating furniture. These start at tier 0.
+ * A fresh run has 50 Asche and the inherited KASSANDRA register. The used
+ * machine (18), grinder (8) and optional furniture (14) leave 10 Asche.
+ * The player opens with their chosen equipment and
  * upgrades later from the day-end shop. See GAME_DESIGN.md and #setup.
  *
  * Both machine and grinder are required to open. Seating is optional —
@@ -40,6 +39,8 @@ export interface EquipmentSlotDefinition {
  * physical hardware and is distinct from the KASSANDRA *software* update, a Day-6
  * narrative beat that layers onto whatever till is present (see weekOneUpgrades).
  */
+export const INITIAL_GRINDER_COST = 8;
+
 export const equipmentSlots = [
   {
     id: "machine",
@@ -48,8 +49,8 @@ export const equipmentSlots = [
     tiers: [
       { tier: 0, name: "No Machine", cost: 0, reputationBonus: 0, dailyRepBonus: 0 },
       { tier: 1, name: "Used Single-Group Machine", cost: 18, reputationBonus: 0, dailyRepBonus: 0 },
-      { tier: 2, name: "Refurbished Two-Group", cost: 34, reputationBonus: 2, dailyRepBonus: 0 },
-      { tier: 3, name: "Gleaming Espresso Tower", cost: 60, reputationBonus: 4, dailyRepBonus: 1 }
+      { tier: 2, name: "Refurbished Two-Group", cost: 40, reputationBonus: 2, dailyRepBonus: 0 },
+      { tier: 3, name: "Gleaming Espresso Tower", cost: 70, reputationBonus: 4, dailyRepBonus: 1 }
     ]
   },
   {
@@ -58,7 +59,7 @@ export const equipmentSlots = [
     emptyHint: "The old contraption is gone — buy a grinder before opening.",
     tiers: [
       { tier: 0, name: "No Grinder", cost: 0, reputationBonus: 0, dailyRepBonus: 0 },
-      { tier: 1, name: "Used Coffee Grinder", cost: 8, reputationBonus: 0, dailyRepBonus: 0 }
+      { tier: 1, name: "Used Coffee Grinder", cost: INITIAL_GRINDER_COST, reputationBonus: 0, dailyRepBonus: 0 }
     ]
   },
   {
@@ -77,8 +78,8 @@ export const equipmentSlots = [
     tiers: [
       { tier: 0, name: "Standing Room Only", cost: 0, reputationBonus: 0, dailyRepBonus: 0 },
       { tier: 1, name: "Second-hand Tables & Chairs", cost: 14, reputationBonus: 0, dailyRepBonus: 0 },
-      { tier: 2, name: "Matched Café Set", cost: 30, reputationBonus: 2, dailyRepBonus: 1 },
-      { tier: 3, name: "Cosy Lounge Corner", cost: 52, reputationBonus: 4, dailyRepBonus: 2 }
+      { tier: 2, name: "Matched Café Set", cost: 36, reputationBonus: 2, dailyRepBonus: 1 },
+      { tier: 3, name: "Cosy Lounge Corner", cost: 62, reputationBonus: 4, dailyRepBonus: 2 }
     ]
   },
   {
@@ -88,8 +89,8 @@ export const equipmentSlots = [
     tiers: [
       { tier: 0, name: "Cash Box Only", cost: 0, reputationBonus: 0, dailyRepBonus: 0 },
       { tier: 1, name: "Basic Till", cost: 10, reputationBonus: 0, dailyRepBonus: 0 },
-      { tier: 2, name: "Card Terminal", cost: 26, reputationBonus: 2, dailyRepBonus: 1 },
-      { tier: 3, name: "Pro POS with Customer Display", cost: 46, reputationBonus: 4, dailyRepBonus: 2 }
+      { tier: 2, name: "Card Terminal", cost: 32, reputationBonus: 2, dailyRepBonus: 1 },
+      { tier: 3, name: "Pro POS with Customer Display", cost: 56, reputationBonus: 4, dailyRepBonus: 2 }
     ]
   }
 ] as const satisfies readonly EquipmentSlotDefinition[];

@@ -9,7 +9,7 @@ import type {
 } from "./content";
 import type { DayNumber } from "./content";
 
-export type GameStateVersion = 17;
+export type GameStateVersion = 19;
 
 export type ContentCatalogVersion = "week-one-v1";
 
@@ -24,6 +24,16 @@ export type DecorSlotId = "plant" | "plant2" | "shelf" | "clock" | "lamp" | "cup
 export type EquipmentSlotId = "machine" | "grinder" | "clock" | "seating" | "register";
 export type HelperTaskId = "cleaning" | "service" | "barista" | "counter" | "marketing";
 export type EmployeeLevel = 1 | 2 | 3;
+/** Tables in the café that can be directly selected for cleaning. */
+export type TableId = "left" | "right" | "back";
+
+export interface ShiftRush {
+  satisfied: number;
+  heartsRestored: number;
+  reputationLost: number;
+  tip: number;
+  reputationGained: number;
+}
 
 export type DayActionId =
   | "take_order"
@@ -56,20 +66,42 @@ export interface HelperAssignment {
 
 export type SupplyPurchaseState = SupplyState;
 
+export interface OperationPlan {
+  /** Optional house recipe for Cash. Missing preserves automatic recipe selection. */
+  cashProductId?: ProductId;
+  priority: "care" | "cash";
+  reserve: number;
+  running: boolean;
+  generation: number;
+  bonusDue: boolean;
+  staffOrdersRemaining: number;
+  served: number;
+  cleanups: number;
+  pauseReason: string;
+}
+
 export interface DayManagementState {
+  operation?: OperationPlan;
   actionPointsRemaining: number;
   actionPointsSpent: number;
   customersServed: number;
-  /** Guests served today, including helper orders. Optional for older saves. */
   servedGuestIds?: GuestId[];
+  /** Recovery earned by visitors served this shift. Absent on older saves. */
+  heartsRestored?: number;
+  researchEarned?: number;
+  /** Present on shifts opened with the two-guest rush rules. */
+  rush?: ShiftRush;
   moneyEarned: number;
   moneySpent: number;
   suppliesUsed: SupplyState;
   cleaningActions: number;
+  /** Tables currently needing attention. A player can select one directly in the diorama. */
+  dirtyTableIds: TableId[];
   offerReviewed: boolean;
   advertisingRun: boolean;
   socialAdRun: boolean;
   kassandraConsulted: boolean;
+  kassandraReceipt?: string[];
   helperDecisionMade: boolean;
   reputationAtStart: number;
   cleanlinessStressApplied: boolean;
@@ -102,6 +134,17 @@ export interface DayManagementState {
   actionsWithoutServing: number;
   /** Count of autonomous helper actions today (learning/autonomous autonomyLevel only). Surfaced in the day-end recap. */
   helperAutonomousActions: number;
+  doubleEspressoServed?: boolean;
+  /** Recorded for the Day 3 shift report. Absent on older saves. */
+  dayThreeObservations?: { janaServed: boolean; missingIngredients: IngredientKey[] };
+  /** Measured from opening on Day 5. Older in-progress saves have no record. */
+  dayFiveHelperImpact?: {
+    openingStressReduction: number;
+    extraOrders: number;
+    cleanlinessRestored: number;
+    reputationGained: number;
+    milkSaved: number;
+  };
 }
 
 export interface GuestMemoryEntry {
@@ -189,10 +232,14 @@ export interface GameState {
   weirdnessVisible: boolean;
   kassandraInstalled: boolean;
   demoComplete: boolean;
+  /** Older saves can contain a completed week with the letter still sealed. */
+  daySevenLetterOpened?: boolean;
   /** True once the café has permanently closed (money or reputation fail-state). */
   cafeClosed: boolean;
   /** Why the café closed, or null if still open. */
   closureReason: ClosureReason | null;
+  /** Consecutive day-ends at 0 Asche: the first grants a rescue shift, the second closes. */
+  moneyZeroStreak: number;
   /** Consecutive day-ends with reputation at 0 (drives the 2-day grace period). */
   reputationZeroStreak: number;
   /** Current owned tier per décor slot (1 = shabby default). See #57. */
@@ -207,6 +254,9 @@ export interface GameState {
   unlocks: UnlockState;
   /** Accumulated XP per hired helper (key = StaffOptionId). XP = customers served on days they worked. */
   staffXp: Partial<Record<StaffOptionId, number>>;
+  /** Older saves start with zero Research and no training. Staff XP is retained. */
+  research?: number;
+  trainedStaff?: StaffOptionId[];
   guestHistory: GuestId[];
   eventHistory: EventId[];
   /** Events triggered during the current open day, in the order they fired. Reset on open_day. */
@@ -220,10 +270,18 @@ export interface GameState {
 export type GameAction =
   | { type: "take_order" }
   | { type: "serve_product"; productId: ProductId }
+  | { type: "run_staff_service" }
+  | { type: "set_operation_plan"; priority: "care" | "cash"; reserve: number; cashProductId?: ProductId | null }
+  | { type: "start_operation" }
+  | { type: "pause_operation"; reason?: string }
+  | { type: "operation_tick"; day: number; generation: number }
+  | { type: "install_second_brew_group" }
+  | { type: "serve_double_espresso" }
   | { type: "prepare_drink" }
   | { type: "prepare_counter" }
   | { type: "check_supplies" }
   | { type: "clean_tables" }
+  | { type: "clean_table" | "jana_clear_table"; tableId: TableId }
   | { type: "adjust_offer" }
   | { type: "run_advertising"; adType?: "flyer" | "social" }
   | { type: "consult_kassandra" }
@@ -232,12 +290,16 @@ export type GameAction =
       helperId: StaffOptionId;
       taskId: HelperTaskId;
     }
+  | { type: "clear_helper" }
+  | { type: "train_helper"; helperId: StaffOptionId }
   | { type: "open_day" }
   | { type: "complete_day" }
+  | { type: "open_day_seven_letter" }
   | { type: "set_supply_purchase"; ingredient: IngredientKey; quantity: number }
-  | { type: "confirm_supply_purchase" }
+  | { type: "plan_recipe_supplies"; productId: ProductId; portions: number }
+  | { type: "confirm_supply_purchase"; withoutRestocking?: boolean }
   | { type: "upgrade_decor"; slot: DecorSlotId }
   | { type: "buy_equipment"; slot: EquipmentSlotId }
   | { type: "buy_upgrade"; upgradeId: UpgradeId }
   | { type: "finish_setup" }
-  | { type: "reset_game" };
+  | { type: "reset_game"; freshState?: GameState };
