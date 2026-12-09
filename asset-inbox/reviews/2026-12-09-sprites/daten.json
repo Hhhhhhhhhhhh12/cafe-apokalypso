@@ -1,0 +1,498 @@
+{
+  "title": "Café Apokalypso · Grafikabnahme",
+  "date": "2026-12-09",
+  "source_commit": "23c128299aac74c3ab878cbda3f0e15802a769d4",
+  "status": "Arbeitsstand; gesammelte visuelle Abnahme offen",
+  "cast": [
+    {
+      "id": "jana",
+      "name": "Jana",
+      "role": "Bedienung",
+      "height": 145,
+      "reference": "referenzen/jana.png",
+      "source": "assets/sprites/guests/placeholder-staff-jana-v02-off-duty-approved.png",
+      "source_sha256": "efef7cc606c801be53b5b09a40fd7b3da5484f736609190f41bf1e44c5d83bfe",
+      "images": {
+        "vorne": "jana/vorne.png",
+        "hinten": "jana/hinten.png",
+        "gehen_vorne": "jana/gehen-vorne.png",
+        "gehen_hinten": "jana/gehen-hinten.png"
+      },
+      "frames": 24,
+      "status": "Größe zur Abnahme",
+      "review": true,
+      "notes": "Figur und Zyklus abgenommen; Maßstab 145 statt 100 px vorgeschlagen."
+    },
+    {
+      "id": "nino",
+      "name": "Nino",
+      "role": "Barista",
+      "height": 154,
+      "reference": "referenzen/nino.png",
+      "source": "assets/sprites/guests/placeholder-staff-nino-v02-off-duty-approved.png",
+      "source_sha256": "f77295845a923af0db60339272a53058f9b86461593b605cbb06190af5a629ca",
+      "images": {
+        "vorne": "nino/vorne.png",
+        "hinten": "nino/hinten.png",
+        "gehen_vorne": "nino/gehen-vorne.png",
+        "gehen_hinten": "nino/gehen-hinten.png"
+      },
+      "frames": 24,
+      "status": "Neue Ansichten und Bewegung",
+      "review": true,
+      "notes": "Freigegebene Arbeitskleidung, neue Posen und Bewegung zur Abnahme."
+    },
+    {
+      "id": "nele",
+      "name": "Nele",
+      "role": "Tresendienst",
+      "height": 147,
+      "reference": "referenzen/nele.png",
+      "source": "assets/sprites/guests/placeholder-staff-nele-v02-off-duty-approved.png",
+      "source_sha256": "55914adf2ee26cd85a1cc4bcc329ba02cd8de512df67906a2a2e3345c956b027",
+      "images": {
+        "vorne": "nele/vorne.png",
+        "hinten": "nele/hinten.png",
+        "gehen_vorne": "nele/gehen-vorne.png",
+        "gehen_hinten": "nele/gehen-hinten.png"
+      },
+      "frames": 24,
+      "status": "Neue Ansichten und Bewegung",
+      "review": true,
+      "notes": "Freigegebene Arbeitskleidung, neue Posen und Bewegung zur Abnahme."
+    },
+    {
+      "id": "paula",
+      "name": "Paula",
+      "role": "Pendlerin",
+      "height": 145,
+      "reference": "referenzen/paula.png",
+      "source": "assets/sprites/guests/placeholder-guest-paula-standing-v03-off-duty-approved.png",
+      "source_sha256": "40f816e1478d3a3460399c91d63adb7252e5a8f4813ab369bb81e28d2db393f1",
+      "images": {
+        "vorne": "referenzen/paula.png"
+      },
+      "frames": 1,
+      "status": "Design bereits abgenommen",
+      "review": false,
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+    },
+    {
+      "id": "kemal",
+      "name": "Kemal",
+      "role": "Pendler",
+      "height": 151,
+      "reference": "referenzen/kemal.png",
+      "source": "assets/sprites/guests/placeholder-guest-kemal-standing-v03-off-duty-approved.png",
+      "source_sha256": "b9ebf516a6e9b7aae34e3fafa5710f48923e22fc34fd1f03ea3e90a7b4cbd0b7",
+      "images": {
+        "vorne": "referenzen/kemal.png"
+      },
+      "frames": 1,
+      "status": "Design bereits abgenommen",
+      "review": false,
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+    },
+    {
+      "id": "fatou",
+      "name": "Fatou",
+      "role": "Pendlerin",
+      "height": 147,
+      "reference": "referenzen/fatou.png",
+      "source": "assets/sprites/guests/placeholder-guest-fatou-standing-v03-off-duty-approved.png",
+      "source_sha256": "c5692bdc6fd38ab1897324e235a63039726820e3121d4df591ce1ba6906cc2cc",
+      "images": {
+        "vorne": "referenzen/fatou.png"
+      },
+      "frames": 1,
+      "status": "Design bereits abgenommen",
+      "review": false,
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+    },
+    {
+      "id": "cem",
+      "name": "Cem",
+      "role": "Lieferfahrer",
+      "height": 136,
+      "reference": "referenzen/cem.png",
+      "source": "assets/sprites/guests/placeholder-guest-cem-standing-v03-off-duty-approved.png",
+      "source_sha256": "ae4e9b707a69a552b6542ee36edca3c247352545cdf5f908dcea517eba6b95d1",
+      "images": {
+        "vorne": "referenzen/cem.png"
+      },
+      "frames": 1,
+      "status": "Design bereits abgenommen",
+      "review": false,
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "role": "Nachbarin",
+      "height": 146,
+      "reference": "referenzen/mira.png",
+      "source": "assets/sprites/guests/placeholder-guest-mira-standing-v03-off-duty-approved.png",
+      "source_sha256": "87da962c7dd4fb401142d2f9ba24400407369a5ee6b11a0fb6517b2eec152469",
+      "images": {
+        "vorne": "referenzen/mira.png"
+      },
+      "frames": 1,
+      "status": "Design bereits abgenommen",
+      "review": false,
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+    },
+    {
+      "id": "christa",
+      "name": "Christa",
+      "role": "Cappuccino-Gast",
+      "height": 143,
+      "reference": "referenzen/christa.png",
+      "source": "assets/sprites/guests/placeholder-guest-christa-standing-v03-off-duty-approved.png",
+      "source_sha256": "03b7ed4a2442ecbc8a6216934145688e43282cdbc2b988bc5ec08f5d70061f8c",
+      "images": {
+        "vorne": "referenzen/christa.png"
+      },
+      "frames": 1,
+      "status": "Design bereits abgenommen",
+      "review": false,
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+    },
+    {
+      "id": "nele-gast",
+      "name": "Nele als Gast",
+      "role": "Freelancerin",
+      "height": 147,
+      "reference": "referenzen/nele-gast.png",
+      "source": "assets/sprites/guests/placeholder-guest-nele-standing-v03-off-duty-approved.png",
+      "source_sha256": "fa837561026bff8cf45bfb147a609fb2ef54411e522036cb2383fa07fdcc3eb0",
+      "images": {
+        "vorne": "referenzen/nele-gast.png"
+      },
+      "frames": 1,
+      "status": "Design bereits abgenommen",
+      "review": false,
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+    },
+    {
+      "id": "lukas",
+      "name": "Lukas",
+      "role": "Laptop-Gast",
+      "height": 149,
+      "reference": "referenzen/lukas.png",
+      "source": "assets/sprites/guests/placeholder-guest-lukas-standing-v03-off-duty-approved.png",
+      "source_sha256": "4913fbb21218cc66b8f0abfb3fd25b445d56b4a1b9097c203b4d5f3b779380b4",
+      "images": {
+        "vorne": "referenzen/lukas.png"
+      },
+      "frames": 1,
+      "status": "Design bereits abgenommen",
+      "review": false,
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+    },
+    {
+      "id": "bohn",
+      "name": "Herr Bohn",
+      "role": "Stammgast",
+      "height": 139,
+      "reference": "referenzen/bohn.png",
+      "source": "assets/sprites/guests/placeholder-guest-bohn-standing-v03-off-duty-approved.png",
+      "source_sha256": "8857839c755ad9bb535085d6923c8b8cd4f04d25971809e7a1110192ffb6baf7",
+      "images": {
+        "vorne": "referenzen/bohn.png"
+      },
+      "frames": 1,
+      "status": "Design bereits abgenommen",
+      "review": false,
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+    },
+    {
+      "id": "grau",
+      "name": "Herr Grau",
+      "role": "Stiller Gast",
+      "height": 144,
+      "reference": "referenzen/grau.png",
+      "source": "assets/sprites/guests/placeholder-guest-grau-standing-v03-off-duty-approved.png",
+      "source_sha256": "f7c3bb65e4905d3fee15975321391ffc04e6b3b184be94975799ffc5dba0f113",
+      "images": {
+        "vorne": "referenzen/grau.png"
+      },
+      "frames": 1,
+      "status": "Design bereits abgenommen",
+      "review": false,
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+    },
+    {
+      "id": "meda",
+      "name": "Meda",
+      "role": "Gästin",
+      "height": 145,
+      "reference": "referenzen/meda.png",
+      "source": "assets/sprites/guests/placeholder-guest-meda-standing-v03-off-duty-approved.png",
+      "source_sha256": "c9b15686ca4829a31710dde6891ce7bb927440bb4f6994e6cd40407eb017e262",
+      "images": {
+        "vorne": "referenzen/meda.png"
+      },
+      "frames": 1,
+      "status": "Design bereits abgenommen",
+      "review": false,
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+    },
+    {
+      "id": "roter-regenschirm",
+      "name": "Roter Regenschirm",
+      "role": "Späte Gästin",
+      "height": 156,
+      "reference": "referenzen/roter-regenschirm.png",
+      "source": "assets/sprites/guests/placeholder-guest-roter-regenschirm-standing-v03-off-duty-approved.png",
+      "source_sha256": "82ee85cd9dfe1257b562d2a0e960441680c170c06fac521664faf72df8ff7cb4",
+      "images": {
+        "vorne": "referenzen/roter-regenschirm.png"
+      },
+      "frames": 1,
+      "status": "Design bereits abgenommen",
+      "review": false,
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+    }
+  ],
+  "props": [
+    {
+      "x": 502,
+      "y": 48,
+      "depth": -100,
+      "src": "moebel/0.png"
+    },
+    {
+      "x": 668,
+      "y": 58,
+      "depth": -100,
+      "src": "moebel/1.png"
+    },
+    {
+      "x": 410,
+      "y": 59,
+      "depth": 186,
+      "src": "moebel/2.png"
+    },
+    {
+      "x": 476,
+      "y": 114,
+      "depth": 333,
+      "src": "moebel/3.png"
+    },
+    {
+      "x": 620,
+      "y": 108,
+      "depth": 333,
+      "src": "moebel/4.png"
+    },
+    {
+      "x": 701,
+      "y": 137,
+      "depth": 333,
+      "src": "moebel/5.png"
+    },
+    {
+      "x": 645,
+      "y": 198,
+      "depth": 333,
+      "src": "moebel/6.png"
+    },
+    {
+      "x": 510,
+      "y": 120,
+      "depth": 333,
+      "src": "moebel/7.png"
+    },
+    {
+      "x": 656,
+      "y": 109,
+      "depth": 333,
+      "src": "moebel/8.png"
+    },
+    {
+      "x": 328,
+      "y": 228,
+      "depth": 337,
+      "src": "moebel/9.png"
+    },
+    {
+      "x": 350,
+      "y": 229,
+      "depth": 357,
+      "src": "moebel/10.png"
+    },
+    {
+      "x": 402,
+      "y": 242,
+      "depth": 357.1,
+      "src": "moebel/11.png"
+    },
+    {
+      "x": 413,
+      "y": 272,
+      "depth": 369,
+      "src": "moebel/12.png"
+    },
+    {
+      "x": 151,
+      "y": 309,
+      "depth": 418,
+      "src": "moebel/13.png"
+    },
+    {
+      "x": 172,
+      "y": 310,
+      "depth": 438,
+      "src": "moebel/14.png"
+    },
+    {
+      "x": 224,
+      "y": 323,
+      "depth": 438.1,
+      "src": "moebel/15.png"
+    },
+    {
+      "x": 235,
+      "y": 353,
+      "depth": 450,
+      "src": "moebel/16.png"
+    },
+    {
+      "x": 552,
+      "y": 346,
+      "depth": 455,
+      "src": "moebel/17.png"
+    },
+    {
+      "x": 573,
+      "y": 347,
+      "depth": 475,
+      "src": "moebel/18.png"
+    },
+    {
+      "x": 626,
+      "y": 360,
+      "depth": 475.1,
+      "src": "moebel/19.png"
+    },
+    {
+      "x": 636,
+      "y": 390,
+      "depth": 487,
+      "src": "moebel/20.png"
+    }
+  ],
+  "route": [
+    {
+      "px": 624,
+      "py": 220,
+      "station": "Theke"
+    },
+    {
+      "px": 552,
+      "py": 184
+    },
+    {
+      "px": 392,
+      "py": 264
+    },
+    {
+      "px": 372,
+      "py": 254
+    },
+    {
+      "px": 260,
+      "py": 310
+    },
+    {
+      "px": 336,
+      "py": 348,
+      "station": "Hinterer Tisch"
+    },
+    {
+      "px": 296,
+      "py": 368
+    },
+    {
+      "px": 212,
+      "py": 326
+    },
+    {
+      "px": 100,
+      "py": 382
+    },
+    {
+      "px": 156,
+      "py": 410
+    },
+    {
+      "px": 128,
+      "py": 424
+    },
+    {
+      "px": 172,
+      "py": 446,
+      "station": "Linker Tisch"
+    },
+    {
+      "px": 256,
+      "py": 488
+    },
+    {
+      "px": 284,
+      "py": 474
+    },
+    {
+      "px": 312,
+      "py": 488
+    },
+    {
+      "px": 448,
+      "py": 420
+    },
+    {
+      "px": 564,
+      "py": 478,
+      "station": "Rechter Tisch"
+    },
+    {
+      "px": 580,
+      "py": 470
+    },
+    {
+      "px": 456,
+      "py": 408
+    },
+    {
+      "px": 608,
+      "py": 332
+    },
+    {
+      "px": 440,
+      "py": 248
+    },
+    {
+      "px": 560,
+      "py": 188
+    },
+    {
+      "px": 624,
+      "py": 220,
+      "station": "Theke"
+    }
+  ],
+  "stride": 35,
+  "planning_clearance_px": 26,
+  "checked_clearance_px": 24,
+  "authorizations": {
+    "scope": "Grafiken/Sprites vorbereiten; möglichst Pixelorama; gesammelte Abnahme",
+    "imagegen": "Ja per mobiler Frage am 2026-12-09 für benannte Figuren und Richtungs-/Sitzansichten",
+    "integration": "Keine Spielintegration in diesem Paket"
+  },
+  "open": [
+    "Janas neuer Maßstab",
+    "Ninos Richtungsposen und Bewegung",
+    "Neles Richtungsposen und Bewegung",
+    "Weitere Gäste-Bewegungen in Vorbereitung"
+  ]
+}

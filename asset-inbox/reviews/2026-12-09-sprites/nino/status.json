@@ -1,0 +1,34 @@
+{
+  "name": "nino",
+  "status": "Neue Ansichten und Zyklen zur visuellen Abnahme",
+  "source_approval": "Arbeitskleidung und Identität 2026-11-17 abgenommen",
+  "frames": 24,
+  "frame_ms": 25,
+  "display_height_px": 145,
+  "stride_screen_px": 35,
+  "method": "Imagegen nur für fehlende Richtungsposen; Bewegungsaufbau als Pixelorama-Dateien mit getrennten Beinen und Oberkörper",
+  "poses": {
+    "vorne": {
+      "sha256": "a68f10831736e26ae163ac2d45c463605c5487b889a3a89361e28cfa1c35cf2a",
+      "sheet": "gehen-vorne.png",
+      "pixelorama": "gehen-vorne.pxo",
+      "alpha_bounds": [
+        93,
+        12,
+        163,
+        244
+      ]
+    },
+    "hinten": {
+      "sha256": "2a300701faa078fa1a6b1650a1d95f0ed2323c9b995e83b7f61895a47a4bc69b",
+      "sheet": "gehen-hinten.png",
+      "pixelorama": "gehen-hinten.pxo",
+      "alpha_bounds": [
+        97,
+        12,
+        159,
+        244
+      ]
+    }
+  }
+}

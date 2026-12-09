@@ -1,0 +1,34 @@
+{
+  "name": "nele",
+  "status": "Neue Ansichten und Zyklen zur visuellen Abnahme",
+  "source_approval": "Arbeitskleidung und Identität 2026-11-17 abgenommen",
+  "frames": 24,
+  "frame_ms": 25,
+  "display_height_px": 145,
+  "stride_screen_px": 35,
+  "method": "Imagegen nur für fehlende Richtungsposen; Bewegungsaufbau als Pixelorama-Dateien mit getrennten Beinen und Oberkörper",
+  "poses": {
+    "vorne": {
+      "sha256": "58ea74547132654b775109b870f92b19fa2761108405ec49525c2613970165c9",
+      "sheet": "gehen-vorne.png",
+      "pixelorama": "gehen-vorne.pxo",
+      "alpha_bounds": [
+        94,
+        12,
+        162,
+        244
+      ]
+    },
+    "hinten": {
+      "sha256": "fac058a0c4ac5adbb9fc68de0c3171cc1e3c0d9f3e593df17ced96c2aa438d20",
+      "sheet": "gehen-hinten.png",
+      "pixelorama": "gehen-hinten.pxo",
+      "alpha_bounds": [
+        98,
+        12,
+        158,
+        244
+      ]
+    }
+  }
+}

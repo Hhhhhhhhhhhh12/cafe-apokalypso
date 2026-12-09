@@ -1,0 +1,9 @@
+{
+  "stand": "Zwischenstand Personal und Abnahmeseite 2026-12-09",
+  "pixelorama_dateien": "4 neue v8-Projekte, 24 Frames und 3 Ebenen je Datei; native App-Prüfung noch offen",
+  "formatpruefung": "96 Frames aus den gespeicherten RGBA-Ebenen zusammengesetzt: bytegenau gleich den PNG-Sheets; Dauer 0,91 s",
+  "browser": "15 Figuren geladen; Jana/Nino/Nele/Cem und Stand/Arbeitsweg/Rückansicht/Vorlage gewechselt; keine JavaScript-Fehler",
+  "native_app": "Pixelorama zeigte einen Startdialog; danach kein verfügbares Fenster. Kein nativer Importnachweis.",
+  "sichtabnahme": "Neue Posen, Bewegung und Janas Maßstab offen",
+  "spielcode": "unverändert"
+}
