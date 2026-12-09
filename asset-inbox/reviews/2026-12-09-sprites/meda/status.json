@@ -1,0 +1,40 @@
+{
+  "name": "meda",
+  "status": "Neue Ansichten und Zyklen zur visuellen Abnahme",
+  "source_approval": "Arbeitskleidung und Identität 2026-11-17 abgenommen",
+  "frames": 24,
+  "frame_ms": 38,
+  "display_height_px": 145,
+  "stride_screen_px": 17.5,
+  "stride_source_px": 28,
+  "speed_screen_px_s": 19.18859649122807,
+  "method": "Imagegen nur für fehlende Richtungsposen; Bewegungsaufbau als Pixelorama-Dateien mit getrennten Beinen und Oberkörper",
+  "poses": {
+    "vorne": {
+      "sha256": "db1408e157be4658929e90741ff74e67748cea6232fd69178cd4afd964f60c2f",
+      "sheet": "gehen-vorne.png",
+      "pixelorama": "gehen-vorne.pxo",
+      "idle_sheet": "ruhig-vorne.png",
+      "idle_pixelorama": "ruhig-vorne.pxo",
+      "alpha_bounds": [
+        92,
+        12,
+        164,
+        244
+      ]
+    },
+    "hinten": {
+      "sha256": "dec274f5aa24641cb029852d3b5ede613678fb7cedb6b4ceb851c47be6b2e191",
+      "sheet": "gehen-hinten.png",
+      "pixelorama": "gehen-hinten.pxo",
+      "idle_sheet": "ruhig-hinten.png",
+      "idle_pixelorama": "ruhig-hinten.pxo",
+      "alpha_bounds": [
+        97,
+        12,
+        160,
+        244
+      ]
+    }
+  }
+}

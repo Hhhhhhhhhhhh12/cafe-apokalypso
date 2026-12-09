@@ -5,13 +5,17 @@
   "frames": 24,
   "frame_ms": 25,
   "display_height_px": 145,
-  "stride_screen_px": 35,
+  "stride_screen_px": 35.0,
+  "stride_source_px": 56,
+  "speed_screen_px_s": 58.333333333333336,
   "method": "Imagegen nur für fehlende Richtungsposen; Bewegungsaufbau als Pixelorama-Dateien mit getrennten Beinen und Oberkörper",
   "poses": {
     "vorne": {
       "sha256": "a68f10831736e26ae163ac2d45c463605c5487b889a3a89361e28cfa1c35cf2a",
       "sheet": "gehen-vorne.png",
       "pixelorama": "gehen-vorne.pxo",
+      "idle_sheet": "ruhig-vorne.png",
+      "idle_pixelorama": "ruhig-vorne.pxo",
       "alpha_bounds": [
         93,
         12,
@@ -23,6 +27,8 @@
       "sha256": "2a300701faa078fa1a6b1650a1d95f0ed2323c9b995e83b7f61895a47a4bc69b",
       "sheet": "gehen-hinten.png",
       "pixelorama": "gehen-hinten.pxo",
+      "idle_sheet": "ruhig-hinten.png",
+      "idle_pixelorama": "ruhig-hinten.pxo",
       "alpha_bounds": [
         97,
         12,

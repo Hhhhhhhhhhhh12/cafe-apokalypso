@@ -2,16 +2,16 @@
   "title": "Café Apokalypso · Grafikabnahme",
   "date": "2026-12-09",
   "source_commit": "23c128299aac74c3ab878cbda3f0e15802a769d4",
-  "status": "Arbeitsstand; gesammelte visuelle Abnahme offen",
+  "status": "Gesammelte Vorschau zur visuellen Abnahme; technische Dateiprüfung bestanden",
   "cast": [
     {
       "id": "jana",
       "name": "Jana",
       "role": "Bedienung",
       "height": 145,
-      "reference": "referenzen/jana.png",
-      "source": "assets/sprites/guests/placeholder-staff-jana-v02-off-duty-approved.png",
-      "source_sha256": "efef7cc606c801be53b5b09a40fd7b3da5484f736609190f41bf1e44c5d83bfe",
+      "reference": "jana/vorne.png",
+      "source": "asset-inbox/reviews/2026-12-09-sprites/jana/vorne.png",
+      "source_sha256": "49d68bc8c6882d4b2b4980ec60f0329786c1e58964d4af7514c55cef9d975a6d",
       "images": {
         "vorne": "jana/vorne.png",
         "hinten": "jana/hinten.png",
@@ -21,7 +21,24 @@
       "frames": 24,
       "status": "Größe zur Abnahme",
       "review": true,
-      "notes": "Figur und Zyklus abgenommen; Maßstab 145 statt 100 px vorgeschlagen."
+      "notes": "Figur und Zyklus abgenommen; Maßstab 145 statt 100 px vorgeschlagen.",
+      "stride_source_px": 56,
+      "cycle_ms": 600,
+      "review_subjects": [
+        "Maßstab"
+      ],
+      "anchors": {
+        "vorne": [
+          127.5,
+          240
+        ],
+        "hinten": [
+          129.0,
+          240
+        ]
+      },
+      "reference_approval": "2026-12-09: Figur und Gehzyklus mit stark abgenommen, Maßstab anschließend erneut geöffnet",
+      "previous_design_source": "assets/sprites/guests/placeholder-staff-jana-v02-off-duty-approved.png"
     },
     {
       "id": "nino",
@@ -35,12 +52,31 @@
         "vorne": "nino/vorne.png",
         "hinten": "nino/hinten.png",
         "gehen_vorne": "nino/gehen-vorne.png",
-        "gehen_hinten": "nino/gehen-hinten.png"
+        "gehen_hinten": "nino/gehen-hinten.png",
+        "idle_vorne": "nino/ruhig-vorne.png",
+        "idle_hinten": "nino/ruhig-hinten.png"
       },
       "frames": 24,
       "status": "Neue Ansichten und Bewegung",
       "review": true,
-      "notes": "Freigegebene Arbeitskleidung, neue Posen und Bewegung zur Abnahme."
+      "notes": "Freigegebene Identität bleibt erhalten; ergänzte Richtungsansicht, Gehzyklus und ruhige Standanimation zur Abnahme.",
+      "stride_source_px": 56,
+      "cycle_ms": 600,
+      "review_subjects": [
+        "Neue Richtungsansicht",
+        "Gehen",
+        "Ruhige Standanimation"
+      ],
+      "anchors": {
+        "vorne": [
+          129.0,
+          240
+        ],
+        "hinten": [
+          128.0,
+          240
+        ]
+      }
     },
     {
       "id": "nele",
@@ -54,12 +90,31 @@
         "vorne": "nele/vorne.png",
         "hinten": "nele/hinten.png",
         "gehen_vorne": "nele/gehen-vorne.png",
-        "gehen_hinten": "nele/gehen-hinten.png"
+        "gehen_hinten": "nele/gehen-hinten.png",
+        "idle_vorne": "nele/ruhig-vorne.png",
+        "idle_hinten": "nele/ruhig-hinten.png"
       },
       "frames": 24,
       "status": "Neue Ansichten und Bewegung",
       "review": true,
-      "notes": "Freigegebene Arbeitskleidung, neue Posen und Bewegung zur Abnahme."
+      "notes": "Freigegebene Identität bleibt erhalten; ergänzte Richtungsansicht, Gehzyklus und ruhige Standanimation zur Abnahme.",
+      "stride_source_px": 50,
+      "cycle_ms": 672,
+      "review_subjects": [
+        "Neue Richtungsansicht",
+        "Gehen",
+        "Ruhige Standanimation"
+      ],
+      "anchors": {
+        "vorne": [
+          131.0,
+          240
+        ],
+        "hinten": [
+          127.5,
+          240
+        ]
+      }
     },
     {
       "id": "paula",
@@ -75,7 +130,20 @@
       "frames": 1,
       "status": "Design bereits abgenommen",
       "review": false,
-      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen.",
+      "stride_source_px": 56,
+      "cycle_ms": 600,
+      "review_subjects": [],
+      "anchors": {
+        "vorne": [
+          132.5,
+          240
+        ],
+        "hinten": [
+          132.5,
+          240
+        ]
+      }
     },
     {
       "id": "kemal",
@@ -91,7 +159,20 @@
       "frames": 1,
       "status": "Design bereits abgenommen",
       "review": false,
-      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen.",
+      "stride_source_px": 56,
+      "cycle_ms": 600,
+      "review_subjects": [],
+      "anchors": {
+        "vorne": [
+          133.0,
+          240
+        ],
+        "hinten": [
+          133.0,
+          240
+        ]
+      }
     },
     {
       "id": "fatou",
@@ -102,12 +183,34 @@
       "source": "assets/sprites/guests/placeholder-guest-fatou-standing-v03-off-duty-approved.png",
       "source_sha256": "c5692bdc6fd38ab1897324e235a63039726820e3121d4df591ce1ba6906cc2cc",
       "images": {
-        "vorne": "referenzen/fatou.png"
+        "vorne": "fatou/vorne.png",
+        "hinten": "fatou/hinten.png",
+        "gehen_vorne": "fatou/gehen-vorne.png",
+        "gehen_hinten": "fatou/gehen-hinten.png",
+        "idle_vorne": "fatou/ruhig-vorne.png",
+        "idle_hinten": "fatou/ruhig-hinten.png"
       },
-      "frames": 1,
-      "status": "Design bereits abgenommen",
-      "review": false,
-      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+      "frames": 24,
+      "status": "Ansicht und Bewegung zur Abnahme",
+      "review": true,
+      "notes": "Freigegebene Identität bleibt erhalten; ergänzte Richtungsansicht, Gehzyklus und ruhige Standanimation zur Abnahme.",
+      "stride_source_px": 52,
+      "cycle_ms": 672,
+      "review_subjects": [
+        "Neue Richtungsansicht",
+        "Gehen",
+        "Ruhige Standanimation"
+      ],
+      "anchors": {
+        "vorne": [
+          128.0,
+          240
+        ],
+        "hinten": [
+          125.0,
+          240
+        ]
+      }
     },
     {
       "id": "cem",
@@ -118,12 +221,34 @@
       "source": "assets/sprites/guests/placeholder-guest-cem-standing-v03-off-duty-approved.png",
       "source_sha256": "ae4e9b707a69a552b6542ee36edca3c247352545cdf5f908dcea517eba6b95d1",
       "images": {
-        "vorne": "referenzen/cem.png"
+        "vorne": "cem/vorne.png",
+        "hinten": "cem/hinten.png",
+        "gehen_vorne": "cem/gehen-vorne.png",
+        "gehen_hinten": "cem/gehen-hinten.png",
+        "idle_vorne": "cem/ruhig-vorne.png",
+        "idle_hinten": "cem/ruhig-hinten.png"
       },
-      "frames": 1,
-      "status": "Design bereits abgenommen",
-      "review": false,
-      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+      "frames": 24,
+      "status": "Ansicht und Bewegung zur Abnahme",
+      "review": true,
+      "notes": "Freigegebene Identität bleibt erhalten; ergänzte Richtungsansicht, Gehzyklus und ruhige Standanimation zur Abnahme.",
+      "stride_source_px": 42,
+      "cycle_ms": 816,
+      "review_subjects": [
+        "Neue Richtungsansicht",
+        "Gehen",
+        "Ruhige Standanimation"
+      ],
+      "anchors": {
+        "vorne": [
+          130.0,
+          240
+        ],
+        "hinten": [
+          127.0,
+          240
+        ]
+      }
     },
     {
       "id": "mira",
@@ -134,12 +259,34 @@
       "source": "assets/sprites/guests/placeholder-guest-mira-standing-v03-off-duty-approved.png",
       "source_sha256": "87da962c7dd4fb401142d2f9ba24400407369a5ee6b11a0fb6517b2eec152469",
       "images": {
-        "vorne": "referenzen/mira.png"
+        "vorne": "mira/vorne.png",
+        "hinten": "mira/hinten.png",
+        "gehen_vorne": "mira/gehen-vorne.png",
+        "gehen_hinten": "mira/gehen-hinten.png",
+        "idle_vorne": "mira/ruhig-vorne.png",
+        "idle_hinten": "mira/ruhig-hinten.png"
       },
-      "frames": 1,
-      "status": "Design bereits abgenommen",
-      "review": false,
-      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+      "frames": 24,
+      "status": "Ansicht und Bewegung zur Abnahme",
+      "review": true,
+      "notes": "Freigegebene Identität bleibt erhalten; ergänzte Richtungsansicht, Gehzyklus und ruhige Standanimation zur Abnahme.",
+      "stride_source_px": 48,
+      "cycle_ms": 744,
+      "review_subjects": [
+        "Neue Richtungsansicht",
+        "Gehen",
+        "Ruhige Standanimation"
+      ],
+      "anchors": {
+        "vorne": [
+          127.5,
+          240
+        ],
+        "hinten": [
+          127.5,
+          240
+        ]
+      }
     },
     {
       "id": "christa",
@@ -150,12 +297,34 @@
       "source": "assets/sprites/guests/placeholder-guest-christa-standing-v03-off-duty-approved.png",
       "source_sha256": "03b7ed4a2442ecbc8a6216934145688e43282cdbc2b988bc5ec08f5d70061f8c",
       "images": {
-        "vorne": "referenzen/christa.png"
+        "vorne": "christa/vorne.png",
+        "hinten": "christa/hinten.png",
+        "gehen_vorne": "christa/gehen-vorne.png",
+        "gehen_hinten": "christa/gehen-hinten.png",
+        "idle_vorne": "christa/ruhig-vorne.png",
+        "idle_hinten": "christa/ruhig-hinten.png"
       },
-      "frames": 1,
-      "status": "Design bereits abgenommen",
-      "review": false,
-      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+      "frames": 24,
+      "status": "Ansicht und Bewegung zur Abnahme",
+      "review": true,
+      "notes": "Freigegebene Identität bleibt erhalten; ergänzte Richtungsansicht, Gehzyklus und ruhige Standanimation zur Abnahme.",
+      "stride_source_px": 38,
+      "cycle_ms": 912,
+      "review_subjects": [
+        "Neue Richtungsansicht",
+        "Gehen",
+        "Ruhige Standanimation"
+      ],
+      "anchors": {
+        "vorne": [
+          127.0,
+          240
+        ],
+        "hinten": [
+          126.5,
+          240
+        ]
+      }
     },
     {
       "id": "nele-gast",
@@ -166,12 +335,34 @@
       "source": "assets/sprites/guests/placeholder-guest-nele-standing-v03-off-duty-approved.png",
       "source_sha256": "fa837561026bff8cf45bfb147a609fb2ef54411e522036cb2383fa07fdcc3eb0",
       "images": {
-        "vorne": "referenzen/nele-gast.png"
+        "vorne": "nele-gast/vorne.png",
+        "hinten": "nele-gast/hinten.png",
+        "gehen_vorne": "nele-gast/gehen-vorne.png",
+        "gehen_hinten": "nele-gast/gehen-hinten.png",
+        "idle_vorne": "nele-gast/ruhig-vorne.png",
+        "idle_hinten": "nele-gast/ruhig-hinten.png"
       },
-      "frames": 1,
-      "status": "Design bereits abgenommen",
-      "review": false,
-      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+      "frames": 24,
+      "status": "Ansicht und Bewegung zur Abnahme",
+      "review": true,
+      "notes": "Freigegebene Identität bleibt erhalten; ergänzte Richtungsansicht, Gehzyklus und ruhige Standanimation zur Abnahme.",
+      "stride_source_px": 48,
+      "cycle_ms": 720,
+      "review_subjects": [
+        "Neue Richtungsansicht",
+        "Gehen",
+        "Ruhige Standanimation"
+      ],
+      "anchors": {
+        "vorne": [
+          130.0,
+          240
+        ],
+        "hinten": [
+          127.5,
+          240
+        ]
+      }
     },
     {
       "id": "lukas",
@@ -182,12 +373,34 @@
       "source": "assets/sprites/guests/placeholder-guest-lukas-standing-v03-off-duty-approved.png",
       "source_sha256": "4913fbb21218cc66b8f0abfb3fd25b445d56b4a1b9097c203b4d5f3b779380b4",
       "images": {
-        "vorne": "referenzen/lukas.png"
+        "vorne": "lukas/vorne.png",
+        "hinten": "lukas/hinten.png",
+        "gehen_vorne": "lukas/gehen-vorne.png",
+        "gehen_hinten": "lukas/gehen-hinten.png",
+        "idle_vorne": "lukas/ruhig-vorne.png",
+        "idle_hinten": "lukas/ruhig-hinten.png"
       },
-      "frames": 1,
-      "status": "Design bereits abgenommen",
-      "review": false,
-      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+      "frames": 24,
+      "status": "Ansicht und Bewegung zur Abnahme",
+      "review": true,
+      "notes": "Abgenommene Rückansicht erhalten und für rechts gespiegelt; fehlende Vorderansicht ergänzt. Neue Bewegung zur Abnahme.",
+      "stride_source_px": 54,
+      "cycle_ms": 648,
+      "review_subjects": [
+        "Neue Richtungsansicht",
+        "Gehen",
+        "Ruhige Standanimation"
+      ],
+      "anchors": {
+        "vorne": [
+          126.0,
+          240
+        ],
+        "hinten": [
+          128.0,
+          240
+        ]
+      }
     },
     {
       "id": "bohn",
@@ -198,12 +411,34 @@
       "source": "assets/sprites/guests/placeholder-guest-bohn-standing-v03-off-duty-approved.png",
       "source_sha256": "8857839c755ad9bb535085d6923c8b8cd4f04d25971809e7a1110192ffb6baf7",
       "images": {
-        "vorne": "referenzen/bohn.png"
+        "vorne": "bohn/vorne.png",
+        "hinten": "bohn/hinten.png",
+        "gehen_vorne": "bohn/gehen-vorne.png",
+        "gehen_hinten": "bohn/gehen-hinten.png",
+        "idle_vorne": "bohn/ruhig-vorne.png",
+        "idle_hinten": "bohn/ruhig-hinten.png"
       },
-      "frames": 1,
-      "status": "Design bereits abgenommen",
-      "review": false,
-      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+      "frames": 24,
+      "status": "Ansicht und Bewegung zur Abnahme",
+      "review": true,
+      "notes": "Nur die abgenommene älteste Fassung erhält diese neue Bewegung. Weitere Altersstufen bleiben erhalten.",
+      "stride_source_px": 32,
+      "cycle_ms": 1008,
+      "review_subjects": [
+        "Neue Richtungsansicht",
+        "Gehen",
+        "Ruhige Standanimation"
+      ],
+      "anchors": {
+        "vorne": [
+          131.0,
+          240
+        ],
+        "hinten": [
+          130.0,
+          240
+        ]
+      }
     },
     {
       "id": "grau",
@@ -214,12 +449,34 @@
       "source": "assets/sprites/guests/placeholder-guest-grau-standing-v03-off-duty-approved.png",
       "source_sha256": "f7c3bb65e4905d3fee15975321391ffc04e6b3b184be94975799ffc5dba0f113",
       "images": {
-        "vorne": "referenzen/grau.png"
+        "vorne": "grau/vorne.png",
+        "hinten": "grau/hinten.png",
+        "gehen_vorne": "grau/gehen-vorne.png",
+        "gehen_hinten": "grau/gehen-hinten.png",
+        "idle_vorne": "grau/ruhig-vorne.png",
+        "idle_hinten": "grau/ruhig-hinten.png"
       },
-      "frames": 1,
-      "status": "Design bereits abgenommen",
-      "review": false,
-      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+      "frames": 24,
+      "status": "Ansicht und Bewegung zur Abnahme",
+      "review": true,
+      "notes": "Korrigierte Rückansicht und Bewegung zur Abnahme. Erster Seitenansichts-Entwurf verworfen.",
+      "stride_source_px": 40,
+      "cycle_ms": 888,
+      "review_subjects": [
+        "Neue Richtungsansicht",
+        "Gehen",
+        "Ruhige Standanimation"
+      ],
+      "anchors": {
+        "vorne": [
+          136.0,
+          240
+        ],
+        "hinten": [
+          128.0,
+          240
+        ]
+      }
     },
     {
       "id": "meda",
@@ -230,12 +487,34 @@
       "source": "assets/sprites/guests/placeholder-guest-meda-standing-v03-off-duty-approved.png",
       "source_sha256": "c9b15686ca4829a31710dde6891ce7bb927440bb4f6994e6cd40407eb017e262",
       "images": {
-        "vorne": "referenzen/meda.png"
+        "vorne": "meda/vorne.png",
+        "hinten": "meda/hinten.png",
+        "gehen_vorne": "meda/gehen-vorne.png",
+        "gehen_hinten": "meda/gehen-hinten.png",
+        "idle_vorne": "meda/ruhig-vorne.png",
+        "idle_hinten": "meda/ruhig-hinten.png"
       },
-      "frames": 1,
-      "status": "Design bereits abgenommen",
-      "review": false,
-      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+      "frames": 24,
+      "status": "Ansicht und Bewegung zur Abnahme",
+      "review": true,
+      "notes": "Freigegebene Identität bleibt erhalten; ergänzte Richtungsansicht, Gehzyklus und ruhige Standanimation zur Abnahme.",
+      "stride_source_px": 28,
+      "cycle_ms": 912,
+      "review_subjects": [
+        "Neue Richtungsansicht",
+        "Gehen",
+        "Ruhige Standanimation"
+      ],
+      "anchors": {
+        "vorne": [
+          129.5,
+          240
+        ],
+        "hinten": [
+          128.0,
+          240
+        ]
+      }
     },
     {
       "id": "roter-regenschirm",
@@ -246,12 +525,34 @@
       "source": "assets/sprites/guests/placeholder-guest-roter-regenschirm-standing-v03-off-duty-approved.png",
       "source_sha256": "82ee85cd9dfe1257b562d2a0e960441680c170c06fac521664faf72df8ff7cb4",
       "images": {
-        "vorne": "referenzen/roter-regenschirm.png"
+        "vorne": "roter-regenschirm/vorne.png",
+        "hinten": "roter-regenschirm/hinten.png",
+        "gehen_vorne": "roter-regenschirm/gehen-vorne.png",
+        "gehen_hinten": "roter-regenschirm/gehen-hinten.png",
+        "idle_vorne": "roter-regenschirm/ruhig-vorne.png",
+        "idle_hinten": "roter-regenschirm/ruhig-hinten.png"
       },
-      "frames": 1,
-      "status": "Design bereits abgenommen",
-      "review": false,
-      "notes": "Bestehende abgenommene Grafik; neue Bewegung noch offen."
+      "frames": 24,
+      "status": "Ansicht und Bewegung zur Abnahme",
+      "review": true,
+      "notes": "Originale Standpose mit gekreuzten Beinen als Vorlage erhalten. Neue neutrale Laufgrundpose und Rückansicht zur Abnahme.",
+      "stride_source_px": 26,
+      "cycle_ms": 1008,
+      "review_subjects": [
+        "Neue Richtungsansicht",
+        "Gehen",
+        "Ruhige Standanimation"
+      ],
+      "anchors": {
+        "vorne": [
+          120.0,
+          240
+        ],
+        "hinten": [
+          132.0,
+          240
+        ]
+      }
     }
   ],
   "props": [
@@ -490,9 +791,9 @@
     "integration": "Keine Spielintegration in diesem Paket"
   },
   "open": [
+    "Gesammelte Nutzerabnahme der ergänzten Richtungsposen und Animationen",
     "Janas neuer Maßstab",
-    "Ninos Richtungsposen und Bewegung",
-    "Neles Richtungsposen und Bewegung",
-    "Weitere Gäste-Bewegungen in Vorbereitung"
+    "Native Sichtprüfung in Pixelorama mangels Werkzeugbedienung offen",
+    "Spielintegration separat"
   ]
 }

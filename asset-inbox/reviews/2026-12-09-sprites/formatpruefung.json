@@ -1,0 +1,17 @@
+{
+  "status": "bestanden",
+  "pixelorama_projekte": 48,
+  "frames": 1152,
+  "ebenenbilder": 3456,
+  "faelle": [
+    "Alle 48 nativen Projekte laden als gültige Pixelorama-v8-ZIPs",
+    "Exportierte RGBA-Frames bytegenau gleich PNG-Sheets",
+    "Zeitprofil jeder Schleife entspricht dem individuellen Bewegungsprofil",
+    "Keine sichtbaren Pixel an den vier Bildrändern",
+    "Füße bleiben in jeder ruhigen Standanimation bytegenau unverändert",
+    "Alle Bildpfade und Fußanker der gesammelten Abnahme vorhanden"
+  ],
+  "dauer_sekunden": 1.153,
+  "native_app": "Echte Öffnung in Pixelorama wegen Werkzeugbedienung nicht nachgewiesen; Formatprüfung ersetzt keine native Sichtprüfung",
+  "kein_spieltest": true
+}

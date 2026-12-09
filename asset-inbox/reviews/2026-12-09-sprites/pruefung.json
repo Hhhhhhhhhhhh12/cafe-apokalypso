@@ -1,9 +1,9 @@
 {
-  "stand": "Zwischenstand Personal und Abnahmeseite 2026-12-09",
-  "pixelorama_dateien": "4 neue v8-Projekte, 24 Frames und 3 Ebenen je Datei; native App-Prüfung noch offen",
-  "formatpruefung": "96 Frames aus den gespeicherten RGBA-Ebenen zusammengesetzt: bytegenau gleich den PNG-Sheets; Dauer 0,91 s",
-  "browser": "15 Figuren geladen; Jana/Nino/Nele/Cem und Stand/Arbeitsweg/Rückansicht/Vorlage gewechselt; keine JavaScript-Fehler",
-  "native_app": "Pixelorama zeigte einen Startdialog; danach kein verfügbares Fenster. Kein nativer Importnachweis.",
-  "sichtabnahme": "Neue Posen, Bewegung und Janas Maßstab offen",
-  "spielcode": "unverändert"
+  "stand": "Grafikpaket 2026-12-09, 15 Figuren in der Ansicht",
+  "umfang": "48 neue Pixelorama-Projekte für 12 Figuren/Varianten; Janas 2 vorhandene Gehzyklen erhalten",
+  "dateien": "48 neue Projekte, 1152 Frames und 3456 Ebenenbilder bytegenau gegen PNG geprüft; siehe formatpruefung.json",
+  "browser": "Figuren-/Größenwechsel, Vorder-/Rück-/Vorlagenansicht, ruhiger Stand, Pause und JSON-Export gezielt geprüft; keine JS-Fehler im geprüften Ablauf",
+  "native_pixelorama": "Sichtprüfung offen. App-Fenster und Menüs lesbar, Startdialog ließ sich über das Werkzeug nicht zuverlässig bedienen. Kein erfolgreicher nativer Import behauptet.",
+  "sichtabnahme": "Neue Posen/Bewegungen und Janas Größe offen; keine Abnahmen erfunden",
+  "spielcode": "unverändert; kein Spieltest, kein Build, keine Integration oder Veröffentlichung"
 }

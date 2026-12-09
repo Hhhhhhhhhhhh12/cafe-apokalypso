@@ -1,0 +1,40 @@
+{
+  "name": "roter-regenschirm",
+  "status": "Neue Ansichten und Zyklen zur visuellen Abnahme",
+  "source_approval": "Arbeitskleidung und Identität 2026-11-17 abgenommen",
+  "frames": 24,
+  "frame_ms": 42,
+  "display_height_px": 145,
+  "stride_screen_px": 16.25,
+  "stride_source_px": 26,
+  "speed_screen_px_s": 16.121031746031747,
+  "method": "Imagegen nur für fehlende Richtungsposen; Bewegungsaufbau als Pixelorama-Dateien mit getrennten Beinen und Oberkörper",
+  "poses": {
+    "vorne": {
+      "sha256": "23db85ef2c75eedb062ac9e74fc08a7bda0a5efbe7889e55639b2b0ba75fe393",
+      "sheet": "gehen-vorne.png",
+      "pixelorama": "gehen-vorne.pxo",
+      "idle_sheet": "ruhig-vorne.png",
+      "idle_pixelorama": "ruhig-vorne.pxo",
+      "alpha_bounds": [
+        80,
+        12,
+        176,
+        244
+      ]
+    },
+    "hinten": {
+      "sha256": "18057ae8dd0c767a3c213c632589a6ffed3e6fc5be70604034eeeeba8f07ab12",
+      "sheet": "gehen-hinten.png",
+      "pixelorama": "gehen-hinten.pxo",
+      "idle_sheet": "ruhig-hinten.png",
+      "idle_pixelorama": "ruhig-hinten.pxo",
+      "alpha_bounds": [
+        81,
+        12,
+        175,
+        244
+      ]
+    }
+  }
+}

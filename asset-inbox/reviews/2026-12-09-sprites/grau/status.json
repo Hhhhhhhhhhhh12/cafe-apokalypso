@@ -1,0 +1,40 @@
+{
+  "name": "grau",
+  "status": "Neue Ansichten und Zyklen zur visuellen Abnahme",
+  "source_approval": "Arbeitskleidung und Identität 2026-11-17 abgenommen",
+  "frames": 24,
+  "frame_ms": 37,
+  "display_height_px": 145,
+  "stride_screen_px": 25.0,
+  "stride_source_px": 40,
+  "speed_screen_px_s": 28.153153153153152,
+  "method": "Imagegen nur für fehlende Richtungsposen; Bewegungsaufbau als Pixelorama-Dateien mit getrennten Beinen und Oberkörper",
+  "poses": {
+    "vorne": {
+      "sha256": "16b8d1e22860e6d20a303faae6226ee1720b46336bc98cbd06517b6e9cd11467",
+      "sheet": "gehen-vorne.png",
+      "pixelorama": "gehen-vorne.pxo",
+      "idle_sheet": "ruhig-vorne.png",
+      "idle_pixelorama": "ruhig-vorne.pxo",
+      "alpha_bounds": [
+        86,
+        12,
+        171,
+        244
+      ]
+    },
+    "hinten": {
+      "sha256": "524e12343cdaf018ce69ab6ae56e1d077fd8d98082ec6a7382364e81d4d16f10",
+      "sheet": "gehen-hinten.png",
+      "pixelorama": "gehen-hinten.pxo",
+      "idle_sheet": "ruhig-hinten.png",
+      "idle_pixelorama": "ruhig-hinten.pxo",
+      "alpha_bounds": [
+        97,
+        12,
+        159,
+        244
+      ]
+    }
+  }
+}

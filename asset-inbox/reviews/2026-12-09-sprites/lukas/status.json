@@ -1,0 +1,40 @@
+{
+  "name": "lukas",
+  "status": "Neue Ansichten und Zyklen zur visuellen Abnahme",
+  "source_approval": "Arbeitskleidung und Identität 2026-11-17 abgenommen",
+  "frames": 24,
+  "frame_ms": 27,
+  "display_height_px": 145,
+  "stride_screen_px": 33.75,
+  "stride_source_px": 54,
+  "speed_screen_px_s": 52.08333333333333,
+  "method": "Imagegen nur für fehlende Richtungsposen; Bewegungsaufbau als Pixelorama-Dateien mit getrennten Beinen und Oberkörper",
+  "poses": {
+    "vorne": {
+      "sha256": "aed959e2c13d5c50503f5bde892512ac2cba1e4ec8c7a02d412b2d302fa6d0ab",
+      "sheet": "gehen-vorne.png",
+      "pixelorama": "gehen-vorne.pxo",
+      "idle_sheet": "ruhig-vorne.png",
+      "idle_pixelorama": "ruhig-vorne.pxo",
+      "alpha_bounds": [
+        97,
+        12,
+        160,
+        244
+      ]
+    },
+    "hinten": {
+      "sha256": "65be1588720f17bc25a4afd5855d42e0e4b5d0d3e439cb7d2956750c1d4ee970",
+      "sheet": "gehen-hinten.png",
+      "pixelorama": "gehen-hinten.pxo",
+      "idle_sheet": "ruhig-hinten.png",
+      "idle_pixelorama": "ruhig-hinten.pxo",
+      "alpha_bounds": [
+        97,
+        12,
+        158,
+        244
+      ]
+    }
+  }
+}

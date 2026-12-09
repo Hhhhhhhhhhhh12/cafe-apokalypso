@@ -1,0 +1,40 @@
+{
+  "name": "bohn",
+  "status": "Neue Ansichten und Zyklen zur visuellen Abnahme",
+  "source_approval": "Arbeitskleidung und Identität 2026-11-17 abgenommen",
+  "frames": 24,
+  "frame_ms": 42,
+  "display_height_px": 145,
+  "stride_screen_px": 20.0,
+  "stride_source_px": 32,
+  "speed_screen_px_s": 19.841269841269842,
+  "method": "Imagegen nur für fehlende Richtungsposen; Bewegungsaufbau als Pixelorama-Dateien mit getrennten Beinen und Oberkörper",
+  "poses": {
+    "vorne": {
+      "sha256": "e03d831f7dbacb1c4a5a7ea72c0087c55779c9b0f06cc87c9d96775297623ed8",
+      "sheet": "gehen-vorne.png",
+      "pixelorama": "gehen-vorne.pxo",
+      "idle_sheet": "ruhig-vorne.png",
+      "idle_pixelorama": "ruhig-vorne.pxo",
+      "alpha_bounds": [
+        81,
+        12,
+        175,
+        244
+      ]
+    },
+    "hinten": {
+      "sha256": "d641cb17cf411095636c5d5a697525e29cf6bde07daf54440ebec007485c86b5",
+      "sheet": "gehen-hinten.png",
+      "pixelorama": "gehen-hinten.pxo",
+      "idle_sheet": "ruhig-hinten.png",
+      "idle_pixelorama": "ruhig-hinten.pxo",
+      "alpha_bounds": [
+        93,
+        12,
+        163,
+        244
+      ]
+    }
+  }
+}

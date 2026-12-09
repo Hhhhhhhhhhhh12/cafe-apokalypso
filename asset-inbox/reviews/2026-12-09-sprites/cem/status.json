@@ -1,0 +1,40 @@
+{
+  "name": "cem",
+  "status": "Neue Ansichten und Zyklen zur visuellen Abnahme",
+  "source_approval": "Arbeitskleidung und Identität 2026-11-17 abgenommen",
+  "frames": 24,
+  "frame_ms": 34,
+  "display_height_px": 145,
+  "stride_screen_px": 26.25,
+  "stride_source_px": 42,
+  "speed_screen_px_s": 32.169117647058826,
+  "method": "Imagegen nur für fehlende Richtungsposen; Bewegungsaufbau als Pixelorama-Dateien mit getrennten Beinen und Oberkörper",
+  "poses": {
+    "vorne": {
+      "sha256": "d5c9ca6ab9a267308b6903ffc4dc0d9fb8239d7c816a8cfe510c56f4362b435c",
+      "sheet": "gehen-vorne.png",
+      "pixelorama": "gehen-vorne.pxo",
+      "idle_sheet": "ruhig-vorne.png",
+      "idle_pixelorama": "ruhig-vorne.pxo",
+      "alpha_bounds": [
+        76,
+        12,
+        181,
+        244
+      ]
+    },
+    "hinten": {
+      "sha256": "95fd4885178d2d877077e4b740c3e1d85afe5c1a277a98fc2dd377e7b367e05a",
+      "sheet": "gehen-hinten.png",
+      "pixelorama": "gehen-hinten.pxo",
+      "idle_sheet": "ruhig-hinten.png",
+      "idle_pixelorama": "ruhig-hinten.pxo",
+      "alpha_bounds": [
+        85,
+        12,
+        171,
+        244
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "mira",
+  "status": "Neue Ansichten und Zyklen zur visuellen Abnahme",
+  "source_approval": "Arbeitskleidung und Identität 2026-11-17 abgenommen",
+  "frames": 24,
+  "frame_ms": 31,
+  "display_height_px": 145,
+  "stride_screen_px": 30.0,
+  "stride_source_px": 48,
+  "speed_screen_px_s": 40.32258064516129,
+  "method": "Imagegen nur für fehlende Richtungsposen; Bewegungsaufbau als Pixelorama-Dateien mit getrennten Beinen und Oberkörper",
+  "poses": {
+    "vorne": {
+      "sha256": "328083e447b8d08ae7d1d5b46f60904a25d40c514754bfb51a2a5595efb54788",
+      "sheet": "gehen-vorne.png",
+      "pixelorama": "gehen-vorne.pxo",
+      "idle_sheet": "ruhig-vorne.png",
+      "idle_pixelorama": "ruhig-vorne.pxo",
+      "alpha_bounds": [
+        96,
+        12,
+        160,
+        244
+      ]
+    },
+    "hinten": {
+      "sha256": "4b46452070e3c6d5f84488267f67c96eb883fd48d936e07d0c8e0347d242e3ec",
+      "sheet": "gehen-hinten.png",
+      "pixelorama": "gehen-hinten.pxo",
+      "idle_sheet": "ruhig-hinten.png",
+      "idle_pixelorama": "ruhig-hinten.pxo",
+      "alpha_bounds": [
+        98,
+        12,
+        158,
+        244
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "nele-gast",
+  "status": "Neue Ansichten und Zyklen zur visuellen Abnahme",
+  "source_approval": "Arbeitskleidung und Identität 2026-11-17 abgenommen",
+  "frames": 24,
+  "frame_ms": 30,
+  "display_height_px": 145,
+  "stride_screen_px": 30.0,
+  "stride_source_px": 48,
+  "speed_screen_px_s": 41.66666666666667,
+  "method": "Imagegen nur für fehlende Richtungsposen; Bewegungsaufbau als Pixelorama-Dateien mit getrennten Beinen und Oberkörper",
+  "poses": {
+    "vorne": {
+      "sha256": "e22875b5d0417988312a8e1cb4da05a86569b2fb83972663828348a86ed2a7be",
+      "sheet": "gehen-vorne.png",
+      "pixelorama": "gehen-vorne.pxo",
+      "idle_sheet": "ruhig-vorne.png",
+      "idle_pixelorama": "ruhig-vorne.pxo",
+      "alpha_bounds": [
+        96,
+        12,
+        161,
+        244
+      ]
+    },
+    "hinten": {
+      "sha256": "e916f3521eca17ab42a27b4f3111e7aed0a1fae3dc45838598fe6d6d3c47817b",
+      "sheet": "gehen-hinten.png",
+      "pixelorama": "gehen-hinten.pxo",
+      "idle_sheet": "ruhig-hinten.png",
+      "idle_pixelorama": "ruhig-hinten.pxo",
+      "alpha_bounds": [
+        98,
+        12,
+        159,
+        244
+      ]
+    }
+  }
+}

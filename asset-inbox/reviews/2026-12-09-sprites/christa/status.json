@@ -1,0 +1,40 @@
+{
+  "name": "christa",
+  "status": "Neue Ansichten und Zyklen zur visuellen Abnahme",
+  "source_approval": "Arbeitskleidung und Identität 2026-11-17 abgenommen",
+  "frames": 24,
+  "frame_ms": 38,
+  "display_height_px": 145,
+  "stride_screen_px": 23.75,
+  "stride_source_px": 38,
+  "speed_screen_px_s": 26.041666666666664,
+  "method": "Imagegen nur für fehlende Richtungsposen; Bewegungsaufbau als Pixelorama-Dateien mit getrennten Beinen und Oberkörper",
+  "poses": {
+    "vorne": {
+      "sha256": "9e58449b240a53d2fa49b8d78de48e1e6c1ab7b1a5ae21f61dc143d0b7861472",
+      "sheet": "gehen-vorne.png",
+      "pixelorama": "gehen-vorne.pxo",
+      "idle_sheet": "ruhig-vorne.png",
+      "idle_pixelorama": "ruhig-vorne.pxo",
+      "alpha_bounds": [
+        87,
+        12,
+        169,
+        244
+      ]
+    },
+    "hinten": {
+      "sha256": "e64c90553b774056930a1b3430a43077a038d3cd7607520765b8caf3b25f1ef6",
+      "sheet": "gehen-hinten.png",
+      "pixelorama": "gehen-hinten.pxo",
+      "idle_sheet": "ruhig-hinten.png",
+      "idle_pixelorama": "ruhig-hinten.pxo",
+      "alpha_bounds": [
+        94,
+        12,
+        163,
+        244
+      ]
+    }
+  }
+}

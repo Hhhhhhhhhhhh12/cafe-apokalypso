@@ -1,0 +1,74 @@
+{
+  "nino": {
+    "top": 160,
+    "stride": 56,
+    "ms": 25,
+    "lift": 9
+  },
+  "nele": {
+    "top": 160,
+    "stride": 50,
+    "ms": 28,
+    "lift": 8
+  },
+  "fatou": {
+    "top": 140,
+    "stride": 52,
+    "ms": 28,
+    "lift": 8
+  },
+  "cem": {
+    "top": 145,
+    "stride": 42,
+    "ms": 34,
+    "lift": 6
+  },
+  "mira": {
+    "top": 140,
+    "stride": 48,
+    "ms": 31,
+    "lift": 8
+  },
+  "christa": {
+    "top": 145,
+    "stride": 38,
+    "ms": 38,
+    "lift": 5
+  },
+  "nele-gast": {
+    "top": 150,
+    "stride": 48,
+    "ms": 30,
+    "lift": 7
+  },
+  "lukas": {
+    "top": 152,
+    "stride": 54,
+    "ms": 27,
+    "lift": 8
+  },
+  "bohn": {
+    "top": 146,
+    "stride": 32,
+    "ms": 42,
+    "lift": 4
+  },
+  "grau": {
+    "top": 155,
+    "stride": 40,
+    "ms": 37,
+    "lift": 6
+  },
+  "meda": {
+    "top": 200,
+    "stride": 28,
+    "ms": 38,
+    "lift": 3
+  },
+  "roter-regenschirm": {
+    "top": 198,
+    "stride": 26,
+    "ms": 42,
+    "lift": 3
+  }
+}

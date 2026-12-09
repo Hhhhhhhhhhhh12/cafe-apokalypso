@@ -1,0 +1,40 @@
+{
+  "name": "fatou",
+  "status": "Neue Ansichten und Zyklen zur visuellen Abnahme",
+  "source_approval": "Arbeitskleidung und Identität 2026-11-17 abgenommen",
+  "frames": 24,
+  "frame_ms": 28,
+  "display_height_px": 145,
+  "stride_screen_px": 32.5,
+  "stride_source_px": 52,
+  "speed_screen_px_s": 48.363095238095234,
+  "method": "Imagegen nur für fehlende Richtungsposen; Bewegungsaufbau als Pixelorama-Dateien mit getrennten Beinen und Oberkörper",
+  "poses": {
+    "vorne": {
+      "sha256": "5105d11da2fee4e67965541bb3ddf18570ddcc51a3d06d7add793812799ac8b3",
+      "sheet": "gehen-vorne.png",
+      "pixelorama": "gehen-vorne.pxo",
+      "idle_sheet": "ruhig-vorne.png",
+      "idle_pixelorama": "ruhig-vorne.pxo",
+      "alpha_bounds": [
+        95,
+        12,
+        162,
+        244
+      ]
+    },
+    "hinten": {
+      "sha256": "fc36014d6e29fd55a8f47e43716b6e0e751a6dd64e9c5a60468357ce6d751210",
+      "sheet": "gehen-hinten.png",
+      "pixelorama": "gehen-hinten.pxo",
+      "idle_sheet": "ruhig-hinten.png",
+      "idle_pixelorama": "ruhig-hinten.pxo",
+      "alpha_bounds": [
+        98,
+        12,
+        159,
+        244
+      ]
+    }
+  }
+}
