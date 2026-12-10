@@ -5,13 +5,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../src/app/App";
 import * as gameState from "../src/game/engine/gameState";
 import { createFreshRunState, createInitialGameState } from "../src/game/engine/gameState";
-import { PREVIOUS_SAVE_KEY, SAVE_KEY } from "../src/game/engine/save";
+import {
+  BOHN_APPEARANCE_KEY, BOOT_ACK_KEY, DISPLAY_OPTIONS_KEY, PREVIOUS_SAVE_KEY, SAVE_KEY
+} from "../src/game/engine/save";
 import type { GameState } from "../src/game/types/game";
 
-const BOOT_KEY = "cafe-apokalypso.booted.v1";
 const LEGACY_KEY = "cafe-apokalypso.save.v3";
 
 const scrollIntoViewDescriptor = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
+const showModalDescriptor = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, "showModal");
 
 let root: Root;
 let container: HTMLDivElement;
@@ -20,7 +22,11 @@ beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
-  localStorage.setItem(BOOT_KEY, "1");
+  Object.defineProperty(HTMLDialogElement.prototype, "showModal", {
+    configurable: true,
+    value(this: HTMLDialogElement) { this.setAttribute("open", ""); }
+  });
+  localStorage.setItem(BOOT_ACK_KEY, "1");
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -35,6 +41,11 @@ afterEach(() => {
     Object.defineProperty(Element.prototype, "scrollIntoView", scrollIntoViewDescriptor);
   } else {
     Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+  }
+  if (showModalDescriptor) {
+    Object.defineProperty(HTMLDialogElement.prototype, "showModal", showModalDescriptor);
+  } else {
+    Reflect.deleteProperty(HTMLDialogElement.prototype, "showModal");
   }
   localStorage.clear();
 });
@@ -54,6 +65,13 @@ function clickButton(label: string) {
     .find((item) => item.textContent?.trim() === label || item.getAttribute("aria-label") === label);
   if (!button || button.disabled) throw new Error(`Missing or disabled button: ${label}`);
   act(() => button.click());
+}
+
+function openPrivacy() {
+  const options = container.querySelector<HTMLButtonElement>(".options-menu__button")!;
+  act(() => options.click());
+  clickButton("Privacy");
+  expect(container.querySelector("dialog[open]")).not.toBeNull();
 }
 
 describe("protecting a save that failed to load", () => {
@@ -102,10 +120,94 @@ describe("protecting a save that failed to load", () => {
     expect(localStorage.getItem(SAVE_KEY)).toBe(originalSave);
   });
 
-  it("starts autosaving normally when no save exists", () => {
+  it("starts autosaving on play when no save exists", () => {
     renderApp();
     expect(container.textContent).not.toContain("could not be loaded");
-    expect(JSON.parse(localStorage.getItem(SAVE_KEY)!)).toEqual(createFreshRunState());
+    expect(localStorage.getItem(SAVE_KEY)).toBeNull();
+
+    clickButton("Set up counter");
+    const purchase = container.querySelector<HTMLButtonElement>(".opening-equipment button");
+    if (!purchase) throw new Error("Missing equipment purchase button");
+    act(() => purchase.click());
+
+    expect(JSON.parse(localStorage.getItem(SAVE_KEY)!).equipment).not.toEqual(createFreshRunState().equipment);
+  });
+});
+
+describe("privacy controls", () => {
+  it("writes display options only after an explicit change", () => {
+    renderApp();
+    expect(localStorage.getItem(DISPLAY_OPTIONS_KEY)).toBeNull();
+
+    const options = container.querySelector<HTMLButtonElement>(".options-menu__button")!;
+    act(() => options.click());
+    expect(localStorage.getItem(DISPLAY_OPTIONS_KEY)).toBeNull();
+
+    const toggle = container.querySelector<HTMLInputElement>(".options-menu__toggle-input")!;
+    act(() => toggle.click());
+    expect(JSON.parse(localStorage.getItem(DISPLAY_OPTIONS_KEY)!)).toEqual({ colourblindMode: true });
+
+    remountApp();
+    expect(document.documentElement.classList.contains("cafe-colorblind-mode")).toBe(true);
+  });
+
+  it("requires confirmation and clears all game keys without clearing other local data", () => {
+    const olderKeys = ["cafe-apokalypso.save.v1", "cafe-apokalypso.save.v2", LEGACY_KEY];
+    const oldSave = JSON.stringify({ ...createInitialGameState(), day: 3 });
+    const gameKeys = [SAVE_KEY, PREVIOUS_SAVE_KEY, BOOT_ACK_KEY, DISPLAY_OPTIONS_KEY,
+      BOHN_APPEARANCE_KEY, ...olderKeys];
+    for (const key of olderKeys) localStorage.setItem(key, "old save");
+    localStorage.setItem(SAVE_KEY, oldSave);
+    localStorage.setItem(PREVIOUS_SAVE_KEY, oldSave);
+    localStorage.setItem(DISPLAY_OPTIONS_KEY, '{"largeText":true}');
+    localStorage.setItem(BOHN_APPEARANCE_KEY, "1");
+    localStorage.setItem("cafe-apokalypso.artreview.v1", "separate review data");
+    localStorage.setItem("another-app", "keep");
+    renderApp();
+
+    openPrivacy();
+    clickButton("Lokale Spieldaten löschen");
+    clickButton("Abbrechen");
+    expect(localStorage.getItem(SAVE_KEY)).toBe(oldSave);
+
+    clickButton("Lokale Spieldaten löschen");
+    clickButton("Jetzt löschen");
+
+    expect(gameKeys.map((key) => localStorage.getItem(key))).toEqual(gameKeys.map(() => null));
+    expect(localStorage.getItem("cafe-apokalypso.artreview.v1")).toBe("separate review data");
+    expect(localStorage.getItem("another-app")).toBe("keep");
+    expect(document.documentElement.classList.contains("cafe-text-large")).toBe(false);
+    expect(container.textContent).toContain("Die lokalen Spieldaten wurden gelöscht.");
+
+    remountApp();
+    expect(container.querySelector(".intro-cinema")).not.toBeNull();
+    expect(gameKeys.map((key) => localStorage.getItem(key))).toEqual(gameKeys.map(() => null));
+  });
+
+  it("reports partial deletion and makes it possible to retry without resaving", () => {
+    const previous = JSON.stringify(createInitialGameState());
+    localStorage.setItem(PREVIOUS_SAVE_KEY, previous);
+    renderApp();
+    const realRemove = Storage.prototype.removeItem;
+    const remove = vi.spyOn(Storage.prototype, "removeItem").mockImplementation(function (this: Storage, key) {
+      if (key === PREVIOUS_SAVE_KEY) throw new Error("read-only previous save");
+      realRemove.call(this, key);
+    });
+
+    openPrivacy();
+    clickButton("Lokale Spieldaten löschen");
+    clickButton("Jetzt löschen");
+
+    expect(container.textContent).toContain("möglicherweise nicht gelöscht");
+    expect(localStorage.getItem(PREVIOUS_SAVE_KEY)).toBe(previous);
+    expect(localStorage.getItem(SAVE_KEY)).toBeNull();
+
+    remove.mockRestore();
+    clickButton("Lokale Spieldaten löschen");
+    clickButton("Jetzt löschen");
+    expect(localStorage.getItem(PREVIOUS_SAVE_KEY)).toBeNull();
+    expect(localStorage.getItem(SAVE_KEY)).toBeNull();
+    expect(container.textContent).toContain("Die lokalen Spieldaten wurden gelöscht.");
   });
 });
 
@@ -155,7 +257,7 @@ describe("restarting a week safely", () => {
     setItem.mockImplementationOnce(function (this: Storage, key: string, value: string) {
       expect(key).toBe(SAVE_KEY);
       expect(localStorage.getItem(LEGACY_KEY)).toBe("old save");
-      expect(localStorage.getItem(BOOT_KEY)).toBe("1");
+      expect(localStorage.getItem(BOOT_ACK_KEY)).toBe("1");
       if (action) expect(container.textContent).toContain(label);
       write.call(this, key, value);
     });
@@ -164,7 +266,7 @@ describe("restarting a week safely", () => {
     expect(setItem).toHaveBeenCalledTimes(1);
     expect(removeItem).not.toHaveBeenCalledWith(SAVE_KEY);
     expect(localStorage.getItem(LEGACY_KEY)).toBeNull();
-    expect(localStorage.getItem(BOOT_KEY)).toBeNull();
+    expect(localStorage.getItem(BOOT_ACK_KEY)).toBeNull();
     expect(JSON.parse(localStorage.getItem(SAVE_KEY)!)).toEqual(createFreshRunState());
 
     remountApp();
@@ -190,7 +292,7 @@ describe("restarting a week safely", () => {
     expect(removeItem).not.toHaveBeenCalled();
     expect(localStorage.getItem(SAVE_KEY)).toBe(raw);
     expect(localStorage.getItem(LEGACY_KEY)).toBe("old save");
-    expect(localStorage.getItem(BOOT_KEY)).toBe("1");
+    expect(localStorage.getItem(BOOT_ACK_KEY)).toBe("1");
 
     clickButton("Set up counter");
     const purchase = container.querySelector<HTMLButtonElement>(".opening-equipment button");

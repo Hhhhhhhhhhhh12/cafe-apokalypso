@@ -13,11 +13,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        // Main game shell plus standalone reference/tooling pages.
-        // Paths are resolved relative to the Vite project root.
+        // The review board is served by Vite during local development.
         main: "index.html",
-        lookbook: "lookbook.html",
-        artreview: "artreview.html"
+        lookbook: "lookbook.html"
       }
     }
   },

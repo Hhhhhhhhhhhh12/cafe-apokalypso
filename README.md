@@ -125,6 +125,20 @@ npm run build
 
 The current app includes setup, open-café, and closing phases across Days 1–7; progressive management and story unlocks; local save and reset flows; and a clear end-of-week handoff. Visual presentation and game balance remain in development.
 
+## Privacy
+
+The public privacy notice is available at the demo URL with `?privacy` appended.
+The intro and the game's display menu also open a notice, including in the offline
+iPad app. The notice can clear current and older local game data in one action.
+
+The local Vite server serves `/cafe-apokalypso/artreview.html` for art review.
+The production web build includes the game and the lookbook.
+
+The notice names the operator. A public contact for privacy requests has yet to be
+provided. Confirm the hosting arrangements and retention information before
+publishing the notice. For an App Store release, use the public notice URL in
+App Store Connect and verify the privacy answers against the packaged app.
+
 ## Documentation
 
 New here? Start with [`docs/ONBOARDING.md`](docs/ONBOARDING.md) — a 15-minute overview to get playing and developing.
