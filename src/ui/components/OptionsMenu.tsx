@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type Ref } from "react";
+import { DISPLAY_OPTIONS_KEY, getBrowserStorage, type StorageLike } from "../../game/engine/save";
 
 /**
  * Display & Accessibility options menu.
@@ -6,8 +7,6 @@ import { useEffect, useId, useRef, useState, type Ref } from "react";
  * Active toggles: Colourblind-friendly palette (#68), Larger text (#128).
  * Passive status: Reduced motion (already honoured by prefers-reduced-motion).
  */
-const OPTIONS_STORAGE_KEY = "cafe-apokalypso.options.v1";
-
 interface StoredOptions {
   colourblindMode?: boolean;
   largeText?: boolean;
@@ -48,33 +47,46 @@ const OPTIONS: readonly Option[] = [
   }
 ];
 
-function loadOptions(): StoredOptions {
+function loadOptions(storage: StorageLike | null): StoredOptions {
   try {
-    const stored = localStorage.getItem(OPTIONS_STORAGE_KEY);
-    return stored ? JSON.parse(stored) : {};
+    const stored = storage?.getItem(DISPLAY_OPTIONS_KEY);
+    const parsed: unknown = stored ? JSON.parse(stored) : null;
+    if (!parsed || typeof parsed !== "object") return {};
+    const options = parsed as StoredOptions;
+    return {
+      colourblindMode: options.colourblindMode === true,
+      largeText: options.largeText === true
+    };
   } catch {
     return {};
   }
 }
 
-function saveOptions(opts: StoredOptions): void {
+function saveOptions(storage: StorageLike | null, opts: StoredOptions): void {
   try {
-    localStorage.setItem(OPTIONS_STORAGE_KEY, JSON.stringify(opts));
-  } catch (e) {
-    console.warn("Failed to save options:", e);
+    storage?.setItem(DISPLAY_OPTIONS_KEY, JSON.stringify(opts));
+  } catch {
+    // The chosen display options still apply to this session.
   }
 }
 
-export function OptionsMenu({ defaultOpen = false, panelRef }: { defaultOpen?: boolean; panelRef?: Ref<HTMLDivElement> }) {
+export function OptionsMenu({
+  defaultOpen = false,
+  panelRef,
+  storage = getBrowserStorage(),
+  onOpenPrivacy
+}: {
+  defaultOpen?: boolean;
+  panelRef?: Ref<HTMLDivElement>;
+  storage?: StorageLike | null;
+  onOpenPrivacy?: () => void;
+}) {
   const [open, setOpen] = useState(defaultOpen);
-  // Lazy initializer: loadOptions() is try/catch-safe even where localStorage
-  // is unavailable (static server render), so no load-on-mount effect needed.
-  const [settings, setSettings] = useState<StoredOptions>(loadOptions);
+  const [settings, setSettings] = useState<StoredOptions>(() => loadOptions(storage));
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
   const idPrefix = useId();
 
-  // Sync root classes with the settings, persist changes.
   useEffect(() => {
     for (const [key, className] of Object.entries(TOGGLE_ROOT_CLASS)) {
       document.documentElement.classList.toggle(
@@ -82,8 +94,20 @@ export function OptionsMenu({ defaultOpen = false, panelRef }: { defaultOpen?: b
         Boolean(settings[key as ToggleKey])
       );
     }
-    saveOptions(settings);
+    return () => document.documentElement.classList.remove(...Object.values(TOGGLE_ROOT_CLASS));
   }, [settings]);
+
+  function changeOption(key: ToggleKey, checked: boolean) {
+    const next = { ...settings, [key]: checked };
+    setSettings(next);
+    saveOptions(storage, next);
+  }
+
+  function openPrivacy() {
+    setOpen(false);
+    buttonRef.current?.focus();
+    onOpenPrivacy?.();
+  }
 
   // Esc closes the panel and returns focus to the trigger.
   useEffect(() => {
@@ -134,9 +158,7 @@ export function OptionsMenu({ defaultOpen = false, panelRef }: { defaultOpen?: b
                         id={checkboxId}
                         type="checkbox"
                         checked={Boolean(settings[key])}
-                        onChange={() =>
-                          setSettings((prev) => ({ ...prev, [key]: !prev[key] }))
-                        }
+                        onChange={(event) => changeOption(key, event.target.checked)}
                         className="options-menu__toggle-input"
                       />
                       <span className="options-menu__toggle-label">{option.label}</span>
@@ -158,6 +180,11 @@ export function OptionsMenu({ defaultOpen = false, panelRef }: { defaultOpen?: b
               );
             })}
           </ul>
+          {onOpenPrivacy ? (
+            <button type="button" className="options-menu__privacy" onClick={openPrivacy}>
+              Privacy
+            </button>
+          ) : null}
         </div>
       ) : null}
     </div>

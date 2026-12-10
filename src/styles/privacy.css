@@ -1,0 +1,72 @@
+.privacy-notice {
+  max-inline-size: 41rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 2px solid #5c4037;
+  border-radius: 12px;
+  background: #fff8ed;
+  color: #211814;
+}
+
+.privacy-notice--page {
+  margin: clamp(1rem, 6vh, 3.5rem) auto;
+  inline-size: calc(100% - 2rem);
+}
+
+.privacy-notice--page h1 {
+  max-inline-size: none;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.privacy-notice--dialog {
+  inline-size: calc(100% - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  overflow: auto;
+}
+
+.privacy-notice--dialog::backdrop {
+  background: rgb(26 18 14 / 72%);
+}
+
+.privacy-notice__header,
+.privacy-notice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.privacy-notice__header {
+  justify-content: space-between;
+}
+
+.privacy-notice p {
+  margin: 0.65rem 0 1rem;
+}
+
+.privacy-notice section {
+  margin-block-start: 1.25rem;
+}
+
+.privacy-notice a {
+  color: #6c2826;
+  text-underline-offset: 0.18em;
+}
+
+.privacy-notice a:focus-visible {
+  outline: 3px solid #16606c;
+  outline-offset: 3px;
+}
+
+.privacy-notice [role="status"]:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+.options-menu__privacy {
+  margin-top: 0.75rem;
+}
+
+.intro-cinema__privacy {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+}

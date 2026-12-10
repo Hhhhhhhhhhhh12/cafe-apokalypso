@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { StorageLike } from "../../game/engine/save";
+import { BOHN_APPEARANCE_KEY, type StorageLike } from "../../game/engine/save";
 import matureSeated from "../../../assets/sprites/guests/placeholder-guest-bohn-mature-seated.png";
 import greyTemplesSeated from "../../../assets/sprites/guests/placeholder-guest-bohn-grey-temples-seated.png";
 import silverSeated from "../../../assets/sprites/guests/placeholder-guest-bohn-silver-seated.png";
@@ -16,12 +16,11 @@ const appearances = [
   { seated: matureSeated, standing: matureStanding },
 ] as const;
 
-const STORAGE_KEY = "cafe-apokalypso.bohn-appearance.v1";
 const nextAppearance = (index: number) => (index + 1) % appearances.length;
 
 function initialAppearance(storage: StorageLike | null): number {
   try {
-    const previous = storage?.getItem(STORAGE_KEY);
+    const previous = storage?.getItem(BOHN_APPEARANCE_KEY);
     const index = appearances.findIndex((_, candidate) => String(candidate) === previous);
     return nextAppearance(index);
   } catch {
@@ -44,7 +43,7 @@ export function useBohnAppearance(storage: StorageLike | null, occluder: HTMLEle
       return;
     }
     try {
-      storage?.setItem(STORAGE_KEY, String(currentIndex.current));
+      storage?.setItem(BOHN_APPEARANCE_KEY, String(currentIndex.current));
     } catch {
       // Appearance still changes within this session if storage is unavailable.
     }

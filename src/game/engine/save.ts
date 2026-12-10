@@ -5,11 +5,15 @@ import type { GameState } from "../types/game";
 
 export const SAVE_KEY = "cafe-apokalypso.save.v5";
 export const PREVIOUS_SAVE_KEY = "cafe-apokalypso.save.v4";
+export const BOOT_ACK_KEY = "cafe-apokalypso.booted.v1";
+export const DISPLAY_OPTIONS_KEY = "cafe-apokalypso.options.v1";
+export const BOHN_APPEARANCE_KEY = "cafe-apokalypso.bohn-appearance.v1";
 const LEGACY_SAVE_KEYS = [
   "cafe-apokalypso.save.v1",
   "cafe-apokalypso.save.v2",
   "cafe-apokalypso.save.v3"
 ];
+const GAME_SAVE_KEYS = [SAVE_KEY, PREVIOUS_SAVE_KEY, ...LEGACY_SAVE_KEYS];
 
 export type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
@@ -126,14 +130,23 @@ export function saveGameState(
 }
 
 export function resetSavedGameState(storage: StorageLike): StorageMutationResult {
-  return removeSaveKeys(storage, [SAVE_KEY, PREVIOUS_SAVE_KEY, ...LEGACY_SAVE_KEYS]);
+  return removeStorageKeys(storage, GAME_SAVE_KEYS);
+}
+
+export function deleteLocalGameData(storage: StorageLike): StorageMutationResult {
+  return removeStorageKeys(storage, [
+    ...GAME_SAVE_KEYS,
+    BOOT_ACK_KEY,
+    DISPLAY_OPTIONS_KEY,
+    BOHN_APPEARANCE_KEY
+  ]);
 }
 
 export function clearLegacySaves(storage: StorageLike): StorageMutationResult {
-  return removeSaveKeys(storage, LEGACY_SAVE_KEYS);
+  return removeStorageKeys(storage, LEGACY_SAVE_KEYS);
 }
 
-function removeSaveKeys(storage: StorageLike, keys: readonly string[]): StorageMutationResult {
+function removeStorageKeys(storage: StorageLike, keys: readonly string[]): StorageMutationResult {
   const failedKeys: string[] = [];
 
   for (const key of keys) {

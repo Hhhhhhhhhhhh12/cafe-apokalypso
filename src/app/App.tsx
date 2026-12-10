@@ -3,11 +3,14 @@ import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { gameReducer } from "../game/engine/reducer";
 import { createFreshRunState } from "../game/engine/gameState";
 import {
+  BOOT_ACK_KEY,
   clearLegacySaves,
+  deleteLocalGameData,
   getBrowserStorage,
   preserveRejectedPreviousSave,
   readGameSave,
   saveGameState,
+  type GameLoadResult,
   type StorageLike
 } from "../game/engine/save";
 import type { GameState } from "../game/types/game";
@@ -18,6 +21,7 @@ import { ActionPanel } from "../ui/components/ActionPanel";
 import { CafePlaceholder } from "../ui/cafe/CafePlaceholder";
 import { IntroSequence } from "../ui/components/IntroSequence";
 import { OptionsMenu } from "../ui/components/OptionsMenu";
+import { PrivacyDialog, type DeletionStatus } from "../ui/components/PrivacyNotice";
 import { StorageStatusMessage } from "../ui/components/StorageStatusMessage";
 import {
   resolveStorageStatusAfterSave,
@@ -25,9 +29,6 @@ import {
 } from "../ui/components/storageStatus";
 import { DayProgressPanel } from "../ui/panels/DayProgressPanel";
 import { ResourceHud } from "../ui/panels/ResourceHud";
-
-/** localStorage flag (separate from the game save) marking the boot splash acknowledged. */
-const BOOT_ACK_KEY = "cafe-apokalypso.booted.v1";
 
 function readBootAck(storage: StorageLike | null): boolean {
   if (!storage) {
@@ -43,9 +44,69 @@ function readBootAck(storage: StorageLike | null): boolean {
 export function App() {
   const isArcanaPreview = typeof window !== "undefined" &&
     new URLSearchParams(window.location?.search).get("intro") === "arcana";
+  const isOfflineApp = typeof window !== "undefined" && window.location?.protocol === "cafe-offline:";
   const storage = useMemo(() => isArcanaPreview ? null : getBrowserStorage(), [isArcanaPreview]);
+  const [session, setSession] = useState(0);
+  const [deletionStatus, setDeletionStatus] = useState<DeletionStatus | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const deletionChannel = useRef<BroadcastChannel>(null);
+
+  useEffect(() => {
+    if (!storage || isOfflineApp || typeof window.BroadcastChannel !== "function") return;
+    const channel = new window.BroadcastChannel("cafe-apokalypso.game-data");
+    deletionChannel.current = channel;
+    channel.onmessage = (event: MessageEvent<unknown>) => {
+      if (event.data === "deleted") {
+        setDeletionStatus("deleted");
+        setSession((current) => current + 1);
+      }
+    };
+    return () => {
+      deletionChannel.current = null;
+      channel.close();
+    };
+  }, [storage, isOfflineApp]);
+
+  function deleteGameData() {
+    if (!storage) {
+      setDeletionStatus("unavailable");
+      return;
+    }
+
+    const result = deleteLocalGameData(storage);
+    setDeletionStatus(result.ok ? "deleted" : "failed");
+    setSession((current) => current + 1);
+    if (result.ok) deletionChannel.current?.postMessage("deleted");
+  }
+
+  return (
+    <>
+      <GameSession
+        key={session}
+        storage={deletionStatus === "failed" ? null : storage}
+        startFresh={session > 0}
+        isArcanaPreview={isArcanaPreview}
+        onOpenPrivacy={() => dialogRef.current?.showModal()}
+      />
+      {!isArcanaPreview && (
+        <PrivacyDialog dialogRef={dialogRef} showHosting={!isOfflineApp}
+          status={deletionStatus} onDelete={deleteGameData} />
+      )}
+    </>
+  );
+}
+
+function GameSession({ storage, startFresh, isArcanaPreview, onOpenPrivacy }: {
+  storage: StorageLike | null;
+  startFresh: boolean;
+  isArcanaPreview: boolean;
+  onOpenPrivacy: () => void;
+}) {
   const [optionsPanel, setOptionsPanel] = useState<HTMLDivElement | null>(null);
-  const [initialSave] = useState(() => storage ? readGameSave(storage) : null);
+  const [initialSave] = useState<GameLoadResult | null>(() => {
+    if (!storage) return null;
+    return startFresh ? { status: "missing" } : readGameSave(storage);
+  });
   const [storageStatus, setStorageStatus] = useState<StorageStatusKind | null>(() => {
     if (!initialSave) return "unavailable";
     if (initialSave.status !== "load-failed") return null;
@@ -54,8 +115,8 @@ export function App() {
   const [gameState, dispatch] = useReducer(gameReducer, initialSave, (save) =>
     save?.status === "loaded" ? save.state : createFreshRunState()
   );
-  // A confirmed reset saves this exact state before dispatching it.
-  const savedResetStateRef = useRef<GameState | null>(null);
+  // Skip the untouched default state and states already written by this session.
+  const lastSavedState = useRef<GameState | null>(initialSave?.status === "loaded" ? null : gameState);
 
   const canAutoSave = storageStatus !== "load-failed" &&
     storageStatus !== "previous-save-unprotected" && storageStatus !== "protected-reset-failed";
@@ -75,9 +136,9 @@ export function App() {
   }, [initialSave, storage]);
 
   useEffect(() => {
-    if (storage && canAutoSave && gameState !== savedResetStateRef.current) {
-      savedResetStateRef.current = null;
+    if (storage && canAutoSave && gameState !== lastSavedState.current) {
       const result = saveGameState(gameState, storage);
+      if (result.ok) lastSavedState.current = gameState;
       setStorageStatus((currentStatus) => resolveStorageStatusAfterSave(currentStatus, result.ok));
     }
   }, [gameState, storage, canAutoSave]);
@@ -113,7 +174,7 @@ export function App() {
     !gameState.demoComplete &&
     !gameState.cafeClosed &&
     gameState.dayManagement.customersServed === 0;
-  const [bootAcknowledged, setBootAcknowledged] = useState(() => readBootAck(storage));
+  const [bootAcknowledged, setBootAcknowledged] = useState(() => !startFresh && readBootAck(storage));
   const showBoot = isFreshDayOne && !bootAcknowledged;
 
   function dismissBoot() {
@@ -141,7 +202,7 @@ export function App() {
         setStorageStatus(canAutoSave ? "reset-failed" : "protected-reset-failed");
         return;
       }
-      savedResetStateRef.current = freshState;
+      lastSavedState.current = freshState;
 
       let cleanupFailed = !clearLegacySaves(storage).ok;
       try {
@@ -165,6 +226,7 @@ export function App() {
       <main className="app-shell">
         <IntroSequence
           onComplete={dismissBoot}
+          onOpenPrivacy={isArcanaPreview ? undefined : onOpenPrivacy}
           notice={!isArcanaPreview && storageStatus
             ? <StorageStatusMessage status={storageStatus} />
             : undefined}
@@ -190,7 +252,8 @@ export function App() {
             <strong>Day {gameState.day}</strong>
             <span>{gameState.phaseLabel}</span>
           </div>
-          <OptionsMenu panelRef={setOptionsPanel} />
+          <OptionsMenu panelRef={setOptionsPanel} storage={storage}
+            onOpenPrivacy={isArcanaPreview ? undefined : onOpenPrivacy} />
         </div>
       </header>
 

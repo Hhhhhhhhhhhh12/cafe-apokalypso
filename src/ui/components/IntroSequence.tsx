@@ -11,6 +11,7 @@ interface IntroSequenceProps {
   children?: ReactNode;
   notice?: ReactNode;
   onComplete: () => void;
+  onOpenPrivacy?: () => void;
 }
 
 const OPENING_MS = 2100;
@@ -39,7 +40,7 @@ const PHASE_LAYERS = [
   ["fleeing", "is-fleeing"], ["snap", "is-snapping"],
 ] as const;
 
-function IntroIcon({ kind }: { kind: "play" | "pause" | "next" | "replay" | "enter" | "close" }) {
+function IntroIcon({ kind }: { kind: "play" | "pause" | "next" | "replay" | "enter" | "close" | "privacy" }) {
   const paths = {
     play: "M8 5l11 7-11 7Z",
     pause: "M8 5v14M16 5v14",
@@ -47,6 +48,7 @@ function IntroIcon({ kind }: { kind: "play" | "pause" | "next" | "replay" | "ent
     replay: "M4 10a8 8 0 1 1 1 8M4 4v6h6",
     enter: "M13 3h7v18h-7M3 12h12M10 7l5 5-5 5",
     close: "M6 6l12 12M18 6 6 18",
+    privacy: "M12 3l7 3v6c0 3.5-2.7 6.5-7 9-4.3-2.5-7-5.5-7-9V6l7-3ZM12 10v5M12 8h.01",
   };
   return <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
     strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
@@ -120,7 +122,7 @@ function initialReducedMotion() {
 }
 
 /** Isolated animated opening; the actual café only becomes interactive on handoff. */
-export function IntroSequence({ children, notice, onComplete }: IntroSequenceProps) {
+export function IntroSequence({ children, notice, onComplete, onOpenPrivacy }: IntroSequenceProps) {
   const [beatIndex, setBeatIndex] = useState(0);
   const [assetsReady, setAssetsReady] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -203,7 +205,7 @@ export function IntroSequence({ children, notice, onComplete }: IntroSequencePro
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && !document.querySelector("dialog[open]")) {
         event.preventDefault();
         complete();
       }
@@ -281,6 +283,12 @@ export function IntroSequence({ children, notice, onComplete }: IntroSequencePro
             </button> : null}
         </div>
       </div>
+      {onOpenPrivacy && (
+        <button type="button" className="intro-cinema__privacy intro-cinema__secondary intro-cinema__icon"
+          onClick={onOpenPrivacy} aria-label="Datenschutz" title="Datenschutz">
+          <IntroIcon kind="privacy" />
+        </button>
+      )}
       <button type="button" className="intro-cinema__skip intro-cinema__icon" onClick={complete}
         aria-label="Intro überspringen" title="Intro überspringen" autoFocus><IntroIcon kind="close" /></button>
     </div>
