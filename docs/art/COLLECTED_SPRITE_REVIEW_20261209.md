@@ -1,6 +1,6 @@
 # Gesammelte Sprite-Abnahme · 9. Dezember 2026
 
-Status: Dateiübernahme und Anpassung der Laufzeit-Anbindung an Raum A am 9. Dezember vom Nutzer freigegeben. GitHub-Push und neue visuelle Abnahme getrennt offen.
+Status: Dateiübernahme und Anpassung der Laufzeit-Anbindung an Raum A am 9. Dezember vom Nutzer freigegeben. Grafikstand `c31e080` nach ausdrücklichem „mach“ auf GitHub-main übertragen und dort bestätigt; neue visuelle Abnahme getrennt offen.
 
 Die Ansicht `asset-inbox/reviews/2026-12-09-sprites/index.html` zeigt 15 Figuren
 im abgenommenen Café. Sie enthält 13 Abnahmegegenstände: Janas Größe und zwölf
@@ -156,3 +156,31 @@ in `tools/process_props.py` hinzu. Sie wurde per Fast-forward erhalten; der
 geprüfte Runtime-Diff blieb dabei unverändert. Kein Konflikt mit Spielcode,
 Grafiken oder Dokumentation. Die neue Integration bleibt lokal; der separate
 GitHub-Push ist weiterhin nicht freigegeben.
+
+
+## CI-Korrektur · 10. Dezember 2026
+
+Der Nutzer beauftragte nach der CI-Statusprüfung die Behebung und erneute
+CI-Bestätigung. Der Push des Grafikstands `c31e080` am 9. Dezember war bereits
+ausdrücklich freigegeben und erfolgreich; die früheren offenen Push-Vermerke
+oben beschreiben den damaligen Zwischenstand.
+
+CI-Lauf [48310707982](https://github.com/Hhhhhhhhhhhh12/cafe-apokalypso/actions/runs/48310707982)
+auf `c31e080`: Docs health bestanden; App CI beim Lint mit 47 Fehlern in
+`review.js` abgebrochen. Ursache: Browser-Globals waren bislang nur für
+TypeScript-Dateien konfiguriert, dazu zwei unkommentierte leere Catch-Blöcke.
+Typprüfung, Tests und Build wurden in diesem Lauf übersprungen.
+
+Korrektur: Browser-Globals ausschließlich für diese eigenständige Vorschau
+konfigurieren und den unveränderten Speicher-Fallback kommentieren. Keine
+Änderung an Spielregeln, Sprites, Animationen oder Vorschauverhalten. Lokaler
+Prüfumfang: ESLint auf Konfiguration und Vorschau sowie JavaScript-Syntax;
+maximal eine Minute je Lauf, im Restbudget des Grafikpakets. Die vollständige
+GitHub-CI ist der anschließend beauftragte Abschlussnachweis. Neue visuelle
+Abnahme und native Pixelorama-Sichtprüfung bleiben weiterhin offen und sind
+von diesem technischen CI-Abschluss getrennt.
+
+Lokaler Abschluss auf `c31e080` plus Korrektur: JavaScript-Syntax bestanden
+(0,038 s), ESLint der beiden betroffenen Dateien bestanden (1,164 s), zusammen
+1,203 s. Die temporäre Modulverknüpfung wurde entfernt. Keine zusätzlichen
+Spieltests, Browserläufe oder lokalen Builds.

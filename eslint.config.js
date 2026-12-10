@@ -29,6 +29,13 @@ export default tseslint.config(
     }
   },
   {
+    // The standalone sprite review runs in a browser, outside the TypeScript app.
+    files: ["asset-inbox/reviews/2026-12-09-sprites/review.js"],
+    languageOptions: {
+      globals: globals.browser
+    }
+  },
+  {
     // Tests and Node-side config run in a Node environment.
     files: ["tests/**/*.{ts,tsx}", "*.config.{ts,js}"],
     languageOptions: {
