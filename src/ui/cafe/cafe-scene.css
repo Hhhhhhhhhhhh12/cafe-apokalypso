@@ -178,7 +178,7 @@
 }
 
 @media (orientation: landscape) and (min-width: 761px) and (max-height: 900px) {
-  .cafe-stage > .cafe-scene-frame {
+  .cafe-stage .shift-layout--inactive > .cafe-scene-frame {
     max-width: max(35rem, calc((100svh - 20rem) * 16 / 9));
     margin-inline: auto;
   }

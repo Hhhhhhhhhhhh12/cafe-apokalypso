@@ -1,3 +1,5 @@
+import { getShiftActionBudget } from "../game/engine/selectors";
+import { formatAsche } from "../game/engine/currency";
 import { useCafeOperation } from "./useCafeOperation";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { gameReducer } from "../game/engine/reducer";
@@ -248,9 +250,17 @@ function GameSession({ storage, startFresh, isArcanaPreview, onOpenPrivacy }: {
       <header className="hero-bar hero-bar--game" aria-labelledby="app-title">
         <h1 id="app-title">Café Apokalypso</h1>
         <div className="hero-bar__aside">
-          <div className="day-card" aria-label={`Current status: Day ${gameState.day}`}>
-            <strong>Day {gameState.day}</strong>
-            <span>{gameState.phaseLabel}</span>
+          <div className="shift-status">
+            <div className="day-card" aria-label={`Current status: Day ${gameState.day}`}>
+              <strong>Day {gameState.day}</strong>
+              <span>{gameState.phaseLabel}</span>
+            </div>
+            <span>{formatAsche(gameState.resources.money)}</span>
+            <span>Rep {gameState.resources.reputation}</span>
+            <span>Actions {gameState.dayManagement.actionPointsRemaining}/{getShiftActionBudget(gameState)}</span>
+            <button type="button" aria-label="Pause operation" title="Pause automatic operation"
+              disabled={!gameState.dayManagement.operation?.running}
+              onClick={() => dispatch({ type: "pause_operation" })}><span aria-hidden="true" /></button>
           </div>
           <OptionsMenu panelRef={setOptionsPanel} storage={storage}
             onOpenPrivacy={isArcanaPreview ? undefined : onOpenPrivacy} />
@@ -285,7 +295,7 @@ function GameSession({ storage, startFresh, isArcanaPreview, onOpenPrivacy }: {
           bohnStorage={storage}
           bohnOccluder={optionsPanel}
         />
-        <ResourceHud gameState={gameState} />
+        <ResourceHud gameState={gameState} secondary />
         <DayProgressPanel gameState={gameState} />
         <ActionPanel
           gameState={gameState}

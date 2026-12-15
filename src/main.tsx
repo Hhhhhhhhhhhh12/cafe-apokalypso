@@ -10,6 +10,7 @@ import "./styles/cafe-operation.css";
 import "./ui/cafe/compact-service.css";
 import "./ui/cafe/cafe-sprite-motion.css";
 import "./styles/privacy.css";
+import "./styles/shift-dashboard.css";
 
 const showPrivacy = new URLSearchParams(window.location.search).has("privacy");
 if (showPrivacy) {

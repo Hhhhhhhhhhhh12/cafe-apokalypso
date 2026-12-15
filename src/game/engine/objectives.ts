@@ -28,30 +28,32 @@ export function getObjectiveStatus(state: GameState): ObjectiveStatusView {
   };
 }
 
+export const DAY_SEVEN_SERVE_GOAL = 4;
+export const guestGoals = { 1: 2, 2: 3, 3: 2, 4: 2, 5: 3, 6: 3, 7: DAY_SEVEN_SERVE_GOAL } as const;
+
 export function isObjectiveCompleted(state: GameState): boolean {
   const management = state.dayManagement;
+  const served = management.customersServed >= guestGoals[state.day];
 
   switch (state.day) {
     case 1:
-      return management.customersServed >= 2 && hasShiftCleaning(state);
+      return served && hasShiftCleaning(state);
     case 2:
-      return management.customersServed >= 3 && state.resources.stress <= 60;
+      return served && state.resources.stress <= 60;
     case 3:
-      return management.customersServed >= 2;
+      return served;
     case 4:
-      return management.advertisingRun && management.customersServed >= 2;
+      return management.advertisingRun && served;
     case 5:
-      return management.helperDecisionMade && management.customersServed >= 3;
+      return management.helperDecisionMade && served;
     case 6:
-      return management.kassandraConsulted && management.customersServed >= 3;
+      return management.kassandraConsulted && served;
     case 7:
-      return management.customersServed >= DAY_SEVEN_SERVE_GOAL && hasShiftCleaning(state);
+      return served && hasShiftCleaning(state);
     default:
       return false;
   }
 }
-
-export const DAY_SEVEN_SERVE_GOAL = 4;
 
 export function hasShiftCleaning(state: GameState): boolean {
   return state.dayManagement.cleaningActions > 0 ||

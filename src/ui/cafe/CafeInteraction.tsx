@@ -8,9 +8,10 @@ import {
   getNextGuestPreview,
   getObjectiveStatus,
   getVisibleDaySevenLetter,
+  getVisibleStaffOptions,
   hasSecondBrewGroup
 } from "../../game/engine/selectors";
-import { DAILY_FIXED_COST } from "../../game/engine/management";
+import { DAILY_FIXED_COST, getHelperLabel } from "../../game/engine/management";
 import { getPendingRushGuests, getRushComplaintPenalty } from "../../game/engine/rush";
 import type { GameAction, GameState } from "../../game/types/game";
 import { HelperStartPanel, OpeningEquipment, RestockControls } from "./CafeManagement";
@@ -18,7 +19,7 @@ import { GuestService } from "./GuestService";
 import { Noticeboard, SupplyShelf } from "./ShiftStations";
 import { KassandraTerminal } from "./KassandraTerminal";
 
-export type CafeStation = "setup" | "service" | "door" | "stock" | "board" | "machine" | "register" | "letter";
+export type CafeStation = "setup" | "service" | "door" | "stock" | "board" | "machine" | "register" | "letter" | "team";
 
 interface CafeInteractionProps {
   station: CafeStation;
@@ -48,6 +49,7 @@ export function CafeInteraction({
   const isClosing = gameState.dayPhase === "open";
   const letter = station === "letter" ? getVisibleDaySevenLetter(gameState) : null;
   const title = {
+    team: "Team",
     setup: "Equip the counter",
     service: guest?.name ?? "At the counter",
     door: isClosing ? "Close the café" : "Open the café",
@@ -77,6 +79,12 @@ export function CafeInteraction({
       {isEntry ? <header className="cafe-interaction__heading">{heading}{backButton}</header> : <>{backButton}{heading}</>}
       {feedback && station !== "register" ? <p className="cafe-interaction__feedback cafe-interaction__action-feedback">{feedback}</p> : null}
       {letter && <p className="cafe-letter__body">{letter}</p>}
+      {station === "team" && <>
+        <p>Paula · Owner</p>
+        <strong>{getHelperLabel(gameState.helperAssignment)}</strong>
+        {getVisibleStaffOptions(gameState).map(person =>
+          <p key={person.id}>{person.name} · {gameState.staffXp[person.id] ?? 0} XP</p>)}
+      </>}
       {station === "setup" ? (
         <OpeningEquipment
           gameState={gameState}

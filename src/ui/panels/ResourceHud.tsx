@@ -5,11 +5,13 @@ import type { GameState } from "../../game/types/game";
 
 interface ResourceHudProps {
   gameState: GameState;
+  secondary?: boolean;
 }
 
 const LOW_SUPPLY_THRESHOLD = 3;
 
-export function ResourceHud({ gameState }: ResourceHudProps) {
+export function ResourceHud({ gameState, secondary = false }: ResourceHudProps) {
+  const showStock = !secondary || gameState.dayPhase !== "open" || gameState.demoComplete || gameState.cafeClosed;
   const labels = getManagementHudLabels(gameState);
   const { cleanliness, stress, reputation } = gameState.resources;
   const actionsRemaining = gameState.dayManagement.actionPointsRemaining;
@@ -17,27 +19,29 @@ export function ResourceHud({ gameState }: ResourceHudProps) {
 
   return (
     <section className="panel resource-panel" aria-label="Café resources">
-      <dl className="resource-list">
-        <ResourceItem label="Cash" value={`${formatAsche(gameState.resources.money)}`} numericValue={gameState.resources.money} />
+      <dl className="resource-list" data-secondary={secondary}>
+        {!secondary && <ResourceItem label="Cash" value={`${formatAsche(gameState.resources.money)}`} numericValue={gameState.resources.money} />}
         <ResourceItem label="Research" value={gameState.research ?? 0} numericValue={gameState.research ?? 0} />
-        <ResourceItem
-          label="Coffee"
-          value={gameState.supplies.coffee}
-          numericValue={gameState.supplies.coffee}
-          low={gameState.supplies.coffee <= LOW_SUPPLY_THRESHOLD}
-        />
-        <ResourceItem
-          label="Milk"
-          value={gameState.supplies.milk}
-          numericValue={gameState.supplies.milk}
-          low={gameState.supplies.milk <= LOW_SUPPLY_THRESHOLD}
-        />
-        <ResourceItem
-          label="Pastries"
-          value={gameState.supplies.pastries}
-          numericValue={gameState.supplies.pastries}
-          low={gameState.supplies.pastries <= LOW_SUPPLY_THRESHOLD}
-        />
+        {showStock && <>
+          <ResourceItem
+            label="Coffee"
+            value={gameState.supplies.coffee}
+            numericValue={gameState.supplies.coffee}
+            low={gameState.supplies.coffee <= LOW_SUPPLY_THRESHOLD}
+          />
+          <ResourceItem
+            label="Milk"
+            value={gameState.supplies.milk}
+            numericValue={gameState.supplies.milk}
+            low={gameState.supplies.milk <= LOW_SUPPLY_THRESHOLD}
+          />
+          <ResourceItem
+            label="Pastries"
+            value={gameState.supplies.pastries}
+            numericValue={gameState.supplies.pastries}
+            low={gameState.supplies.pastries <= LOW_SUPPLY_THRESHOLD}
+          />
+        </>}
         <ResourceItem
           label="Cleanliness"
           value={labels.cleanliness}
@@ -65,14 +69,14 @@ export function ResourceHud({ gameState }: ResourceHudProps) {
           warn={reputation < 35}
           critical={reputation < 10}
         />
-        <ResourceItem
+        {!secondary && <ResourceItem
           label="Actions"
           value={actionsRemaining}
           numericValue={actionsRemaining}
           sub={`/ ${actionsTotal}`}
           warn={actionsRemaining <= 2 && actionsRemaining > 0}
           critical={actionsRemaining === 0}
-        />
+        />}
       </dl>
     </section>
   );

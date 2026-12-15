@@ -4,6 +4,8 @@ import { useCoffeeVisits } from "./useCoffeeVisits";
 import brewingAsset from "../../../assets/sprites/guests/placeholder-staff-paula-brew-v01.png";
 import ownerAsset from "../../../assets/sprites/guests/placeholder-staff-paula-apron-v01.png";
 import { hasPendingOperationBonus } from "../../game/engine/selectors";
+import { ShiftDashboard } from "./ShiftDashboard";
+import { ShiftIcon } from "./ShiftIcon";
 import { OperationControls } from "./OperationControls";
 import { RecoveryHearts } from "./RecoveryHearts";
 import { formatAsche } from "../../game/engine/currency";
@@ -556,6 +558,7 @@ export function CafePlaceholder({
 
       {onAction && <OperationControls gameState={gameState} onAction={onAction} />}
 
+      <div className={canInteract && isOpen ? "shift-layout" : "shift-layout--inactive"}>
       <div className="cafe-scene-frame" data-station={activeStation ?? undefined} ref={sceneRef}>
         <div
           className={[
@@ -1013,6 +1016,29 @@ export function CafePlaceholder({
             onAction={onAction}
           />
         ) : null}
+      </div>
+      {canInteract && isDayEnd && !letterDelivered && (
+        <div className="shift-restock" inert={Boolean(activeStation)}>
+          <button type="button" onClick={event => openStation("stock", event.currentTarget)}>
+            <ShiftIcon name="stock" /> Restock
+          </button>
+        </div>
+      )}
+      {canInteract && isOpen && onAction && <>
+        <nav className="shift-dock" aria-label="Café shortcuts" inert={Boolean(activeStation)}>
+          <button type="button" aria-label="Order menu" title="Order menu" disabled={!canTakeOrder}
+            onClick={event => openStation("service", event.currentTarget)}><ShiftIcon name="menu" /></button>
+          <button type="button" aria-label="Supply shelf" title="Supply shelf"
+            onClick={event => openStation("stock", event.currentTarget)}><ShiftIcon name="stock" /></button>
+          <button type="button" aria-label="Team" title="Team"
+            onClick={event => openStation("team", event.currentTarget)}><ShiftIcon name="team" /></button>
+        </nav>
+        <div className="shift-side" inert={Boolean(activeStation)}>
+          <ShiftDashboard state={gameState} product={wantedProduct} ready={canTakeOrder}
+            onServe={product => onAction({ type: "serve_product", productId: product.id })}
+            onStock={button => openStation("stock", button)} />
+        </div>
+      </>}
       </div>
     </section>
   );
